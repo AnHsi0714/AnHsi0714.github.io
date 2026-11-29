@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import projectsDataZh from "../../../content/projects.json";
 import projectsDataEn from "../../../content/projects.en.json";
 import Badge from "../../components/Badge";
@@ -9,6 +9,7 @@ import MarkdownContent from "../../components/MarkdownContent";
 import ImageWithSkeleton from "../../components/ImageWithSkeleton";
 import TableOfContents from "../../components/TableOfContents";
 import Trail from "../../components/Trail";
+import RelatedKnowledge from "../../components/RelatedKnowledge";
 import { useProjectBodies, statusBadgeVariant } from "../../lib/projects";
 import { useKnowledgeNodesLinkedTo } from "../../lib/knowledge";
 import { extractHeadings } from "../../lib/markdown";
@@ -108,20 +109,7 @@ export default function ProjectDetail() {
           </TextLink>
         )}
 
-        {relatedKnowledge.length > 0 && (
-          <div className="mt-6">
-            <h2 className="text-lg font-semibold">{t.knowledge.relatedKnowledge}</h2>
-            {/* 知識點一多會把內文擠到很下面，限制高度約三排，其餘捲動查看；
-                外加 1 單位內距，避免 chip 的 focus 外框被 overflow 裁掉 */}
-            <div className="-mx-1 mt-1 flex max-h-32 flex-wrap gap-2 overflow-y-auto p-1">
-              {relatedKnowledge.map((node) => (
-                <Link key={node.slug} to={`/knowledge/${node.slug}`}>
-                  <Chip clickable>{node.term}</Chip>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <RelatedKnowledge title={t.knowledge.relatedKnowledge} nodes={relatedKnowledge} />
 
         {body && (
           <MarkdownContent className="mt-6" contextSlug={project.slug}>
