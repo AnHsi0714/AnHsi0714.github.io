@@ -1,6 +1,6 @@
 ---
 type: paper
-title: "2023 Paper Notes on 《SeeChart: Enabling Accessible Visualizations Through Interactive Natural Language Interface For People with Visual Impairments》: How Do People Who Can't See Charts \"Read\" Them?"
+title: "2023 Paper Notes on 《SeeChart: Enabling Accessible Visualizations Through Interactive Natural Language Interface For People with Visual Impairments》: How Do People Who Can't See Charts “Read” Them?"
 date: 2026-11-29
 categories: [Paper, HCI, Accessibility]
 excerpt: Charts on the web are almost a blank for visually impaired users. How does SeeChart use natural language summaries and keyboard navigation to let them explore the data inside a chart too?
