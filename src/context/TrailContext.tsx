@@ -15,7 +15,9 @@ export interface TrailEntry {
 }
 
 const STORAGE_KEY = "trail";
-const MAX_TRAIL = 4;
+// 儲存上限只是防止 sessionStorage 無限成長；畫面只顯示最後幾站（見 Trail.tsx），
+// 但較早的站仍要留著，跳回某一站時才接得回前面的路徑
+const MAX_STORED_TRAIL = 50;
 
 function getInitialTrail(): TrailEntry[] {
   try {
@@ -52,7 +54,7 @@ export function TrailProvider({ children }: { children: ReactNode }) {
     setTrail((prev) => {
       const last = prev[prev.length - 1];
       if (last?.type === entry.type && last.slug === entry.slug) return prev;
-      return [...prev, entry].slice(-MAX_TRAIL);
+      return [...prev, entry].slice(-MAX_STORED_TRAIL);
     });
   }, []);
 

@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import projectsDataZh from "../../../content/projects.json";
 import projectsDataEn from "../../../content/projects.en.json";
 import Badge from "../../components/Badge";
@@ -9,6 +9,7 @@ import MarkdownContent from "../../components/MarkdownContent";
 import ImageWithSkeleton from "../../components/ImageWithSkeleton";
 import TableOfContents from "../../components/TableOfContents";
 import Trail from "../../components/Trail";
+import RelatedKnowledge from "../../components/RelatedKnowledge";
 import { useProjectBodies, statusBadgeVariant } from "../../lib/projects";
 import { useKnowledgeNodesLinkedTo } from "../../lib/knowledge";
 import { extractHeadings } from "../../lib/markdown";
@@ -108,18 +109,7 @@ export default function ProjectDetail() {
           </TextLink>
         )}
 
-        {relatedKnowledge.length > 0 && (
-          <div className="mt-6">
-            <h2 className="text-lg font-semibold">{t.knowledge.relatedKnowledge}</h2>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {relatedKnowledge.map((node) => (
-                <Link key={node.slug} to={`/knowledge/${node.slug}`}>
-                  <Chip clickable>{node.term}</Chip>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+        <RelatedKnowledge title={t.knowledge.relatedKnowledge} nodes={relatedKnowledge} />
 
         {body && (
           <MarkdownContent className="mt-6" contextSlug={project.slug}>

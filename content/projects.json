@@ -51,7 +51,7 @@
   },
   {
     "slug": "code-pulse",
-    "name": "資料結構與演算法視覺化學習平台 CodePulse",
+    "name": "資料結構與演算法視覺化教學平台 CodePulse",
     "desc": "整合互動式視覺化與程式執行追蹤的演算法教學平台。前後測研究顯示能顯著提升學習者信心，並揭露介面效益與可量測學習成效之間的落差。",
     "date": "2026-06",
     "status": "done",
@@ -73,6 +73,7 @@
     "teamSize": 4,
     "period": "2026/07 ~ 2026/10",
     "screenshotUrl": "/images/projects/cpbl-steal-decision/report-overview.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
     "githubUrl": "https://github.com/AnHsi0714/CPBL2outStealDecision",
     "featured": true
   },
@@ -86,5 +87,18 @@
     "teamSize": 1,
     "period": "2026/09 ~",
     "githubUrl": "https://github.com/AnHsi0714/ntut-fa-quest"
+  },
+  {
+    "slug": "project-momentum",
+    "name": "律動計畫 Momentum",
+    "desc": "個人每日時間表網頁，顯示現在該做什麼、剩餘時間與下一個時段，並追蹤每日習慣、記錄進度與每週回顧。",
+    "date": "2026-11",
+    "status": "done",
+    "tags": ["WEB"],
+    "screenshotUrl": "/images/projects/project-momentum/today-now.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
+    "teamSize": 1,
+    "period": "2026/11",
+    "githubUrl": "https://github.com/AnHsi0714/projectMomentum"
   }
 ]

@@ -410,7 +410,7 @@
       { "slug": "learning-confidence", "type": "applies-to" },
       { "slug": "self-perceived-learning-effectiveness", "type": "applies-to" },
       { "slug": "reflexive-thematic-analysis", "type": "related" },
-      { "slug": "social-computing", "type": "related" },
+      { "slug": "learning-technology", "type": "related" },
       { "slug": "interactive-systems", "type": "related" },
       { "slug": "human-centered-computing", "type": "related" }
     ]
@@ -420,14 +420,16 @@
     "definition": "In qualitative research, a code is a label a researcher attaches to a segment of data (an interview transcript, a screenshot) to capture something noteworthy about it; codes that share similar meaning are then grouped and abstracted into a higher-level, more abstract theme. \"Tagging\" and \"coding\" are the same act, not two sequential steps where tags get sorted into codes afterward.",
     "application": {
       "snappi-personal-data-stickers": "In the SnapPI study, the first author coded 21 participants' interview transcripts and returned Snap screenshots, tagging meaning units such as \"quantifying feelings that are hard to put into words\" or \"sharing different stickers depending on friend type\"; the team then met regularly to group related codes, converging on 9 codes and 3 core themes.",
-      "3cpes-concrete-programming-environments": "The authors did a thematic analysis of the workshop recordings, tagging meaning units from the five teachers' comments, teaching difficulties, attitudes toward concretizing abstract concepts, views on CT Chef's usability and feasibility, then grouping them into recurring themes that informed further design changes to 3CPEs and CT Chef."
+      "3cpes-concrete-programming-environments": "The authors did a thematic analysis of the workshop recordings, tagging meaning units from the five teachers' comments, teaching difficulties, attitudes toward concretizing abstract concepts, views on CT Chef's usability and feasibility, then grouping them into recurring themes that informed further design changes to 3CPEs and CT Chef.",
+      "seechart-accessible-visualization": "The SeeChart study first used open coding to tag meaning units in the interview transcripts and notes, then grouped them into themes such as uninformative alt text, the heavy load of sonification, and hard-to-track data tables, from which it derived five design principles."
     },
     "category": "DA",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [
       "snappi-personal-data-stickers",
-      "3cpes-concrete-programming-environments"
+      "3cpes-concrete-programming-environments",
+      "seechart-accessible-visualization"
     ],
     "relatedNodes": [
       { "slug": "reflexive-thematic-analysis", "type": "related" },
@@ -544,11 +546,17 @@
   "semi-structured-interview": {
     "term": "Semi-structured Interview",
     "definition": "A common qualitative-research interview format: the researcher prepares core questions and a rough outline in advance, but doesn't read from a fixed script. Follow-up questions and the order of questions can flex based on the interviewee's answers, keeping the interview focused while still leaving room for participants to elaborate.",
-    "application": "After the workshop, the authors conducted semi-structured interviews with the five teachers, structured around three research questions (teaching difficulties and needs, attitudes toward concretizing abstract concepts, and how 3CPEs could fit into teaching practice), while leaving room to follow up on points beyond the interview outline.",
+    "application": {
+      "3cpes-concrete-programming-environments": "After the workshop, the authors conducted semi-structured interviews with the five teachers, structured around three research questions (teaching difficulties and needs, attitudes toward concretizing abstract concepts, and how 3CPEs could fit into teaching practice), while leaving room to follow up on points beyond the interview outline.",
+      "seechart-accessible-visualization": "The SeeChart authors held 40–45 minute semi-structured interviews over video calls with 15 visually impaired participants, built around open-ended questions about their experience reading charts, whether alt text helps, and what features they want in a tool, following up on answers to derive the design principles."
+    },
     "category": "RES",
     "status": "published",
     "relatedProjects": [],
-    "relatedArticles": ["3cpes-concrete-programming-environments"],
+    "relatedArticles": [
+      "3cpes-concrete-programming-environments",
+      "seechart-accessible-visualization"
+    ],
     "relatedNodes": [{ "slug": "thematic-coding", "type": "related" }]
   },
   "snowball-sampling": {
@@ -599,17 +607,21 @@
       { "slug": "natural-language-processing", "type": "related" }
     ]
   },
-  "social-computing": {
-    "term": "Social Computing",
-    "definition": "The study of how people interact, share, and present themselves through computer systems and social platforms; the focus isn't just whether a system is usable, but how it both shapes and is shaped by interpersonal interaction, social norms, and context.",
-    "application": "In my SnapPI paper notes, personal data stickers on Snapchat's ephemeral stories lowered the social burden of sharing data and sparked deeper conversations. That showed me information visualization doesn't only serve understanding data, it can also serve communication and self-presentation between people. That's a direction I want to pursue further in graduate research: designing interactive visualization not just as a teaching or analysis tool, but as a medium for communication within social contexts.",
+  "learning-technology": {
+    "term": "Learning Technology",
+    "definition": "The field that studies how to design, build, and evaluate technology that supports learning. The question is not just whether the features work, but whether learners actually learn better with them: whether understanding deepens, whether what they learn transfers to new problems, and how their motivation and confidence change.",
+    "application": "CodePulse renders data structure and algorithm execution as interactive animation, and I tested its effect on learning with an A/B crossover pre/post study. Learning confidence rose significantly, while test scores only trended positive without reaching significance. That showed me learning technology has to be evaluated on subjective experience and objective learning gains separately. That's the direction I want to pursue in graduate research: designing interactive learning systems, and using rigorous user research to answer whether they actually help people learn.",
     "category": "HCI",
     "status": "published",
-    "relatedProjects": [],
-    "relatedArticles": ["snappi-personal-data-stickers"],
+    "relatedProjects": ["code-pulse"],
+    "relatedArticles": [
+      "code-pulse-user-study",
+      "code-pulse-confidence-vs-competence"
+    ],
     "relatedNodes": [
       { "slug": "human-computer-interaction", "type": "related" },
-      { "slug": "reflexive-thematic-analysis", "type": "applies-to" },
+      { "slug": "learning-confidence", "type": "applies-to" },
+      { "slug": "normalized-gain", "type": "applies-to" },
       { "slug": "human-centered-computing", "type": "related" }
     ]
   },
@@ -629,7 +641,7 @@
   },
   "human-centered-computing": {
     "term": "Human-Centered Computing",
-    "definition": "A research approach that starts system design from human needs, capabilities, and values. It's a superordinate concept shared by HCI, social computing, and user-centered design, not a separate research direction alongside them, but the common stance underneath those sub-fields: ask what a technology means for people first, then decide what to build.",
+    "definition": "A research approach that starts system design from human needs, capabilities, and values. It's a superordinate concept shared by HCI, learning technology, and user-centered design, not a separate research direction alongside them, but the common stance underneath those sub-fields: ask what a technology means for people first, then decide what to build.",
     "application": "CodePulse's frontend interaction design, user research, A/B crossover study, and pre/post testing look like separate methods on the surface, but they're all answering the same HCC-shaped question underneath: does this design actually help a person.",
     "category": "HCI",
     "status": "published",
@@ -637,7 +649,7 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "human-computer-interaction", "type": "related" },
-      { "slug": "social-computing", "type": "related" }
+      { "slug": "learning-technology", "type": "related" }
     ]
   },
   "learning-confidence": {
@@ -1149,5 +1161,223 @@
       "relatedNodes": [
       { "slug": "slg", "type": "related" }
       ]
-    }
+    },
+  "open-coding": {
+    "term": "Open Coding",
+    "definition": "The first step of qualitative analysis in grounded theory: the researcher reads the data line by line without a predefined category scheme, attaching codes that describe the meaning of each segment so concepts emerge from the data itself; only afterward are similar codes grouped and integrated into higher-level themes.",
+    "application": "The SeeChart study applied open coding to the interview transcripts and notes from 15 visually impaired participants, surfacing current pain points such as uninformative alt text, the cognitive load of sonification, and hard-to-track data tables, which then grounded the system's design principles.",
+    "category": "DA",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "thematic-coding", "type": "related" },
+      { "slug": "qualitative-data", "type": "related" },
+      { "slug": "inductive-reasoning", "type": "related" }
+    ]
+  },
+  "cognitive-load": {
+    "term": "Cognitive Load",
+    "definition": "The burden placed on working memory while processing information. Sweller's cognitive load theory splits it into three kinds: intrinsic load, from the complexity of the content itself; extraneous load, extra effort caused by poor presentation; and germane load, effort invested in understanding and building knowledge, which benefits learning. Design usually aims to cut extraneous load so limited working memory is left for intrinsic and germane load.",
+    "application": "Visually impaired interviewees pointed out that sonification forces them to remember pitches to compare values, and long chart descriptions have to be held in mind all the way through; both are extraneous load from presentation. SeeChart therefore lets users control summary length and pause or skip sentence by sentence.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "nasa-tlx", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "related" }
+    ]
+  },
+  "natural-language-generation": {
+    "term": "Natural Language Generation (NLG)",
+    "definition": "Techniques that turn structured data or non-linguistic representations into human-readable text, a branch of natural language processing. Reiter and Dale's classic architecture breaks generation into stages such as content determination, document planning, microplanning, and surface realization; traditional approaches rely on rules and templates, while recent ones often use neural models such as Transformers.",
+    "application": "SeeChart follows Reiter's NLG architecture: it analyzes trends and extremes in the extracted chart data, ranks insights by importance, plans the summary structure, and finally picks sentences from templates. The authors chose templates over deep-learning models to avoid factual errors from hallucination.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "natural-language-processing", "type": "related" }
+    ]
+  },
+  "within-subject-design": {
+    "term": "Within-subjects Design",
+    "definition": "Every participant experiences all experimental conditions, so comparisons are made within the same person across conditions. It removes individual differences and needs fewer participants, but is prone to order effects, which must be handled with techniques such as counterbalancing. The contrast is a between-subject design, where each participant experiences only one condition.",
+    "application": "SeeChart used a 2 × 2 × 2 within-subjects design (chart type × summary type × task type): 14 participants did each of the 8 conditions twice, for 224 trials, letting a study of a small, hard-to-recruit visually impaired population still accumulate enough comparisons.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "order-effect", "type": "related" }]
+  },
+  "order-effect": {
+    "term": "Order Effect",
+    "definition": "In a within-subjects design, the order in which conditions appear affects performance on its own, for example participants get better later on (practice effect) or more tired (fatigue effect), making it unclear whether results come from the condition or the order. The usual remedy is counterbalancing.",
+    "application": "Each SeeChart participant completed 16 tasks; the authors counterbalanced the conditions so neither template nor human-written summaries happened to land late in the session and benefit from growing familiarity.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "within-subject-design", "type": "related" },
+      { "slug": "counterbalancing", "type": "related" }
+    ]
+  },
+  "mean-standard-deviation": {
+    "term": "Mean & Standard Deviation",
+    "definition": "The two most basic descriptive statistics: the mean (M) gives the central location of the data, and the standard deviation (SD) gives how spread out it is. Papers often report them as M = 12.3, SD = 4.5; a smaller SD means most participants performed close to the average.",
+    "application": "When SeeChart compared the two summary types, task completion time was M = 67.06 s, SD = 10.93 for template summaries versus M = 94.39 s, SD = 13.83 for human-written ones; template summaries had both a lower mean and a lower SD, meaning participants were not only faster with them but also more consistent.",
+    "category": "DA",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "quantitative-data", "type": "related" }]
+  },
+  "sus": {
+    "term": "System Usability Scale (SUS)",
+    "definition": "A 10-item Likert questionnaire introduced by Brooke in 1986, alternating positively and negatively worded items, scored into a 0–100 usability score where about 68 is average. Its generic items and quick administration make it one of the most common standard questionnaires for comparing usability across systems.",
+    "application": "The SeeChart authors note as a limitation that they used only simple usefulness and ease-of-use items rather than a standard questionnaire like SUS, making their results harder to compare directly with other systems.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "likert-scale", "type": "related" },
+      { "slug": "nasa-tlx", "type": "related" }
+    ]
+  },
+  "nasa-tlx": {
+    "term": "NASA-TLX",
+    "definition": "A subjective workload assessment tool developed by NASA, rating six dimensions (mental demand, physical demand, temporal demand, performance, effort, and frustration) that are weighted (or simply averaged, as Raw TLX) into an overall workload score. It is commonly used to measure the cognitive load an interface imposes.",
+    "application": "The authors list not using NASA-TLX as a limitation; since SeeChart is designed to reduce cognitive load, the lack of a standardized workload measure makes it hard to verify directly whether that goal was met.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "sus", "type": "related" }
+    ]
+  },
+  "longitudinal-study": {
+    "term": "Longitudinal Study",
+    "definition": "Repeatedly collecting data from the same participants over an extended period to observe how behavior or attitudes change over time. Compared with a one-off lab study, it better reflects long-term real-world use, learning curves, and performance after the novelty effect wears off.",
+    "application": "SeeChart's user study ran in a controlled setting that lacked realism; the authors suggest releasing the tool as a Chrome extension so visually impaired users can use it in everyday browsing over time, enabling an online longitudinal study.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "within-subject-design", "type": "related" }]
+  },
+  "likert-scale": {
+    "term": "Likert Scale",
+    "definition": "An attitude measure introduced by Rensis Likert in 1932: respondents rate a statement on ordered options from \"strongly disagree\" to \"strongly agree,\" commonly with 5 or 7 points. A single item's score is ordinal data; it is usually summed or averaged across several items before being treated as a continuous score.",
+    "application": "After completing 16 tasks, SeeChart participants rated on a 5-point Likert scale whether the tool was useful, whether it helped them understand charts, and whether they would recommend it to other visually impaired people; the items were written by the authors rather than taken from a standardized questionnaire like SUS.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "sus", "type": "related" }]
+  },
+  "sonification": {
+    "term": "Sonification",
+    "definition": "Presenting data by mapping it to sound properties such as pitch, volume, or rhythm, so users perceive changes and trends in values by listening; an alternative channel to visualization for presenting data.",
+    "application": "Visually impaired participants in the SeeChart interviews said sonification tools let them hear rises and falls but not exact values, and comparing values meant remembering earlier pitches, adding cognitive load.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "screen-reader", "type": "related" }
+    ]
+  },
+  "alt-text": {
+    "term": "Alt Text",
+    "definition": "The text description provided by an HTML image's alt attribute, read aloud by screen readers when the image can't be displayed or seen; a baseline requirement of web accessibility guidelines (WCAG) for non-text content.",
+    "application": "The SeeChart interviews found that alt text for web charts usually states only a vague topic, missing the chart type, axes, trends, and outliers, so visually impaired users miss what the chart is actually meant to convey.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "screen-reader", "type": "related" }]
+  },
+  "screen-reader": {
+    "term": "Screen Reader",
+    "definition": "Assistive technology that turns on-screen text and interface elements into speech or braille output; users move through the page structure with the keyboard and listen item by item. Common examples are JAWS, NVDA, and VoiceOver.",
+    "application": "All SeeChart participants had experience with JAWS or NVDA; they noted that reading a data table cell by cell with a screen reader makes it hard to keep track of the current position and column, so SeeChart tells users whether they are at the start, middle, or end of the chart while navigating.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "alt-text", "type": "related" }]
+  },
+  "counterbalancing": {
+    "term": "Counterbalancing",
+    "definition": "A way to order conditions in a within-subjects design: different participants go through the conditions in different orders (e.g. full rotation or a Latin square), so each condition is equally likely to appear early or late, offsetting order effects such as practice and fatigue.",
+    "application": "Each SeeChart participant did 2 tasks under each of 8 condition combinations; the authors counterbalanced the order so neither summary type happened to land late in the session and gain from growing familiarity.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "order-effect", "type": "related" },
+      { "slug": "within-subject-design", "type": "related" },
+      { "slug": "latin-square", "type": "related" }
+    ]
+  },
+  "latin-square": {
+    "term": "Latin Square",
+    "definition": "An n × n arrangement in which each of n symbols appears exactly once in every row and every column. In experimental design, each row is one group's condition order, so every condition appears exactly once in each position, balancing order effects without running all n! orders. For example, three conditions A, B, and C need only the orders ABC, BCA, and CAB.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "counterbalancing", "type": "related" },
+      { "slug": "order-effect", "type": "related" }
+    ]
+  },
+  "intrinsic-cognitive-load": {
+    "term": "Intrinsic Cognitive Load",
+    "definition": "Load that comes from the complexity of the content itself, depending on how many elements must be processed at once, how they interact, and the learner's prior knowledge: the same content weighs more on a novice than on an expert. Better presentation can't remove it; it can only be managed by breaking content down and sequencing it gradually.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "related" }
+    ]
+  },
+  "extraneous-cognitive-load": {
+    "term": "Extraneous Cognitive Load",
+    "definition": "Extra load caused by poor presentation or design, unrelated to the content being understood, such as having to cross-reference text and figures placed apart, or being distracted by redundant information. It is the load that interface and instructional design most aim to reduce.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "contrasts-with" }
+    ]
+  },
+  "germane-cognitive-load": {
+    "term": "Germane Cognitive Load",
+    "definition": "Effort invested in understanding content and building and integrating schemas, which benefits learning. Cutting extraneous load frees working memory for this kind of processing. In later versions of cognitive load theory, some argue it is not a separate third load but the working-memory resources devoted to intrinsic load.",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "contrasts-with" }
+    ]
+  }
 }
