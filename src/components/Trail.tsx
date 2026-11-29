@@ -7,6 +7,8 @@ import { useKnowledgeMap } from "../lib/knowledge";
 import { useLocalized } from "../lib/localized";
 import type { Project } from "../types/content";
 
+const MAX_VISIBLE_TRAIL = 4;
+
 interface TrailItem {
   path: string;
   label: string;
@@ -45,13 +47,18 @@ export default function Trail() {
   // 只有目前這站沒有意義，至少要有過一站才顯示軌跡
   if (items.length < 2) return null;
 
+  // 只顯示最後幾站，更早的站仍留在 trail 裡，跳回時會重新露出來
+  const visibleItems = items.slice(-MAX_VISIBLE_TRAIL);
+  const hasHidden = items.length > visibleItems.length;
+
   return (
     <nav className="mt-2 flex flex-wrap items-center gap-1 text-sm text-[var(--color-text-muted)]">
-      {items.map((item, index) => {
-        const isLast = index === items.length - 1;
+      {hasHidden && <span aria-hidden="true">…</span>}
+      {visibleItems.map((item, index) => {
+        const isLast = index === visibleItems.length - 1;
         return (
           <span key={item.trailIndex} className="flex items-center gap-1">
-            {index > 0 && <span aria-hidden="true">›</span>}
+            {(index > 0 || hasHidden) && <span aria-hidden="true">›</span>}
             {isLast ? (
               <span className="text-[var(--color-text)]">{item.label}</span>
             ) : (
