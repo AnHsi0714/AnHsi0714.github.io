@@ -423,14 +423,16 @@
     "definition": "質性研究中，編碼（code）是研究者針對一段資料（訪談逐字稿、截圖等）標記出的意義單位，用來捕捉該片段中值得注意的重點；再把意義相近、可歸為同一類的多個編碼歸納整合，形成更高層次、更抽象的主題（theme）。「貼標籤」與「編碼」其實是同一個動作，不是先貼標籤、再整理出編碼這兩個先後步驟。",
     "application": {
       "snappi-personal-data-stickers": "SnapPI 研究由第一作者針對 21 位受試者的訪談逐字稿與回傳的 Snap 截圖進行編碼，標記出諸如「用數字量化難以言語的感受」「依朋友類型分享不同貼圖」等意義單位，團隊再透過定期討論把相近的編碼歸納，最終整合成 9 個編碼、3 個核心主題。",
-      "3cpes-concrete-programming-environments": "作者將工作坊錄影內容做主題式分析，從五位教師的發言中標記出教學困難、對具象化教學的態度、對 CT Chef 可用性與可行性的看法等意義單位，再整合成幾個常見主題，作為後續改進 3CPEs 與 CT Chef 設計的依據。"
+      "3cpes-concrete-programming-environments": "作者將工作坊錄影內容做主題式分析，從五位教師的發言中標記出教學困難、對具象化教學的態度、對 CT Chef 可用性與可行性的看法等意義單位，再整合成幾個常見主題，作為後續改進 3CPEs 與 CT Chef 設計的依據。",
+      "seechart-accessible-visualization": "SeeChart 研究先以開放式編碼標記訪談逐字稿與筆記中的意義單位，再歸納成替代文字資訊不足、資料聲音化負荷高、資料表難以追蹤等主題，並據此提出五項設計原則。"
     },
     "category": "DA",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [
       "snappi-personal-data-stickers",
-      "3cpes-concrete-programming-environments"
+      "3cpes-concrete-programming-environments",
+      "seechart-accessible-visualization"
     ],
     "relatedNodes": [
       { "slug": "reflexive-thematic-analysis", "type": "related" },
@@ -547,11 +549,17 @@
   "semi-structured-interview": {
     "term": "Semi-structured Interview（半結構式訪談）",
     "definition": "質性研究常用的訪談形式：事先準備好核心問題與大致的訪談大綱，但不逐字照稿詢問，訪談過程中可依受訪者的回答彈性追問、調整問題順序，在維持聚焦主題的同時，保留讓受訪者深入闡述的空間。",
-    "application": "作者在工作坊結束後，針對五位教師進行半結構式訪談，圍繞三個研究問題（教學困難與需求、對具象化教學的態度、3CPEs 如何整合進教學實務）展開提問，同時保留追問空間，讓教師能分享訪談大綱之外的實務經驗。",
+    "application": {
+      "3cpes-concrete-programming-environments": "作者在工作坊結束後，針對五位教師進行半結構式訪談，圍繞三個研究問題（教學困難與需求、對具象化教學的態度、3CPEs 如何整合進教學實務）展開提問，同時保留追問空間，讓教師能分享訪談大綱之外的實務經驗。",
+      "seechart-accessible-visualization": "SeeChart 作者透過視訊會議，與 15 位視障使用者進行每次約 40–45 分鐘的半結構式訪談，以閱讀圖表的經驗、替代文字是否有幫助、希望工具有哪些功能等開放式問題為主軸，再依回答追問，歸納出設計原則。"
+    },
     "category": "RES",
     "status": "published",
     "relatedProjects": [],
-    "relatedArticles": ["3cpes-concrete-programming-environments"],
+    "relatedArticles": [
+      "3cpes-concrete-programming-environments",
+      "seechart-accessible-visualization"
+    ],
     "relatedNodes": [{ "slug": "thematic-coding", "type": "related" }]
   },
   "snowball-sampling": {
@@ -1168,5 +1176,223 @@
       "relatedNodes": [
       { "slug": "slg", "type": "related" }
       ]
-    }
+    },
+  "open-coding": {
+    "term": "Open Coding（開放式編碼）",
+    "definition": "紮根理論中質性分析的第一步：研究者逐行閱讀資料，不預設分類框架，針對每個片段貼上描述其意義的編碼，讓概念從資料中浮現；之後才把相近的編碼歸類、整合成更高層次的主題。",
+    "application": "SeeChart 研究以開放式編碼處理 15 位視障使用者的訪談逐字稿與訪談筆記，從中歸納出替代文字資訊不足、資料聲音化造成認知負荷、資料表難以追蹤等現況困難，作為後續設計原則的依據。",
+    "category": "DA",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "thematic-coding", "type": "related" },
+      { "slug": "qualitative-data", "type": "related" },
+      { "slug": "inductive-reasoning", "type": "related" }
+    ]
+  },
+  "cognitive-load": {
+    "term": "Cognitive Load（認知負荷）",
+    "definition": "處理資訊時工作記憶所承受的負擔。Sweller 的認知負荷理論把它分成三種：內在負荷（intrinsic），來自內容本身的複雜度；外在負荷（extraneous），來自呈現方式不佳而額外付出的心力；增生負荷（germane），投入在理解與建構知識上、對學習有益的負荷。設計上通常要降低外在負荷，把有限的工作記憶留給內在與增生負荷。",
+    "application": "訪談中視障使用者指出，資料聲音化要靠記住音高來比較數值、太長的圖表描述要一路記在腦中，這些都是呈現方式帶來的外在負荷；SeeChart 因此讓使用者自己控制摘要長度，並能逐句暫停或跳過。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "nasa-tlx", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "related" }
+    ]
+  },
+  "natural-language-generation": {
+    "term": "Natural Language Generation（自然語言生成，NLG）",
+    "definition": "把結構化資料或非語言的表示轉換成人類可讀文字的技術，屬於自然語言處理的一支。Reiter 與 Dale 的經典架構把生成流程拆成內容決定、文件規劃、微規劃與表層實現等階段；傳統做法多用規則與模板，近年則常用 Transformer 等神經網路模型。",
+    "application": "SeeChart 依 Reiter 的 NLG 架構，從擷取出的圖表資料分析趨勢與極值、依重要度排序觀點、規劃摘要結構，最後從模板中挑句子生成摘要；作者選擇模板而非深度學習模型，是為了避免幻覺造成的事實錯誤。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "natural-language-processing", "type": "related" }
+    ]
+  },
+  "within-subject-design": {
+    "term": "Within-subjects Design（受試者內設計）",
+    "definition": "每位受試者都經歷所有實驗條件，比較的是同一個人在不同條件下的表現。好處是能排除個體差異、所需人數較少；缺點是容易受順序效應影響，需要用平衡順序等方式處理。相對的是受試者間設計（between-subject design），每人只經歷一種條件。",
+    "application": "SeeChart 採 2 × 2 × 2 受試者內設計（圖表類型 × 摘要類型 × 任務類型），14 位參與者在 8 種條件下各做 2 次，共 224 筆資料，讓人數不多的視障族群研究也能累積足夠的比較次數。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "order-effect", "type": "related" }]
+  },
+  "order-effect": {
+    "term": "Order Effect（順序效應）",
+    "definition": "受試者內設計中，條件出現的先後順序本身影響表現，例如越後面越熟練（練習效應）或越疲累（疲勞效應），讓人分不清結果是條件還是順序造成的。常見處理方式是平衡順序。",
+    "application": "SeeChart 每位參與者要完成 16 次任務，作者以平衡順序安排條件，避免模板摘要或人工摘要剛好都排在後段，而因熟練度提高得到優勢。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "within-subject-design", "type": "related" },
+      { "slug": "counterbalancing", "type": "related" }
+    ]
+  },
+  "mean-standard-deviation": {
+    "term": "Mean & Standard Deviation（平均數與標準差）",
+    "definition": "描述統計最基本的兩個量：平均數（M）代表資料的集中位置，標準差（SD）代表資料的離散程度。論文常寫成 M = 12.3, SD = 4.5；SD 越小，表示多數人的表現越接近平均。",
+    "application": "SeeChart 比較兩種摘要時，模板摘要的任務完成時間為 M = 67.06 秒、SD = 10.93，人工摘要為 M = 94.39 秒、SD = 13.83；模板摘要不只平均數較小，標準差也較小，表示參與者使用模板摘要時不只比較快，表現也比較一致。",
+    "category": "DA",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "quantitative-data", "type": "related" }]
+  },
+  "sus": {
+    "term": "System Usability Scale（系統易用性量表，SUS）",
+    "definition": "Brooke 於 1986 年提出的 10 題 Likert 量表，正反向題交錯，換算後得到 0–100 的易用性分數，68 分約為平均水準。題目通用、施測快速，是比較不同系統易用性最常見的標準問卷之一。",
+    "application": "SeeChart 作者在研究限制中提到，只用了簡單的有用性與易用性題目，沒有使用 SUS 這類標準問卷，因此結果較難與其他系統直接比較。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "likert-scale", "type": "related" },
+      { "slug": "nasa-tlx", "type": "related" }
+    ]
+  },
+  "nasa-tlx": {
+    "term": "NASA-TLX（NASA 任務負荷指數）",
+    "definition": "NASA 發展的主觀工作負荷評估工具，從心智需求、身體需求、時間壓力、表現、努力程度、挫折感六個面向評分，再加權（或直接平均，即 Raw TLX）得到整體負荷分數，常用來衡量介面操作帶來的認知負荷。",
+    "application": "作者指出沒有使用 NASA-TLX 是研究限制之一；SeeChart 以降低認知負荷為設計目標，缺少標準化的負荷量測，就難以直接驗證這個目標是否達成。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "sus", "type": "related" }
+    ]
+  },
+  "longitudinal-study": {
+    "term": "Longitudinal Study（縱貫研究）",
+    "definition": "在一段較長的時間內，對同一群參與者反覆蒐集資料，觀察行為或態度隨時間的變化。相對於一次性的實驗室研究，更能反映真實情境中的長期使用、學習曲線，以及新奇效應消退後的表現。",
+    "application": "SeeChart 的 user study 在受控環境中進行，缺乏真實感；作者建議把工具以 Chrome 擴充功能發布，讓視障使用者在日常瀏覽中長期使用，進行線上縱貫研究。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "within-subject-design", "type": "related" }]
+  },
+  "likert-scale": {
+    "term": "Likert Scale（Likert 量表）",
+    "definition": "Rensis Likert 於 1932 年提出的態度量測方式：受試者針對一句陳述，在「非常不同意」到「非常同意」等有序選項中勾選，常見 5 點或 7 點。單題分數屬於順序資料，通常要多題加總或平均後，才較適合當作連續分數分析。",
+    "application": "SeeChart 的參與者完成 16 次任務後，以 5 點 Likert 量表評價工具是否有用、能否幫助理解圖表、是否願意推薦給其他視障者；題目由作者自擬，不是 SUS 這類標準化問卷。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "sus", "type": "related" }]
+  },
+  "sonification": {
+    "term": "Sonification（資料聲音化）",
+    "definition": "把資料對應到聲音屬性（例如音高、音量、節奏）來呈現的方法，讓使用者用聽的方式感知數值變化與趨勢，是視覺化之外的另一種資料呈現管道。",
+    "application": "SeeChart 訪談中的視障參與者表示，聲音化工具聽得出高低起伏，卻聽不出精確數值，比較數值時還得記住先前的音高，帶來額外的認知負荷。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "screen-reader", "type": "related" }
+    ]
+  },
+  "alt-text": {
+    "term": "Alt Text（替代文字）",
+    "definition": "HTML 圖片 alt 屬性提供的文字描述，在圖片無法顯示或使用者看不到時由螢幕閱讀器讀出，是網頁無障礙規範（WCAG）對非文字內容的基本要求。",
+    "application": "SeeChart 訪談發現，網頁圖表的替代文字多半只有籠統的主題，缺少圖表類型、座標軸、趨勢與異常值，視障使用者因此拿不到圖表真正要傳達的資訊。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "screen-reader", "type": "related" }]
+  },
+  "screen-reader": {
+    "term": "Screen Reader（螢幕閱讀器）",
+    "definition": "把螢幕上的文字與介面元素轉成語音或點字輸出的輔助科技，使用者以鍵盤在頁面結構中移動、逐項聆聽內容，常見的有 JAWS、NVDA 與 VoiceOver。",
+    "application": "SeeChart 的參與者都有使用 JAWS 或 NVDA 的經驗；他們指出用螢幕閱讀器逐格讀資料表時，很難記住目前位置與所屬欄位，因此 SeeChart 導覽時會告知使用者目前在圖表的開頭、中間還是結尾。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [{ "slug": "alt-text", "type": "related" }]
+  },
+  "counterbalancing": {
+    "term": "Counterbalancing（平衡順序）",
+    "definition": "受試者內設計中安排條件順序的方法：讓不同受試者以不同順序經歷各條件（例如完全輪換或拉丁方陣），使每個條件出現在前段與後段的機會相同，藉此抵銷練習、疲勞等順序效應。",
+    "application": "SeeChart 每位參與者要在 8 種條件組合下各做 2 次任務，作者以平衡順序安排，避免某種摘要類型剛好都排在後段，因熟練度提高而占到便宜。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["seechart-accessible-visualization"],
+    "relatedNodes": [
+      { "slug": "order-effect", "type": "related" },
+      { "slug": "within-subject-design", "type": "related" },
+      { "slug": "latin-square", "type": "related" }
+    ]
+  },
+  "latin-square": {
+    "term": "Latin Square（拉丁方陣）",
+    "definition": "一種 n × n 的排列方式：n 個符號在每一列、每一行都恰好出現一次。用在實驗設計時，每一列代表一組受試者的條件順序，讓每個條件在每個順序位置都恰好出現一次，不必窮舉全部 n! 種順序，也能平衡順序效應。例如 A、B、C 三個條件，只需要 ABC、BCA、CAB 三種順序。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "counterbalancing", "type": "related" },
+      { "slug": "order-effect", "type": "related" }
+    ]
+  },
+  "intrinsic-cognitive-load": {
+    "term": "Intrinsic Cognitive Load（內在認知負荷）",
+    "definition": "來自內容本身複雜度的負荷，取決於需要同時處理的元素數量、元素之間的交互關係，以及學習者的先備知識：同樣的內容，對新手負荷較高、對熟手較低。它無法靠改善呈現方式消除，只能透過拆解內容、循序漸進來管理。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "related" }
+    ]
+  },
+  "extraneous-cognitive-load": {
+    "term": "Extraneous Cognitive Load（外在認知負荷）",
+    "definition": "因資訊呈現方式或設計不佳而額外產生的負荷，和要理解的內容本身無關，例如得在分散的圖與文字之間來回對照，或被多餘、重複的資訊干擾。這是介面與教學設計最主要要降低的負荷。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "germane-cognitive-load", "type": "contrasts-with" }
+    ]
+  },
+  "germane-cognitive-load": {
+    "term": "Germane Cognitive Load（增生認知負荷）",
+    "definition": "投入在理解內容、建構與整合基模（schema）上的心力，對學習有益。降低外在負荷後，空出的工作記憶可以用在這類處理上。後期的認知負荷理論中，也有人主張它不是獨立的第三種負荷，而是分配給內在負荷的工作記憶資源。",
+    "category": "HCI",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cognitive-load", "type": "related" },
+      { "slug": "intrinsic-cognitive-load", "type": "related" },
+      { "slug": "extraneous-cognitive-load", "type": "contrasts-with" }
+    ]
+  }
 }
