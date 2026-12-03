@@ -1,0 +1,38 @@
+@use "../styles/tokens" as *;
+
+// 給 context/ToastContext.tsx 用：固定在導覽列下方中間，外觀沿用 Alert 的配色，
+// 只補上浮在內容上需要的實心底色和陰影
+.region {
+  position: fixed;
+  // --nav-h 是 NavBar 量出的即時高度，貼在導覽列下面才不會被它蓋住
+  top: calc(var(--nav-h, 0px) + #{$space-4});
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60; // 高於 NavBar 的 z-50
+  pointer-events: none;
+}
+
+.toast {
+  background-color: $color-bg;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  white-space: nowrap;
+  animation: toast-in 250ms ease-out both;
+}
+
+.leaving {
+  animation: toast-out 200ms ease-in both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

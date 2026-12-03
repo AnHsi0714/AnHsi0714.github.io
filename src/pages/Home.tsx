@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope, faPalette } from "@fortawesome/free-solid-svg-icons";
+import { faCopy, faEnvelope, faPalette } from "@fortawesome/free-solid-svg-icons";
 import projectsDataZh from "../../content/projects.json";
 import projectsDataEn from "../../content/projects.en.json";
 import Card from "../components/Card";
 import Chip from "../components/Chip";
 import Button from "../components/Button";
 import TextLink from "../components/TextLink";
+import Tooltip from "../components/Tooltip";
 import Reveal from "../components/Reveal";
 import FeaturedProjectsCarousel from "../components/FeaturedProjectsCarousel";
 import FeaturedArticlesCarousel from "../components/FeaturedArticlesCarousel";
@@ -16,6 +17,7 @@ import { useLocalized } from "../lib/localized";
 import { usePublishedArticles } from "../lib/articles";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useTranslation } from "../i18n/useTranslation";
+import { useToast } from "../context/ToastContext";
 
 const researchInterestTags = [
   { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
@@ -31,6 +33,17 @@ export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured);
   const articles = usePublishedArticles();
   const featuredArticles = articles.filter((article) => article.featured);
+  const { showToast } = useToast();
+
+  // mailto 在沒設定郵件軟體的電腦上點了沒反應，旁邊多給一顆直接複製的按鈕
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(t.home.email);
+      showToast(t.home.emailCopied, "success");
+    } catch {
+      showToast(t.home.copyFailed, "error");
+    }
+  };
 
   const socialLinks = [
     {
@@ -164,22 +177,38 @@ export default function Home() {
         as="section"
         className="flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-[var(--color-border)] pt-8 text-sm"
       >
-        {socialLinks.map(({ href, icon, label }) => (
-          <a
-            key={href}
-            href={href}
-            target={href.startsWith("mailto:") ? undefined : "_blank"}
-            rel={href.startsWith("mailto:") ? undefined : "noreferrer"}
-            className="inline-flex items-center gap-2 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
-          >
-            <FontAwesomeIcon
-              icon={icon}
-              className="text-base"
-              aria-hidden="true"
-            />
-            {label}
-          </a>
-        ))}
+        {socialLinks.map(({ href, icon, label }) => {
+          const isMailto = href.startsWith("mailto:");
+          return (
+            <span key={href} className="inline-flex items-center gap-2">
+              <a
+                href={href}
+                target={isMailto ? undefined : "_blank"}
+                rel={isMailto ? undefined : "noreferrer"}
+                className="inline-flex items-center gap-2 text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)]"
+              >
+                <FontAwesomeIcon
+                  icon={icon}
+                  className="text-base"
+                  aria-hidden="true"
+                />
+                {label}
+              </a>
+              {isMailto && (
+                <Tooltip content={t.home.copyEmail} underline={false} focusable={false}>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    aria-label={t.home.copyEmail}
+                    className="inline-flex cursor-pointer items-center text-[var(--color-text-muted)] transition-colors hover:text-[var(--color-primary)] pointer-coarse:min-h-11 pointer-coarse:min-w-11 pointer-coarse:justify-center"
+                  >
+                    <FontAwesomeIcon icon={faCopy} aria-hidden="true" />
+                  </button>
+                </Tooltip>
+              )}
+            </span>
+          );
+        })}
       </Reveal>
     </div>
   );

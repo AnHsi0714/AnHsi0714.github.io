@@ -73,6 +73,23 @@ html[data-view-transition="language"]::view-transition-new(site-nav) {
 ::view-transition-group(site-nav) {
   animation: none;
 }
+/* 主題切換的圓形展開（ThemeToggle）：新畫面的 clip-path 由 JS 動畫控制，
+   這裡把預設的交叉淡化關掉，舊畫面原地不動、新畫面不混色，圓的邊緣才會俐落。 */
+html[data-view-transition="theme"]::view-transition-old(root),
+html[data-view-transition="theme"]::view-transition-new(root),
+html[data-view-transition="theme"]::view-transition-old(site-nav),
+html[data-view-transition="theme"]::view-transition-new(site-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* 新畫面是即時畫面，元素自己的顏色過渡（transition-colors）會在圓裡再淡一次，
+   轉場期間先關掉，讓圓內一開始就是新主題的顏色。
+   切換鈕的圓鈕（data-theme-knob）例外：它的滑動就是按鈕本身的回饋，關掉會像瞬移 */
+html[data-view-transition="theme"] *:not([data-theme-knob]),
+html[data-view-transition="theme"] *::before,
+html[data-view-transition="theme"] *::after {
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

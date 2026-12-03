@@ -93,6 +93,9 @@ export interface Strings {
     quickLinkMiniWorks: string;
     quickLinkMiniWorksDesc: string;
     email: string;
+    copyEmail: string;
+    emailCopied: string;
+    copyFailed: string;
   };
   about: {
     skills: string;
@@ -391,6 +394,9 @@ export const strings: Record<"zh" | "en", Strings> = {
       quickLinkMiniWorks: "小作品",
       quickLinkMiniWorksDesc: "名片、Codepen 練習等課堂與課外小品",
       email: "zhenganxi8@gmail.com",
+      copyEmail: "複製 email",
+      emailCopied: "已複製 email",
+      copyFailed: "複製失敗，請手動選取",
     },
     about: {
       skills: "專業技能",
@@ -715,6 +721,9 @@ export const strings: Record<"zh" | "en", Strings> = {
       quickLinkMiniWorksDesc:
         "Name card, Codepen experiments, and other small pieces",
       email: "zhenganxi8@gmail.com",
+      copyEmail: "Copy email",
+      emailCopied: "Email copied",
+      copyFailed: "Couldn't copy, please select it manually",
     },
     about: {
       skills: "Skills",

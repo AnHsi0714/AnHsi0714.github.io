@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router-dom'
 import { router } from './router'
 import { LanguageProvider } from './context/LanguageContext'
 import { TrailProvider } from './context/TrailContext'
+import { ToastProvider } from './context/ToastContext'
 import './index.css'
 
 const queryClient = new QueryClient()
@@ -13,9 +14,11 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <LanguageProvider>
       <TrailProvider>
-        <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} />
-        </QueryClientProvider>
+        <ToastProvider>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </ToastProvider>
       </TrailProvider>
     </LanguageProvider>
   </StrictMode>,
