@@ -141,10 +141,16 @@ function ToastDemo() {
       <Button variant="secondary" onClick={() => showToast("這是一則提示訊息")}>
         info
       </Button>
-      <Button variant="secondary" onClick={() => showToast("已複製 email", "success")}>
+      <Button
+        variant="secondary"
+        onClick={() => showToast("已開始下載履歷", "success")}
+      >
         success
       </Button>
-      <Button variant="secondary" onClick={() => showToast("複製失敗，請手動選取", "error")}>
+      <Button
+        variant="secondary"
+        onClick={() => showToast("下載失敗，請稍後再試", "error")}
+      >
         error
       </Button>
     </div>
@@ -164,8 +170,15 @@ export default function ComponentsPreview() {
     <div className="flex flex-col gap-10">
       <TableOfContents
         title="元件目錄"
-        sections={SECTIONS.map(({ id, label }) => ({ id, text: label, level: 2 as const }))}
-        backLink={{ to: "/playground", label: t.playground.miniWorks.backToPlayground }}
+        sections={SECTIONS.map(({ id, label }) => ({
+          id,
+          text: label,
+          level: 2 as const,
+        }))}
+        backLink={{
+          to: "/playground",
+          label: t.playground.miniWorks.backToPlayground,
+        }}
       />
       <section id="button" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Button</h2>
@@ -335,7 +348,12 @@ export default function ComponentsPreview() {
         </p>
         <div className="mt-2 flex max-w-sm flex-col gap-4">
           <Input label="暱稱" floatingLabel />
-          <Input label="Email" type="email" floatingLabel defaultValue="hello@example.com" />
+          <Input
+            label="Email"
+            type="email"
+            floatingLabel
+            defaultValue="hello@example.com"
+          />
           <Input label="邀請碼" floatingLabel error="邀請碼無效或已使用" />
         </div>
       </section>
@@ -455,7 +473,8 @@ export default function ComponentsPreview() {
           </Tooltip>
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          CategoryTooltip：包在 Chip 外面、不畫底線的版本，用在知識點分類縮寫（hover 顯示全名）。
+          CategoryTooltip：包在 Chip
+          外面、不畫底線的版本，用在知識點分類縮寫（hover 顯示全名）。
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {["ALGO", "EVAL", "FLT", "NLP"].map((cat) => (
