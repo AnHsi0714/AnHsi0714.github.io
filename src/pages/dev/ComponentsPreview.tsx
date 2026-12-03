@@ -18,6 +18,7 @@ import knowledgeData from "../../../content/knowledge.json";
 import type { KnowledgeNode } from "../../types/content";
 import { useToast } from "../../context/ToastContext";
 import { useShake } from "../../hooks/useShake";
+import { useTranslation } from "../../i18n/useTranslation";
 
 const knowledgeMap = knowledgeData as Record<string, KnowledgeNode>;
 
@@ -151,6 +152,7 @@ function ToastDemo() {
 }
 
 export default function ComponentsPreview() {
+  const { t } = useTranslation();
   const [chipSelectedDemo, setChipSelectedDemo] = useState<string[]>(["all"]);
   const toggleChipDemo = (key: string) => {
     setChipSelectedDemo((prev) =>
@@ -163,6 +165,7 @@ export default function ComponentsPreview() {
       <TableOfContents
         title="元件目錄"
         sections={SECTIONS.map(({ id, label }) => ({ id, text: label, level: 2 as const }))}
+        backLink={{ to: "/playground", label: t.playground.miniWorks.backToPlayground }}
       />
       <section id="button" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Button</h2>
