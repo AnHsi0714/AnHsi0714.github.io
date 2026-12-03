@@ -130,7 +130,7 @@ export default function TableOfContents({ title, sections, backLink, tint }: Tab
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="square"
-            className="h-[18px] w-[18px]"
+            className="toc-back-icon h-[18px] w-[18px]"
           >
             <path d="M16 10H4M9 5l-5 5 5 5" />
           </svg>

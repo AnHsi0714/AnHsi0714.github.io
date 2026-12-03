@@ -193,6 +193,14 @@ html[data-view-transition="theme"] *::after {
 .toc-icon::after {
   top: 6px;
 }
+/* 回列表箭頭：hover／鍵盤 focus 時往左滑一小段，暗示「往回走」，時間跟 burger 的轉動一致 */
+.toc-back-icon {
+  transition: transform 0.3s ease;
+}
+.toc-btn:hover .toc-back-icon,
+.toc-btn:focus-visible .toc-back-icon {
+  transform: translateX(-4px);
+}
 /* hover／鍵盤 focus／展開時 burger 轉 90 度 */
 .toc-btn:hover .toc-icon,
 .toc-btn:focus-visible .toc-icon,
