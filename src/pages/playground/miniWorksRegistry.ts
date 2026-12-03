@@ -9,6 +9,8 @@ export interface MiniWorkDefinition {
   Component: ComponentType;
   label: (t: Strings) => string;
   desc: (t: Strings) => string;
+  // 左上角回列表鈕的線條／箭頭色，取自作品頁 scss 裡的配色，按鈕才會融進作品底色
+  tint: string;
 }
 
 // 每個小作品的骨架（router 用的頁面元件）跟列表卡文案都集中在這裡，之後
@@ -20,18 +22,22 @@ export const miniWorks: MiniWorkDefinition[] = [
     Component: NameCardPage,
     label: (t) => t.playground.miniWorks.nameCardLabel,
     desc: (t) => t.playground.miniWorks.nameCardDesc,
+    tint: "#ffecdb",
   },
   {
     slug: "brand-guide",
     Component: BrandGuidePage,
     label: (t) => t.playground.miniWorks.brandGuideLabel,
     desc: (t) => t.playground.miniWorks.brandGuideDesc,
+    // 頂端 header 是淺青綠（#79b4a9），白線看不清楚，改用作品自己的墨綠
+    tint: "#095256",
   },
   {
     slug: "weather-box",
     Component: WeatherBoxPage,
     label: (t) => t.playground.miniWorks.weatherBoxLabel,
     desc: (t) => t.playground.miniWorks.weatherBoxDesc,
+    tint: "#f3f3f3",
   },
 ];
 

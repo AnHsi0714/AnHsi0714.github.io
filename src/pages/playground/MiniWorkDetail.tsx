@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import EmptyState from "../../components/EmptyState";
+import TableOfContents from "../../components/TableOfContents";
 import TextLink from "../../components/TextLink";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { useTranslation } from "../../i18n/useTranslation";
@@ -32,6 +33,17 @@ export default function MiniWorkDetail() {
     );
   }
 
+  // 回列表統一用左上角的箭頭鈕（同文章頁的回列表鈕），各小作品頁不用自己放
   const Page = work.Component;
-  return <Page />;
+  return (
+    <>
+      <TableOfContents
+        title=""
+        sections={[]}
+        backLink={{ to: "/playground/mini-works", label: t.playground.miniWorks.backToList }}
+        tint={work.tint}
+      />
+      <Page />
+    </>
+  );
 }

@@ -16,6 +16,7 @@ import Reveal from "../../components/Reveal";
 import NameParticles from "../../components/NameParticles";
 import TextLink from "../../components/TextLink";
 import { useTranslation } from "../../i18n/useTranslation";
+import { useToast } from "../../context/ToastContext";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
 import { deriveExcerpt } from "../../lib/markdown";
 
@@ -285,6 +286,7 @@ function AchievementItem({
 }
 
 export default function About() {
+  const { showToast } = useToast();
   const { t, language } = useTranslation();
   const data = content[language];
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -464,7 +466,14 @@ export default function About() {
 
           <Reveal>
             <div id="resume" className="flex flex-col items-start gap-2 pt-6">
-              <a href="/resume.pdf" download>
+              {/* 瀏覽器的下載提示很不起眼（有的只在角落閃一下），點了給個確認 */}
+              <a
+                href="/resume.pdf"
+                download
+                onClick={() =>
+                  showToast(t.about.resumeDownloadStarted, "success")
+                }
+              >
                 <Button type="button">{t.about.downloadResume}</Button>
               </a>
             </div>

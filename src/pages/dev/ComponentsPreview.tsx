@@ -16,6 +16,9 @@ import TextLink from "../../components/TextLink";
 import Tooltip from "../../components/Tooltip";
 import knowledgeData from "../../../content/knowledge.json";
 import type { KnowledgeNode } from "../../types/content";
+import { useToast } from "../../context/ToastContext";
+import { useShake } from "../../hooks/useShake";
+import { useTranslation } from "../../i18n/useTranslation";
 
 const knowledgeMap = knowledgeData as Record<string, KnowledgeNode>;
 
@@ -25,7 +28,9 @@ const SECTIONS = [
   { id: "badge", label: "Badge" },
   { id: "chip", label: "Chip" },
   { id: "input", label: "Input" },
+  { id: "shake", label: "useShake" },
   { id: "alert", label: "Alert" },
+  { id: "toast", label: "Toast" },
   { id: "loading", label: "Loading" },
   { id: "progress-bar", label: "ProgressBar" },
   { id: "text-link", label: "TextLink" },
@@ -96,7 +101,64 @@ function ModalDemo() {
   );
 }
 
+function ShakeDemo() {
+  const { ref, shake } = useShake();
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+
+  const submit = () => {
+    if (code === "1234") {
+      setError("");
+      return;
+    }
+    setError("邀請碼無效或已使用");
+    shake();
+  };
+
+  return (
+    <div className="mt-3 flex max-w-sm flex-col gap-3">
+      <div ref={ref}>
+        <Input
+          label="邀請碼"
+          floatingLabel
+          value={code}
+          onChange={(event) => setCode(event.target.value)}
+          error={error || undefined}
+        />
+      </div>
+      <Button className="self-start" onClick={submit}>
+        送出（輸入 1234 以外都會晃）
+      </Button>
+    </div>
+  );
+}
+
+function ToastDemo() {
+  const { showToast } = useToast();
+
+  return (
+    <div className="mt-3 flex flex-wrap gap-3">
+      <Button variant="secondary" onClick={() => showToast("這是一則提示訊息")}>
+        info
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => showToast("已開始下載履歷", "success")}
+      >
+        success
+      </Button>
+      <Button
+        variant="secondary"
+        onClick={() => showToast("下載失敗，請稍後再試", "error")}
+      >
+        error
+      </Button>
+    </div>
+  );
+}
+
 export default function ComponentsPreview() {
+  const { t } = useTranslation();
   const [chipSelectedDemo, setChipSelectedDemo] = useState<string[]>(["all"]);
   const toggleChipDemo = (key: string) => {
     setChipSelectedDemo((prev) =>
@@ -108,7 +170,15 @@ export default function ComponentsPreview() {
     <div className="flex flex-col gap-10">
       <TableOfContents
         title="元件目錄"
-        sections={SECTIONS.map(({ id, label }) => ({ id, text: label, level: 2 as const }))}
+        sections={SECTIONS.map(({ id, label }) => ({
+          id,
+          text: label,
+          level: 2 as const,
+        }))}
+        backLink={{
+          to: "/playground",
+          label: t.playground.miniWorks.backToPlayground,
+        }}
       />
       <section id="button" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Button</h2>
@@ -273,6 +343,27 @@ export default function ComponentsPreview() {
             error="邀請碼無效或已使用"
           />
         </div>
+        <p className="mt-4 text-sm text-[var(--color-text-muted)]">
+          浮動標籤（floatingLabel）
+        </p>
+        <div className="mt-2 flex max-w-sm flex-col gap-4">
+          <Input label="暱稱" floatingLabel />
+          <Input
+            label="Email"
+            type="email"
+            floatingLabel
+            defaultValue="hello@example.com"
+          />
+          <Input label="邀請碼" floatingLabel error="邀請碼無效或已使用" />
+        </div>
+      </section>
+
+      <section id="shake" className="scroll-mt-20">
+        <h2 className="text-xl font-bold">useShake</h2>
+        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+          搖晃行為：ref 掛到要晃的元素，出錯時呼叫 shake()
+        </p>
+        <ShakeDemo />
       </section>
 
       <section id="alert" className="scroll-mt-20">
@@ -282,6 +373,14 @@ export default function ComponentsPreview() {
           <Alert variant="success">操作成功</Alert>
           <Alert variant="error">邀請碼無效或已使用</Alert>
         </div>
+      </section>
+
+      <section id="toast" className="scroll-mt-20">
+        <h2 className="text-xl font-bold">Toast</h2>
+        <p className="mt-1 text-sm text-[var(--color-text-muted)]">
+          useToast().showToast(訊息, variant)，外觀沿用 Alert 配色
+        </p>
+        <ToastDemo />
       </section>
 
       <section id="loading" className="scroll-mt-20">
@@ -374,7 +473,8 @@ export default function ComponentsPreview() {
           </Tooltip>
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          CategoryTooltip：包在 Chip 外面、不畫底線的版本，用在知識點分類縮寫（hover 顯示全名）。
+          CategoryTooltip：包在 Chip
+          外面、不畫底線的版本，用在知識點分類縮寫（hover 顯示全名）。
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {["ALGO", "EVAL", "FLT", "NLP"].map((cat) => (

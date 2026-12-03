@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { scrollBehavior } from "../lib/motion";
 import type { MarkdownHeading, MarkdownHeadingLevel } from "../lib/markdown";
@@ -7,6 +7,8 @@ interface TableOfContentsProps {
   title: string;
   sections: MarkdownHeading[];
   backLink?: { to: string; label: string };
+  // 頁面有自己的底色時（如小作品），底框和按鈕改透明、線條和箭頭用這個顏色，融進作品裡
+  tint?: string;
 }
 
 // h2 為基準（不縮排），每深一級多縮一階；之後若正文出現 h4 會自動多縮一層，不用再改這裡
@@ -25,7 +27,7 @@ const WIDE_QUERY = "(min-width: 761px)";
 // 寬螢幕展開時會在 <html> 加 toc-open，讓 index.css 把 main 往右推而不是蓋住內容；
 // 窄螢幕改用遮罩，點遮罩、按 Esc 或點連結都會收起。
 // 跳轉靠 index.css 的 [id] scroll-margin-top 避開 sticky NavBar。
-export default function TableOfContents({ title, sections, backLink }: TableOfContentsProps) {
+export default function TableOfContents({ title, sections, backLink, tint }: TableOfContentsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   // 點目錄跳轉後鎖定被點的那一節：倒數幾節太短時捲不到頂端，頁底規則會誤亮最後一節。
@@ -101,17 +103,25 @@ export default function TableOfContents({ title, sections, backLink }: TableOfCo
 
   if (!hasHeadings && !backLink) return null;
 
+  const tintClass = tint ? "toc-tinted" : "";
+  const tintStyle = tint ? ({ "--toc-tint": tint } as CSSProperties) : undefined;
+
   return (
     <>
       {/* 按鈕底下的實心底：內文捲到按鈕附近時被蓋住，不會從按鈕旁邊透出來 */}
-      <div className="toc-bar" aria-hidden="true" />
+      <div
+        className={`toc-bar ${hasHeadings ? "" : "toc-bar-single"} ${tintClass}`}
+        style={tintStyle}
+        aria-hidden="true"
+      />
       {backLink && (
         <Link
           to={backLink.to}
           state={{ restoreScroll: true }}
           aria-label={backLink.label}
           data-tip={backLink.label}
-          className={`toc-btn ${hasHeadings ? "toc-btn-second" : ""}`}
+          className={`toc-btn ${hasHeadings ? "toc-btn-second" : ""} ${tintClass}`}
+          style={tintStyle}
         >
           <svg
             aria-hidden="true"
@@ -120,7 +130,7 @@ export default function TableOfContents({ title, sections, backLink }: TableOfCo
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="square"
-            className="h-[18px] w-[18px]"
+            className="toc-back-icon h-[18px] w-[18px]"
           >
             <path d="M16 10H4M9 5l-5 5 5 5" />
           </svg>

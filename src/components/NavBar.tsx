@@ -40,6 +40,8 @@ export default function NavBar() {
       ref={navRef}
       // 固定 view-transition-name：換頁淡入淡出時導覽列留在原地，只有內容在轉場（見 index.css）
       style={{ viewTransitionName: "site-nav" }}
+      // ThemeToggle 的圓形展開要找到這一層，換算導覽列快照內的圓心座標
+      data-site-nav
       className="sticky top-0 z-50 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--color-border)] bg-[var(--color-bg)] px-4 py-3"
     >
       {links.map((link) => (

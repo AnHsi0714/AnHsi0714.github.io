@@ -40,3 +40,42 @@
   font-size: $font-size-sm;
   color: $color-danger;
 }
+
+// 浮動標籤（floatingLabel）：標籤平常疊在框內當提示字，
+// 聚焦或有值時縮小、移到上框線，用底色把框線截斷
+.floatWrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.floatLabel {
+  position: absolute;
+  left: $space-3 - $space-1;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 $space-1;
+  font-size: $font-size-base;
+  color: $color-text-muted;
+  background-color: $color-bg;
+  pointer-events: none; // 點標籤時讓點擊落到 input
+  transition:
+    top $transition-fast,
+    font-size $transition-fast,
+    color $transition-fast;
+}
+
+.input:focus + .floatLabel,
+.input:not(:placeholder-shown) + .floatLabel {
+  top: 0;
+  font-size: 0.75rem;
+}
+
+.input:focus + .floatLabel {
+  color: $color-primary;
+}
+
+.floatError .floatLabel,
+.floatError .input:focus + .floatLabel {
+  color: $color-danger;
+}
