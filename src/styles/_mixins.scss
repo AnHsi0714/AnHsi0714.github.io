@@ -25,4 +25,10 @@
 
   #{$height-property}: calc(100vh - var(--nav-h, 4rem));
   #{$height-property}: calc(100dvh - var(--nav-h, 4rem));
+
+  // 有返回鈕／目錄的頁面（html.has-toc），main 頂端的留白是 64px 而不是 2rem（見 index.css），
+  // 改抵銷 64px，背景照樣貼齊導覽列，按鈕和底框就浮在滿版背景裡
+  :global(html.has-toc) & {
+    margin-top: -64px;
+  }
 }

@@ -104,6 +104,7 @@ export interface Strings {
     viewFullExperience: string;
     interests: string;
     downloadResume: string;
+    resumeDownloadStarted: string;
     professionalDirection: string;
   };
   experience: {
@@ -402,6 +403,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       viewFullExperience: "查看完整經歷 →",
       interests: "休閒興趣",
       downloadResume: "下載履歷",
+      resumeDownloadStarted: "開始下載履歷",
       professionalDirection: "專業方向",
     },
     experience: {
@@ -556,7 +558,8 @@ export const strings: Record<"zh" | "en", Strings> = {
       gotoApplication: (group: number) => `切換至第 ${group} 則應用說明`,
       graphViewLabel: "圖譜檢視 →",
       graphViewTitle: "知識圖譜",
-      graphViewSubtitle: "依先備知識、應用、對比等關係連起來的知識點，點一個節點進到該詞條頁面。",
+      graphViewSubtitle:
+        "依先備知識、應用、對比等關係連起來的知識點，點一個節點進到該詞條頁面。",
       graphViewMobileNotice: "手指拖曳可以旋轉視角，雙指縮放。",
     },
     creator: {
@@ -684,7 +687,8 @@ export const strings: Record<"zh" | "en", Strings> = {
       featuredFilterLabel: "Featured status",
       backToHome: "← Back to Home",
       pageNotFoundTitle: "Page not found",
-      pageNotFoundDesc: "The link may be incorrect, or this page doesn't exist.",
+      pageNotFoundDesc:
+        "The link may be incorrect, or this page doesn't exist.",
       loading: "Loading…",
     },
     home: {
@@ -726,6 +730,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       viewFullExperience: "View full experience →",
       interests: "Interests",
       downloadResume: "Download Resume",
+      resumeDownloadStarted: "Resume download started",
       professionalDirection: "Focus Areas",
     },
     experience: {
@@ -811,7 +816,8 @@ export const strings: Record<"zh" | "en", Strings> = {
         "button-game":
           "Click START to begin; click START again after each round",
         "drag-physics": "Hold the mouse to grab and drag objects on screen",
-        "mouse-move": "No clicking needed, just move the cursor to change the canvas",
+        "mouse-move":
+          "No clicking needed, just move the cursor to change the canvas",
       },
       livingHint: "The piece keeps changing on its own, just watch",
     },
@@ -887,7 +893,8 @@ export const strings: Record<"zh" | "en", Strings> = {
       graphViewTitle: "Knowledge Graph",
       graphViewSubtitle:
         "Knowledge nodes connected by prerequisite, application, and contrast relationships. Click a node to open its page.",
-      graphViewMobileNotice: "Drag with a finger to rotate the view, pinch to zoom.",
+      graphViewMobileNotice:
+        "Drag with a finger to rotate the view, pinch to zoom.",
     },
     creator: {
       inviteCode: "Invite Code",

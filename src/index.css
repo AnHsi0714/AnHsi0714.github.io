@@ -73,6 +73,23 @@ html[data-view-transition="language"]::view-transition-new(site-nav) {
 ::view-transition-group(site-nav) {
   animation: none;
 }
+/* 主題切換的圓形展開（ThemeToggle）：新畫面的 clip-path 由 JS 動畫控制，
+   這裡把預設的交叉淡化關掉，舊畫面原地不動、新畫面不混色，圓的邊緣才會俐落。 */
+html[data-view-transition="theme"]::view-transition-old(root),
+html[data-view-transition="theme"]::view-transition-new(root),
+html[data-view-transition="theme"]::view-transition-old(site-nav),
+html[data-view-transition="theme"]::view-transition-new(site-nav) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* 新畫面是即時畫面，元素自己的顏色過渡（transition-colors）會在圓裡再淡一次，
+   轉場期間先關掉，讓圓內一開始就是新主題的顏色。
+   切換鈕的圓鈕（data-theme-knob）例外：它的滑動就是按鈕本身的回饋，關掉會像瞬移 */
+html[data-view-transition="theme"] *:not([data-theme-knob]),
+html[data-view-transition="theme"] *::before,
+html[data-view-transition="theme"] *::after {
+  transition: none !important;
+}
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
@@ -130,6 +147,21 @@ html[data-view-transition="language"]::view-transition-new(site-nav) {
   html.toc-open .toc-bar {
     width: 280px;
   }
+  /* 只有回列表鈕、沒有目錄時只有一顆按鈕，底框也只墊一格（12 + 40 + 12 = 64px） */
+  .toc-bar.toc-bar-single {
+    width: 64px;
+  }
+}
+/* 浮在有自己底色的頁面上（小作品）：底框和按鈕都透明、透出作品的底色，
+   線條和箭頭改用 TableOfContents 的 tint 傳進來的顏色（--toc-tint） */
+.toc-bar.toc-tinted {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--toc-tint) 50%, transparent);
+}
+.toc-btn.toc-tinted {
+  background: transparent;
+  color: var(--toc-tint);
+  border-color: var(--toc-tint);
 }
 /* 回列表排在 burger 右邊：40px 寬 + 8px 間距 */
 .toc-btn-second {
@@ -160,6 +192,14 @@ html[data-view-transition="language"]::view-transition-new(site-nav) {
 }
 .toc-icon::after {
   top: 6px;
+}
+/* 回列表箭頭：hover／鍵盤 focus 時往左滑一小段，暗示「往回走」，時間跟 burger 的轉動一致 */
+.toc-back-icon {
+  transition: transform 0.3s ease;
+}
+.toc-btn:hover .toc-back-icon,
+.toc-btn:focus-visible .toc-back-icon {
+  transform: translateX(-4px);
 }
 /* hover／鍵盤 focus／展開時 burger 轉 90 度 */
 .toc-btn:hover .toc-icon,

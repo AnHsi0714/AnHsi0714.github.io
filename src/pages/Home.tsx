@@ -96,9 +96,13 @@ export default function Home() {
           {researchInterestTags.map((tag) => (
             <Link
               key={tag.label}
-              to={tag.slug ? `/knowledge/${tag.slug}` : "/knowledge?category=RES"}
+              to={
+                tag.slug ? `/knowledge/${tag.slug}` : "/knowledge?category=RES"
+              }
             >
-              <Chip clickable size="md">{tag.label}</Chip>
+              <Chip clickable size="md">
+                {tag.label}
+              </Chip>
             </Link>
           ))}
         </div>

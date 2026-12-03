@@ -15,19 +15,6 @@
   background-color: #222;
 }
 
-.back {
-  position: absolute;
-  top: 32px;
-  left: 24px;
-  font-size: 14px;
-}
-
-// 用 .page .back（雙層 class）拉高優先度，蓋過 TextLink 自己的 .link 顏色。
-.page .back {
-  color: #f3f3f3;
-  text-decoration-color: #f3f3f3;
-}
-
 .caption {
   margin: 0;
   font-size: 12px;
