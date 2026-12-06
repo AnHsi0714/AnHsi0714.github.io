@@ -1394,5 +1394,41 @@
       { "slug": "intrinsic-cognitive-load", "type": "related" },
       { "slug": "extraneous-cognitive-load", "type": "contrasts-with" }
     ]
+  },
+  "anchoring-effect": {
+    "term": "Anchoring Effect（錨定效應）",
+    "definition": "一種認知偏誤：人在做數值判斷時，會過度依賴最先接收到的資訊（錨點），後續的估計與調整都繞著這個錨點打轉、調整幅度不足。議價時先開高價，就是利用錨點拉高對方心中的合理範圍。",
+    "application": {
+      "leader-right-people-right-place": "這篇文章比較慈善拍賣任務中兩組的談判方式：Tana 先提出較高的募款目標，建立初始的心理基準，讓明星在後續評估合作條件時受到這個目標影響，比 John 保守的策略更能爭取空間。"
+    },
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["leader-right-people-right-place"],
+    "relatedNodes": [{ "slug": "halo-effect", "type": "related" }]
+  },
+  "halo-effect": {
+    "term": "Halo Effect（光環效應）",
+    "definition": "一種認知偏誤：對一個人某方面的印象（好或壞），會擴散影響對他其他方面的評價。負面版本有時稱為尖角效應（horn effect），例如因為一個人不擅長表達，就連帶低估他的想法。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "anchoring-effect", "type": "related" },
+      { "slug": "horn-effect", "type": "applies-to" }
+    ]
+  },
+  "horn-effect": {
+    "term": "Horn Effect（尖角效應）",
+    "definition": "光環效應的負面版本：對一個人某方面的負面印象，會擴散影響對他其他方面的評價，例如因為一個人不擅長表達，就連帶認為他的想法也沒有價值。",
+    "application": {
+      "prejudging-ideas-by-first-impression": "這篇文章中，團隊因為 Craig 口才不好、過去表現不受認同，連帶否定他的 DIY 箱子構想，正是尖角效應的例子；但這個構想最後反而符合任務核心並取得不錯的成果。"
+    },
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["prejudging-ideas-by-first-impression"],
+    "relatedNodes": [{ "slug": "halo-effect", "type": "prerequisite" }]
   }
 }
