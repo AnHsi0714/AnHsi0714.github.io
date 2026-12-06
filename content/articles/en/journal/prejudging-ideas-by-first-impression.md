@@ -3,7 +3,7 @@ type: journal
 section: notes
 title: "Poor Speaking Doesn't Mean Poor Ideas: First Impressions in The Apprentice's DIY Task"
 date: 2026-12-06
-categories: [Interpersonal Communication]
+categories: [Interpersonal Communication, Team Management]
 excerpt: "Starting from Craig's DIY box in season 3, episode 10 of The Apprentice, a look at what team members should do when they disagree with a leader's decision, the difference between how well someone speaks and how good their idea is, and how first impressions shape a team's judgment."
 ---
 

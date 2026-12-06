@@ -3,7 +3,7 @@ type: journal
 section: notes
 title: 口才不好不代表想法不好：從〈誰是接班人〉的 DIY 任務談偏見
 date: 2026-12-06
-categories: [人際溝通]
+categories: [人際溝通, 團隊管理]
 excerpt: 從《誰是接班人》第三季第十集 Craig 團隊的 DIY 箱子出發，討論組員不認同領導決策時該怎麼做、表達能力與想法好壞的區別，以及第一印象如何影響團隊判斷。
 ---
 
