@@ -1,10 +1,11 @@
 ---
 type: journal
 section: notes
-title: "Does Stepping Down Mean Taking Responsibility? Thoughts from The Apprentice"
+title: "Does Stepping Down Mean Taking Responsibility? Thoughts from The Apprentice's Motel Renovation Task"
 date: 2026-10-23
 categories: [Interpersonal Communication]
 excerpt: "Starting from why Brian was fired in season 3, episode 2 of The Apprentice, a rethink of what taking responsibility really means, extended to politicians who step down, and splitting responsibility into accountability, fitness for the role, and project responsibility."
+nextSlug: leader-right-people-right-place
 ---
 
 ## Backstory

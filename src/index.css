@@ -274,6 +274,8 @@ html[data-view-transition="theme"] *::after {
   text-decoration: none;
   border-left: 4px solid transparent;
   font-size: 0.95rem;
+  /* 目錄在 .prose 外，吃不到內文的孤字規則，這裡另外補上，避免標題換行後只剩「嗎？」 */
+  text-wrap: pretty;
 }
 .toc-drawer a:hover {
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
@@ -349,9 +351,9 @@ html.has-toc #main-content {
   --tw-prose-td-borders: var(--color-border);
 }
 
-/* 避免段落、列點、圖說的最後一行只剩一兩個字（孤字）。
+/* 避免段落、列點、圖說、表格儲存格的最後一行只剩一兩個字（孤字）。
    text-wrap: pretty 讓瀏覽器在斷行時把最後一行補到至少幾個字，不支援的瀏覽器會自動忽略。 */
-.prose :where(p, li, figcaption, blockquote) {
+.prose :where(p, li, figcaption, blockquote, td, th) {
   text-wrap: pretty;
 }
 

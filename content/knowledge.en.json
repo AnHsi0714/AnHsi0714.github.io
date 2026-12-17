@@ -1379,5 +1379,41 @@
       { "slug": "intrinsic-cognitive-load", "type": "related" },
       { "slug": "extraneous-cognitive-load", "type": "contrasts-with" }
     ]
+  },
+  "anchoring-effect": {
+    "term": "Anchoring Effect",
+    "definition": "A cognitive bias: when making numerical judgments, people rely too heavily on the first piece of information they receive (the anchor), and later estimates and adjustments stay too close to it. Opening a negotiation with a high price uses the anchor to raise the other side's sense of what's reasonable.",
+    "application": {
+      "leader-right-people-right-place": "This article compares how the two teams negotiated in the charity auction task: Tana opened with a high fundraising goal, setting an initial psychological reference point that could shape how the celebrities later weighed the terms, which gained more ground than John's cautious strategy."
+    },
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["leader-right-people-right-place"],
+    "relatedNodes": [{ "slug": "halo-effect", "type": "related" }]
+  },
+  "halo-effect": {
+    "term": "Halo Effect",
+    "definition": "A cognitive bias: an impression of a person in one area, good or bad, spills over into how we judge them in other areas. The negative version is sometimes called the horn effect, such as underrating someone's ideas because they aren't a good speaker.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "anchoring-effect", "type": "related" },
+      { "slug": "horn-effect", "type": "applies-to" }
+    ]
+  },
+  "horn-effect": {
+    "term": "Horn Effect",
+    "definition": "The negative form of the halo effect: a bad impression of a person in one area spills over into how we judge them in other areas, such as assuming someone's ideas have no value because they aren't a good speaker.",
+    "application": {
+      "prejudging-ideas-by-first-impression": "In this article, the team rejected Craig's DIY box idea because he was a poor speaker and his past performance wasn't well regarded, a case of the horn effect; yet the idea turned out to fit the core of the task and got good results."
+    },
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": ["prejudging-ideas-by-first-impression"],
+    "relatedNodes": [{ "slug": "halo-effect", "type": "prerequisite" }]
   }
 }
