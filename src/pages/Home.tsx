@@ -7,8 +7,8 @@ import projectsDataEn from "../../content/projects.en.json";
 import Card from "../components/Card";
 import Chip from "../components/Chip";
 import Button from "../components/Button";
-import TextLink from "../components/TextLink";
 import Reveal from "../components/Reveal";
+import RotatingWord from "../components/RotatingWord";
 import FeaturedProjectsCarousel from "../components/FeaturedProjectsCarousel";
 import FeaturedArticlesCarousel from "../components/FeaturedArticlesCarousel";
 import type { Project } from "../types/content";
@@ -86,11 +86,15 @@ export default function Home() {
           <span className="inline-block">{t.home.titleZh}</span>{" "}
           <span className="inline-block">{t.home.titleEn}</span>
         </h1>
-        <TextLink to="/about#research-interests" className="mt-3 block text-lg">
+        <p className="mt-3 text-pretty text-lg font-bold text-[var(--color-primary)]">
           {t.home.tagline}
-        </TextLink>
-        <p className="mt-5 max-w-3xl text-pretty text-sm leading-relaxed text-[var(--color-text-muted)]">
-          {t.home.bio}
+        </p>
+        <p className="mt-5 text-pretty text-sm leading-relaxed text-[var(--color-text-muted)]">
+          {t.home.bioRotating.before}
+          <RotatingWord
+            words={t.home.bioRotating.words}
+            after={t.home.bioRotating.after}
+          />
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           {researchInterestTags.map((tag) => (

@@ -8,6 +8,7 @@ import Input from "../../components/Input";
 import EmptyState from "../../components/EmptyState";
 import Reveal from "../../components/Reveal";
 import TextLink from "../../components/TextLink";
+import RotatingWord from "../../components/RotatingWord";
 import type { Project, ProjectStatus, ProjectTag } from "../../types/content";
 import { useLocalized } from "../../lib/localized";
 import { useTranslation } from "../../i18n/useTranslation";
@@ -123,7 +124,11 @@ export default function Projects() {
       <Reveal>
         <h1 className="text-2xl font-bold">{t.projects.title}</h1>
         <p className="mt-2 text-[var(--color-text-muted)]">
-          {t.projects.subtitle}
+          {t.projects.subtitleRotating.before}
+          <RotatingWord
+            words={t.projects.subtitleRotating.words}
+            after={t.projects.subtitleRotating.after}
+          />
         </p>
         <TextLink to="/knowledge" className="mt-1 block text-sm">
           {t.knowledge.entryPointHint}

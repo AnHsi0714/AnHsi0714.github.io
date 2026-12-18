@@ -78,6 +78,14 @@
     font-size: 0.875rem;
     color: var(--room-header-sub);
   }
+
+  // 標題下的輪播句：比操作說明大一級、用標題色。展場有自己一套隨主題變化的顏色，
+  // 輪播的詞預設的站台文字色在這裡換成展場的標題色
+  .tagline {
+    font-size: 1rem;
+    color: var(--room-header-title);
+    --rotating-word-color: var(--room-header-title);
+  }
 }
 
 /* 展牆本體：橫向密集牆，朝同一方向持續自動橫移（見 useWallAutoScroll.ts），使用者拖曳／滾輪／滑鼠移入時暫停讓路。每件作品捲到完全滑出左緣就被挪到當下最需要補件的那一列尾端重新排隊、順便換上
