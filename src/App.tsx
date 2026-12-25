@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Loading from './components/Loading'
 import NavBar from './components/NavBar'
 import { useTrail } from './context/TrailContext'
+import { rememberListSearch } from './lib/listReturn'
 import { scrollBehavior } from './lib/motion'
 import { useTranslation } from './i18n/useTranslation'
 
@@ -31,6 +32,11 @@ export default function App() {
       clearTrail()
     }
   }, [pathname, clearTrail])
+
+  // 記下列表頁目前的篩選參數，讓詳情頁的「回列表」連結能帶回去（見 lib/listReturn.ts）
+  useEffect(() => {
+    rememberListSearch(pathname, search)
+  }, [pathname, search])
 
   // React Router 不會自動捲到 hash 對應的元素、也不會在切換路由時重置捲動位置
   // （只有整頁重新載入時瀏覽器原生行為才會），SPA 內導覽（如 NavBar 的 CV、About

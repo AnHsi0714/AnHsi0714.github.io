@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faClock } from "@fortawesome/free-regular-svg-icons";
 import Card from "../../components/Card";
@@ -112,7 +112,27 @@ export default function Articles() {
   useDocumentTitle(`${t.articles.title} · Cheng An Hsi`, t.articles.subtitle);
   const articles = usePublishedArticles();
 
-  const [selectedSection, setSelectedSection] = useState<SectionFilter>("all");
+  // 篩選條件放在網址參數而不是元件 state：點進文章再返回（瀏覽器上一頁或「回列表」連結）時，
+  // 列表重新掛載後能從網址還原，不會被重置成預設值。用 replace 更新，避免每次調整都多一筆瀏覽紀錄。
+  const [searchParams, setSearchParams] = useSearchParams();
+  const updateParam = useCallback(
+    (key: string, value: string, defaultValue: string) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          if (value === defaultValue) params.delete(key);
+          else params.set(key, value);
+          return params;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const sectionParam = searchParams.get("section");
+  const selectedSection: SectionFilter =
+    SECTION_FILTERS.find(({ key }) => key === sectionParam)?.key ?? "all";
   const sectionArticles = useMemo(
     () =>
       selectedSection === "all"
@@ -122,12 +142,17 @@ export default function Articles() {
   );
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
-  const [titleQuery, setTitleQuery] = useState("");
-  const [minRating, setMinRating] = useState(0);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
-  const [featuredFilter, setFeaturedFilter] = useState<FeaturedFilter>("all");
+  const titleQuery = searchParams.get("q") ?? "";
+  const minRating = Number(searchParams.get("rating")) || 0;
+  const dateFrom = searchParams.get("from") ?? "";
+  const dateTo = searchParams.get("to") ?? "";
+  const sortOrder: SortOrder =
+    searchParams.get("sort") === "oldest" ? "oldest" : "newest";
+  const featuredParam = searchParams.get("featured");
+  const featuredFilter: FeaturedFilter =
+    featuredParam === "featured" || featuredParam === "not-featured"
+      ? featuredParam
+      : "all";
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -207,8 +232,10 @@ export default function Articles() {
             clickable
             selected={selectedSection === key}
             onClick={() =>
-              setSelectedSection((prev) =>
-                prev === key && key !== "all" ? "all" : key,
+              updateParam(
+                "section",
+                selectedSection === key && key !== "all" ? "all" : key,
+                "all",
               )
             }
           >
@@ -235,7 +262,7 @@ export default function Articles() {
                 label={t.articles.searchLabel}
                 placeholder={t.common.keywordPlaceholder}
                 value={titleQuery}
-                onChange={(event) => setTitleQuery(event.target.value)}
+                onChange={(event) => updateParam("q", event.target.value, "")}
                 className="w-40"
               />
 
@@ -243,7 +270,7 @@ export default function Articles() {
                 {t.articles.minRating}
                 <select
                   value={minRating}
-                  onChange={(event) => setMinRating(Number(event.target.value))}
+                  onChange={(event) => updateParam("rating", event.target.value, "0")}
                   className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg)] px-3 py-2 text-sm font-normal text-[var(--color-text)]"
                 >
                   <option
@@ -290,13 +317,13 @@ export default function Articles() {
                   label={t.common.startDate}
                   type="date"
                   value={dateFrom}
-                  onChange={(event) => setDateFrom(event.target.value)}
+                  onChange={(event) => updateParam("from", event.target.value, "")}
                 />
                 <Input
                   label={t.common.endDate}
                   type="date"
                   value={dateTo}
-                  onChange={(event) => setDateTo(event.target.value)}
+                  onChange={(event) => updateParam("to", event.target.value, "")}
                 />
               </div>
             </div>
@@ -317,8 +344,10 @@ export default function Articles() {
                   clickable
                   selected={featuredFilter === value}
                   onClick={() =>
-                    setFeaturedFilter((prev) =>
-                      prev === value && value !== "all" ? "all" : value,
+                    updateParam(
+                      "featured",
+                      featuredFilter === value && value !== "all" ? "all" : value,
+                      "all",
                     )
                   }
                 >
@@ -335,7 +364,7 @@ export default function Articles() {
                 type="button"
                 size="sm"
                 variant={sortOrder === "newest" ? "primary" : "secondary"}
-                onClick={() => setSortOrder("newest")}
+                onClick={() => updateParam("sort", "newest", "newest")}
               >
                 {t.common.newest}
               </Button>
@@ -343,7 +372,7 @@ export default function Articles() {
                 type="button"
                 size="sm"
                 variant={sortOrder === "oldest" ? "primary" : "secondary"}
-                onClick={() => setSortOrder("oldest")}
+                onClick={() => updateParam("sort", "oldest", "newest")}
               >
                 {t.common.oldest}
               </Button>
