@@ -1097,7 +1097,7 @@
     "wpa": {
       "term": "WPA (Win Probability Added)",
       "definition": "How much a team's win probability changes because of one action. Using WPA as the criterion swaps run expectancy for win probability, so inning and score are accounted for automatically.",
-      "application": "From the 4th inning on, the WPA steal threshold is clearly lower than the RE one: about 37-43%, 24-27%, and 31-35% in innings 6, 7, and 8, against 54-60% for RE, because the same run weighs more late in the game.",
+      "application": "In the 7th and 8th innings the WPA steal threshold is far below the RE one: about 26% and 33%, against about 57% and 60% for RE, while innings 2 to 6 are only slightly lower, because the same run weighs more late in the game.",
       "category": "DA",
       "status": "published",
       "relatedProjects": ["cpbl-steal-decision"],

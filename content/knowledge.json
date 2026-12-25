@@ -1112,7 +1112,7 @@
     "wpa": {
       "term": "WPA（Win Probability Added，勝率增值）",
       "definition": "一個行動前後，球隊勝率改變了多少。用勝率增值當判準，等於把得分期望值換成勝率，因此會自然考慮局數與比分。",
-      "application": "第 4 局起 WPA 版的盜壘門檻明顯低於 RE 版：第 6、7、8 局約 37–43%、24–27%、31–35%，RE 版則都在 54–60% 上下。原因是同一分在晚局份量更重。",
+      "application": "第 7、8 局 WPA 版的盜壘門檻大幅低於 RE 版：約 26%、33%，RE 版則約 57%、60%；第 2–6 局只略低於 RE 版。原因是同一分在晚局份量更重。",
       "category": "DA",
       "status": "published",
       "relatedProjects": ["cpbl-steal-decision"],
