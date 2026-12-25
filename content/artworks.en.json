@@ -433,5 +433,78 @@
     ],
     "openProcessingUrl": "https://openprocessing.org/@u455151/3027363",
     "description": "The path a ghost has walked."
+  },
+  {
+    "slug": "InvisibleWarTime",
+    "title": "The Invisible War: Time",
+    "date": "261206",
+    "images": [
+      "/images/gallery/InvisibleWarTime0.webp",
+      "/images/gallery/InvisibleWarTime1.webp",
+      "/images/gallery/InvisibleWarTime2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3078130",
+    "description": "Each piece carries a clock of its own and moves as it counts down. No one gives the order; no one is playing this game. Yet every time a piece comes to rest, hostility draws its lines anew: a one-sided gaze is a thin thread, a mutual standoff a seam of black and white. The war never shows itself. It only leaves its shape in the spaces between the pieces."
+  },
+  {
+    "slug": "InvisibleWarStalemate",
+    "title": "The Invisible War: Stalemate",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarStalemate0.webp",
+      "/images/gallery/InvisibleWarStalemate1.webp",
+      "/images/gallery/InvisibleWarStalemate2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079432",
+    "description": "The hour has come. The watched pieces pull at one another, rippling outward ring by ring."
+  },
+  {
+    "slug": "InvisibleWarContention",
+    "title": "The Invisible War: Contention",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarContention0.webp",
+      "/images/gallery/InvisibleWarContention1.webp",
+      "/images/gallery/InvisibleWarContention2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079448",
+    "description": "No longer content to watch, they turn to the ground beneath their feet, which is everything. Horses and chariots trample it again and again, and the land stains deeper; when the enemy arrives, the color fades little by little, and once it is gone, the land changes hands. Black and white erode each other across the gray board, back and forth, and what remains is not a victory but the traces of the battlefield."
+  },
+  {
+    "slug": "InvisibleWarBattlefield",
+    "title": "The Invisible War: Battlefield",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarBattlefield0.webp",
+      "/images/gallery/InvisibleWarBattlefield1.webp",
+      "/images/gallery/InvisibleWarBattlefield2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079492",
+    "description": "After the devastation comes a time to recover. Forests and lakes slowly take shape, turning the flat board into land with contours of its own, and once again a war begins. Paths are cut off, straight-line blades are stopped by the shadows of trees. The same rules, laid over different terrain, become war after war without end."
+  },
+  {
+    "slug": "InvisibleWarConflict",
+    "title": "The Invisible War: Conflict",
+    "date": "261211",
+    "images": [
+      "/images/gallery/InvisibleWarConflict0.webp",
+      "/images/gallery/InvisibleWarConflict1.webp",
+      "/images/gallery/InvisibleWarConflict2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079519",
+    "description": "An endless war needs someone to end it. At last, the invisible hand becomes yours. Choose a battlefield, fight fifty rounds against an opponent, and cross forests, lakes, wheat fields and mountain passes to seize the final glory."
+  },
+  {
+    "slug": "EchoMonster",
+    "title": "Echo Monster",
+    "date": "261213",
+    "images": [
+      "/images/gallery/EchoMonster0.webp",
+      "/images/gallery/EchoMonster1.webp",
+      "/images/gallery/EchoMonster2.webp",
+      "/images/gallery/EchoMonster3.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079204",
+    "description": "An egg, waiting to be woken by a voice. Keep calling and it hatches; how loud you are decides how many stars it swallows and how large it grows, how high or low you go shapes its markings and its tail, and the final sound gives it its color. Once a trait is chosen it never changes, so every little monster grows into the likeness of the voice that called it."
   }
 ]
