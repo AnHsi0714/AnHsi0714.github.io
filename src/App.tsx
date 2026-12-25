@@ -47,10 +47,30 @@ export default function App() {
   //    靠連結自己在 <Link state={{ restoreScroll: true }}> 標記意圖來還原對應路徑的位置。
   useEffect(() => {
     if (hash) {
-      const id = hash.slice(1)
-      const el = document.getElementById(id)
-      el?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
-      return
+      // useLocation 給的 hash 是百分比編碼過的，中文標題的 id（例如 #結論）要先解碼才找得到元素
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        // 編碼不合法就照原字串找
+      }
+      const scrollToTarget = () => {
+        const el = document.getElementById(id)
+        el?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+        return Boolean(el)
+      }
+      if (scrollToTarget()) return
+      // 直接打開或重新整理帶 hash 的網址時，頁面是 lazy 載入的，這時內容通常還沒渲染，
+      // 等目標元素出現再捲過去；等太久（網址的 hash 本來就不存在）就放棄
+      const observer = new MutationObserver(() => {
+        if (scrollToTarget()) observer.disconnect()
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      const timeout = window.setTimeout(() => observer.disconnect(), 3000)
+      return () => {
+        observer.disconnect()
+        window.clearTimeout(timeout)
+      }
     }
     if (navigationType === 'POP') {
       window.scrollTo(0, scrollPositionsByKey.get(key) ?? 0)
