@@ -2,13 +2,12 @@
 type: paper
 title: 2022 文獻筆記《SnapPI：瞭解個人資訊資料貼紙在限時動態的社群媒體上的日常使用》數據不只是數據：SnapPI 與社交情境中的個人數據分享
 date: 2026-08-08
+written: 2026-08-08 ~ 2026-08-09
 categories: [論文, HCI, 社群媒體]
 featured: true
 coverUrl: /images/articles/snappi-personal-data-stickers/sticker-creation-flow.png
 excerpt: 人們在日常社交情境中，會如何使用個人數據貼圖？這些貼圖對分享個人數據有什麼幫助，又會帶來哪些問題？
 ---
-
-> 撰寫期間：2026-08-08 – 2026-08-09
 
 **授權**：CC BY 4.0
 

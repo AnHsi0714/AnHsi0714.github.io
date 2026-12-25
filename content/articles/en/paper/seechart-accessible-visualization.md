@@ -2,11 +2,10 @@
 type: paper
 title: "2023 Paper Notes on 《SeeChart: Enabling Accessible Visualizations Through Interactive Natural Language Interface For People with Visual Impairments》: How Do People Who Can't See Charts “Read” Them?"
 date: 2026-11-29
+written: 2026-09-23 ~ 2026-11-29
 categories: [Paper, HCI, Accessibility]
 excerpt: Charts on the web are almost a blank for visually impaired users. How does SeeChart use natural language summaries and keyboard navigation to let them explore the data inside a chart too?
 ---
-
-> Written between: 2026-09-23 – 2026-11-29
 
 **Original paper**: [SeeChart: Enabling Accessible Visualizations Through Interactive Natural Language Interface For People with Visual Impairments](https://arxiv.org/pdf/2302.07742) (Md Zubair Ibne Alam, Shehnaz Islam, Enamul Hoque, IUI 2023)
 

@@ -4,11 +4,10 @@ title: '"Atomic Habits" Reading Notes: The Compounding Effect of Tiny Habits'
 author: James Clear
 rating: 5
 date: 2026-12-17
+written: 2026-12-16 ~ 2026-12-17
 categories: [Self-Improvement, Psychology]
 excerpt: "Keeping something up for the long run takes habits, not willpower. The ideas from Atomic Habits that struck me most, from environment design to starting small to identity, alongside my own experience."
 ---
-
-> Written between: 2026-12-16 – 2026-12-17
 
 ## Backstory
 

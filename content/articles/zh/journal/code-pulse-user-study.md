@@ -2,11 +2,10 @@
 type: journal
 title: 從 CodePulse 看一次 User Study
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: 拆解畢業專題 CodePulse 的一次使用者研究：研究問題、A/B 前後測的設計與執行、測驗表現與分數未顯著的解讀、回饋問卷中的學習信心與資訊負荷發現、研究限制，以及最後的反思。
 ---
-
-> 撰寫期間：2026-08-08 – 2026-08-08
 
 這篇記錄的是畢業專題 CodePulse 裡，我設計與執行的使用者研究，是〈[探索 HCI：從「好不好用」到「為什麼」](/articles/exploring-hci)〉的延伸。
 

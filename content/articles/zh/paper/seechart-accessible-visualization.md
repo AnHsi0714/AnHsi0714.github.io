@@ -2,11 +2,10 @@
 type: paper
 title: 2023 文獻筆記《SeeChart：透過互動式自然語言介面，讓視障使用者也能輕鬆使用的視覺化工具》看不見圖表的人，要怎麼「讀」圖表？
 date: 2026-11-29
+written: 2026-09-23 ~ 2026-11-29
 categories: [論文, HCI, 無障礙]
 excerpt: 網頁上的圖表對視障使用者幾乎是一片空白，SeeChart 如何用自然語言摘要與鍵盤導覽，讓他們也能探索圖表裡的資料？
 ---
-
-> 撰寫期間：2026-09-23 – 2026-11-29
 
 **原文連結**：[SeeChart：透過互動式自然語言介面，讓視障使用者也能輕鬆使用的視覺化工具](https://arxiv.org/pdf/2302.07742)（Md Zubair Ibne Alam、Shehnaz Islam、Enamul Hoque，IUI 2023）
 

@@ -2,12 +2,11 @@
 type: journal
 title: Learning "Good Design" Through CodePulse
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: Using five elements of good design (affordance, signifiers, feedback, mapping, and discoverability) to look back at the interface design of my capstone project, CodePulse.
 nextSlug: ai-interaction-five-principles
 ---
-
-> Written on 2026-08-08
 
 This piece is a companion to [Exploring HCI: From Usability to Understanding Why](/articles/exploring-hci). It records what I took away from a series of introductory videos on human-computer interaction[^1] about what makes a design "good," and the process of using those concepts to look back at CodePulse's interface.
 

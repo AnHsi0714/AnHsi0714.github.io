@@ -2,11 +2,10 @@
 type: journal
 title: A User Study, Seen Through CodePulse
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: "Breaking down a user study from my capstone project CodePulse: the research question, the design and execution of the A/B pre/post-test, test performance and why it wasn't significant, the survey's learning-confidence and information-load findings, study limitations, and a closing reflection."
 ---
-
-> Written on 2026-08-08 – 2026-08-08
 
 This piece is about a user study I designed and ran on CodePulse, my capstone project; it's a companion piece to [Exploring HCI: From Usability to Understanding Why](/articles/exploring-hci).
 

@@ -2,12 +2,11 @@
 type: tech
 title: "What NgRx Actually Does: State Management in Angular"
 date: 2026-09-02
+written: 2026-09-02
 categories: [Notes, Web, Technical]
 excerpt: "From encountering NgRx during an internship: breaking down Store, Action, Reducer, Effect, and Selector, why an Angular app needs a separate state-management layer at all, and which state doesn't need to go through the Store, Signal handles that instead."
 status: draft
 ---
-
-> Writing period: 2026-09-02
 
 ## Backstory
 

@@ -2,12 +2,11 @@
 type: journal
 title: 從 CodePulse 認識「好設計」
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: 用 affordance、signifiers、feedback、mapping、discoverability 五個好設計元素，回頭檢視畢業專題 CodePulse 的介面設計。
 nextSlug: ai-interaction-five-principles
 ---
-
-> 撰寫期間：2026-08-08
 
 這篇是〈[探索 HCI：從「好不好用」到「為什麼」](/articles/exploring-hci)〉的延伸，記錄我看了一系列人機互動概論的介紹影片[^1]後，對「什麼是好設計」的理解，以及回頭用這些概念檢視 CodePulse 介面設計的過程。
 

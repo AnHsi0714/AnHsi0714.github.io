@@ -2,11 +2,10 @@
 type: paper
 title: "2025 Paper Notes on 《Understanding How Personal Activities Are Shared In Short-form Videos》: Activity Sharing and Narrative Strategies in Short-form Video"
 date: 2026-09-07
+written: 2026-09-03 ~ 2026-09-07
 categories: [Paper, HCI, Social Media]
 excerpt: Analyzing TikTok short-form videos across running, sketching, and studying, looking at how sharers use narrative strategies like goal presentation, progress stamps, and numerical summaries to serve sharing goals such as informational support, emotional support, accountability, and self-presentation.
 ---
-
-> Written between: 2026-09-03 – 2026-09-07
 
 **Original paper**: [Understanding How Personal Activities Are Shared In Short-form Videos](https://denniswang.net/static/wang2025.pdf) (Dennis Wang, Jun Zhu, Daniel A. Epstein, CSCW 2025)
 
