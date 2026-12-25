@@ -48,14 +48,14 @@ Levels also contain items that help the player, such as mushrooms, fire flowers,
 
 ### Screenshots
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-  <img src="/images/projects/super-mario/gameimg (2).png" alt="Title screen" style="width: 100%; display: block;" />
-  <img src="/images/projects/super-mario/gameimg (1).png" alt="Level 1-2 gameplay" style="width: 100%; display: block;" />
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <img src="/images/projects/super-mario/gameimg (2).png" alt="Title screen" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
+  <img src="/images/projects/super-mario/gameimg (1).png" alt="Level 1-2 gameplay" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
 </div>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-  <img src="/images/projects/super-mario/gameimg (3).png" alt="Level 1-1 gameplay" style="width: 100%; display: block;" />
-  <img src="/images/projects/super-mario/gameimg (4).png" alt="Level 1-1, later section" style="width: 100%; display: block;" />
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start; margin-top: 1rem;">
+  <img src="/images/projects/super-mario/gameimg (3).png" alt="Level 1-1 gameplay" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
+  <img src="/images/projects/super-mario/gameimg (4).png" alt="Level 1-1, later section" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
 </div>
 
 ## Software Design

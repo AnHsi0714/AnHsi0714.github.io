@@ -30,11 +30,6 @@ Given participants' limited available time, they used the platform for about 20â
 
 Test performance, measured with <span data-term="normalized-gain">Normalized Gain</span>, trended positive in both groups but didn't reach statistical significance in either.
 
-<figure>
-  <img src="/images/projects/code-pulse/test-score.png" alt="Pre/post test-score comparison" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Pre/post test-score comparison</figcaption>
-</figure>
-
 ### Why the Test Scores Weren't Significant
 
 Looking back at participants' performance, I started to think this might not simply mean CodePulse had no learning effect: it could also have to do with question difficulty and participants' prior knowledge.
@@ -49,10 +44,16 @@ This was the first time it really hit me that an experiment's result isn't just 
 
 By contrast, users' <span data-term="learning-confidence">learning confidence</span>, their confidence in being able to go on and learn harder algorithms, reached statistical significance in both groups (university p < 0.001; high-school p = 0.021). That confidence was measured through a Likert-scale item participants self-rated on the survey, a form of <span data-term="self-reported-confidence">self-reported confidence</span>.
 
-<figure>
-  <img src="/images/projects/code-pulse/confidence-score.png" alt="Pre/post learning-confidence comparison" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Pre/post learning-confidence comparison</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/test-score.png" alt="Pre/post test-score comparison" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Pre/post test-score comparison</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/confidence-score.png" alt="Pre/post learning-confidence comparison" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Pre/post learning-confidence comparison</figcaption>
+  </figure>
+</div>
 
 On a separate item, users also tended to feel that CodePulse <span data-term="self-perceived-learning-effectiveness">made learning more intuitive</span> compared to traditional textbooks and slides, a subjective sense that this style of teaching helped more than the traditional one.
 
