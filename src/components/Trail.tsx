@@ -64,6 +64,9 @@ export default function Trail() {
             ) : (
               <Link
                 to={item.path}
+                // 跳回軌跡上的某一站，語意上是「回到剛才看的地方」，要還原離開時的捲動位置
+                // （見 App.tsx 的 restoreScroll），而不是像新開一頁那樣捲回最上面
+                state={{ restoreScroll: true }}
                 onClick={() => jumpTrailTo(item.trailIndex)}
                 className="truncate max-w-[10rem] hover:text-[var(--color-text)]"
               >
