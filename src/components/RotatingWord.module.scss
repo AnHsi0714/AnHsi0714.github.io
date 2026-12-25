@@ -1,0 +1,55 @@
+@use "../styles/tokens" as *;
+
+// 所有詞疊在同一格：隱形的 ghost 撐出「最長的詞 + 句尾文字」的寬度，正在打字的詞靠左，
+// 長短不一也不會推動格子外的文字。句尾文字（after）跟著詞一起放在格子裡、緊貼著詞，
+// 多出來的空白就被推到句子最後面，看起來不會像詞跟標點之間破了一個洞。
+.slot {
+  display: inline-grid;
+  justify-items: start;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+}
+
+// 輪播的詞本身：放大一級、加粗，在句子裡跳出來；句尾文字維持原本的字級
+.word {
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+// 畫面上的字（撐寬度的 ghost、打到一半的詞）都放在 ::before 的 content 而不是 DOM 文字：
+// 偽元素不會被選取、複製、Ctrl+F 搜到，也不會出現在閱讀模式或搜尋引擎抓到的內文裡
+.slot [data-label]::before {
+  content: attr(data-label);
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+// 詞用文字色而不是主色：站上「主色＋粗體」是連結（TextLink）的樣式，輪播的詞不能點，
+// 用主色會讓人以為可以點。所在區塊底色特殊時（如畫廊展場）用 --rotating-word-color 覆寫
+.plain {
+  color: var(--rotating-word-color, #{$color-text});
+}
+
+// 打字游標：打字／刪字時常亮，停住時閃爍
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: var(--rotating-word-color, #{$color-text});
+}
+
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

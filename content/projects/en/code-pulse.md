@@ -117,21 +117,22 @@ Test performance was measured with <span data-term="normalized-gain">Normalized 
 
 <span data-term="normalized-gain">Normalized Gain</span> was 0.230 for the high-school group and 0.222 for the university group, both trending positive, but neither pre/post difference reached statistical significance (high-school p = 0.214; university p = 0.292). This is likely influenced by the limited sample size and short session length, so the results don't yet support a claim that the platform significantly improves test performance.
 
-<figure>
-  <img src="/images/projects/code-pulse/test-score.png" alt="Pre/post test-score comparison" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Pre/post test-score comparison</figcaption>
-</figure>
-
 Looking back at participants' performance, this might not simply mean CodePulse had no learning effect: it could also have to do with question difficulty and participants' prior knowledge. Some higher-performing participants (the university sophomores) could already reliably answer the easier questions on the pre-test. For the harder questions, participants who already understood a concept tended to get it right on both tests, and those who didn't tended to get it wrong on both, a ceiling effect that left little room for scores to move regardless of what they picked up from the platform. The high-school group, by contrast, was more prone to guessing, which made their pre/post scores less stable to begin with and further weakened the scores' ability to reflect actual learning. Separately, some questions may have been beyond what participants with weaker prior knowledge could grasp to begin with, so a single short session wasn't enough to translate into better quiz performance.
 
 ### Learning Confidence and Survey Feedback
 
 By contrast, <span data-term="learning-confidence">learning confidence</span> improved significantly in both groups (university p < 0.001; high-school p = 0.021). That confidence was measured through a Likert-scale item participants self-rated on the survey, a form of <span data-term="self-reported-confidence">self-reported confidence</span>, indicating participants felt more confident about learning algorithms after using the platform. This is an early signal that the dynamic visualization may help build learners' confidence and motivation around algorithm concepts.
 
-<figure>
-  <img src="/images/projects/code-pulse/confidence-score.png" alt="Pre/post learning-confidence comparison" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Pre/post learning-confidence comparison</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/test-score.png" alt="Pre/post test-score comparison" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Pre/post test-score comparison</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/confidence-score.png" alt="Pre/post learning-confidence comparison" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Pre/post learning-confidence comparison</figcaption>
+  </figure>
+</div>
 
 In survey feedback, "step-by-step execution animation" was the highest-rated visualization feature for clarity and usefulness (4.18/5); it was also the most-picked item when participants multi-selected which tools helped their learning (37/56); and when asked which single feature they'd keep if they could only keep one, it was again the most-picked answer (19/56, ahead of the second most-picked, basic error detection, at 12/56). Three independent questions point to the same conclusion: step-by-step execution animation is the platform's core value in users' minds. Separately, <span data-term="self-perceived-learning-effectiveness">"helped me understand abstract data-structure operations"</span> was the highest-rated item in the "understanding and learning" category (4.11/5), a self-perceived learning effectiveness item asking whether participants felt the platform helped them learn better, evidence that stands separately from the objective learning outcome shown in the test scores. The item "I could find and use features quickly without guidance" averaged only 3.46/5, one of the lower-rated items on the survey, echoing the open-ended feedback noting the platform still has a noticeable learning curve on first use and that some features aren't positioned intuitively.
 

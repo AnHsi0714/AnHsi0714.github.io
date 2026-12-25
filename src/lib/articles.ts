@@ -48,6 +48,7 @@ function parseArticle(slug: string, raw: string): Article {
         ? Number(data.readingMinutes)
         : estimateReadingMinutes(body, type),
     nextSlug: data.nextSlug || undefined,
+    written: data.written || undefined,
   };
 }
 

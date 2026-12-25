@@ -3,12 +3,11 @@ type: journal
 section: notes
 title: 探索 HCI：從「好不好用」到「為什麼」
 date: 2026-08-08
+written: 2026-07-25 ~ 2026-08-08
 categories: [HCI]
 excerpt: 記錄我從資工系的格格不入到意外接觸 HCI 領域的心得。
 nextSlug: code-pulse-good-design
 ---
-
-> 撰寫期間：2026-07-25 – 2026-08-08
 
 這是一篇記錄我接觸 HCI 的過程與心得。
 

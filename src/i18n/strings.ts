@@ -1,3 +1,10 @@
+/** 句子中間有一個定時替換的詞（見 RotatingWord）：before + 詞 + after */
+export interface RotatingSentence {
+  before: string;
+  words: string[];
+  after: string;
+}
+
 export interface Strings {
   nav: {
     skipToContent: string;
@@ -72,8 +79,12 @@ export interface Strings {
   home: {
     titleZh: string;
     titleEn: string;
-    tagline: string;
+    /** 純文字版簡介，給 meta description 用 */
     bio: string;
+    /** 標題下的主色標語 */
+    tagline: string;
+    /** 標語下的簡介，結尾的詞會輪播 */
+    bioRotating: RotatingSentence;
     aboutMe: string;
     viewProjects: string;
     featuredProjects: string;
@@ -119,6 +130,7 @@ export interface Strings {
   projects: {
     title: string;
     subtitle: string;
+    subtitleRotating: RotatingSentence;
     status: Record<"todo" | "in-progress" | "done", string>;
     noMatch: string;
     tryAdjustFilter: string;
@@ -153,6 +165,7 @@ export interface Strings {
     allSectionTitle: string;
     ratingLabel: (rating: number) => string;
     draftBadge: string;
+    writtenLabel: string;
     readingTime: (minutes: number) => string;
     tableOfContents: string;
     previousArticle: string;
@@ -160,6 +173,7 @@ export interface Strings {
   };
   gallery: {
     title: string;
+    tagline: RotatingSentence;
     subtitle: string;
     noMatch: string;
     tryAdjustFilter: string;
@@ -371,8 +385,13 @@ export const strings: Record<"zh" | "en", Strings> = {
     home: {
       titleZh: "鄭安琋",
       titleEn: "Cheng An Hsi",
-      tagline: "人機互動 × 學習科技 × 資訊視覺化",
       bio: "研究人機互動、學習科技與資訊視覺化，結合互動系統實作與使用者研究，探索互動介面如何幫助人理解資訊、真正學會。",
+      tagline: "研究人機互動、學習科技與資訊視覺化",
+      bioRotating: {
+        before: "結合互動系統實作與使用者研究，探索互動介面如何幫助人",
+        words: ["理解資訊", "學得更好", "看懂資料"],
+        after: "。",
+      },
       aboutMe: "關於我",
       viewProjects: "查看專案",
       featuredProjects: "精選專案",
@@ -418,6 +437,11 @@ export const strings: Record<"zh" | "en", Strings> = {
     projects: {
       title: "專案",
       subtitle: "做過、正在做的專案。",
+      subtitleRotating: {
+        before: "做過、正在做的",
+        words: ["網頁", "遊戲", "AI", "視覺化", "教育"],
+        after: "專案。",
+      },
       status: {
         todo: "待處理",
         "in-progress": "進行中",
@@ -457,6 +481,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       allSectionTitle: "全部",
       ratingLabel: (rating: number) => `評分 ${rating} / 5`,
       draftBadge: "草稿",
+      writtenLabel: "撰寫期間",
       readingTime: (minutes: number) => `約 ${minutes} 分鐘`,
       tableOfContents: "文章目錄",
       previousArticle: "上一篇文章",
@@ -464,6 +489,11 @@ export const strings: Record<"zh" | "en", Strings> = {
     },
     gallery: {
       title: "藝術畫廊",
+      tagline: {
+        before: "一些",
+        words: ["生成式", "可互動", "會演化"],
+        after: "的 p5.js 實驗。",
+      },
       subtitle:
         "展覽牆的畫作會自動橫移，點縮圖直接進入互動版本，點作品名稱看介紹。",
       noMatch: "沒有符合條件的作品",
@@ -695,9 +725,15 @@ export const strings: Record<"zh" | "en", Strings> = {
     home: {
       titleZh: "Cheng An Hsi",
       titleEn: "鄭安琋",
-      tagline:
-        "Human-Computer Interaction × Learning Technology × Information Visualization",
       bio: "Researching Human-Computer Interaction, Learning Technology, and Information Visualization, combining interactive systems implementation with user research to explore how interactive interfaces help people understand information and actually learn.",
+      tagline:
+        "Researching Human-Computer Interaction, Learning Technology, and Information Visualization",
+      bioRotating: {
+        before:
+          "Combining interactive systems implementation with user research to explore how interactive interfaces help people ",
+        words: ["understand information", "learn better", "make sense of data"],
+        after: ".",
+      },
       aboutMe: "About Me",
       viewProjects: "View Projects",
       featuredProjects: "Featured Projects",
@@ -746,6 +782,11 @@ export const strings: Record<"zh" | "en", Strings> = {
     projects: {
       title: "Projects",
       subtitle: "Things I have built and am building.",
+      subtitleRotating: {
+        before: "Things I have built and am building, in ",
+        words: ["web", "games", "AI", "visualization", "education"],
+        after: ".",
+      },
       status: {
         todo: "todo",
         "in-progress": "doing",
@@ -785,6 +826,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       allSectionTitle: "All",
       ratingLabel: (rating: number) => `Rating ${rating} / 5`,
       draftBadge: "Draft",
+      writtenLabel: "Written",
       readingTime: (minutes: number) => `${minutes} min read`,
       tableOfContents: "Table of Contents",
       previousArticle: "Previous Article",
@@ -792,6 +834,11 @@ export const strings: Record<"zh" | "en", Strings> = {
     },
     gallery: {
       title: "Gallery",
+      tagline: {
+        before: "Some ",
+        words: ["generative", "interactive", "evolving"],
+        after: " experiments in p5.js.",
+      },
       subtitle:
         "The wall auto-scrolls; click a thumbnail to open its interactive version, or its name for details.",
       noMatch: "No pieces match these filters",

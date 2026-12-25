@@ -44,13 +44,17 @@
     "definition": "衡量兩個向量方向相似程度的指標，數值介於 -1 到 1，越接近 1 代表兩者語意越相近，常用於比較程式碼或文字轉成向量後的相似程度。",
     "application": {
       "code-pulse": "CodePulse 把使用者程式碼轉成語意向量，跟預先建好的標準演算法向量庫做 cosine similarity 比對，相似度高於門檻（0.80）才觸發對應的 Level 1 語意動畫。",
-      "absa-wordcloud": "ABSA Pipeline 把每個 Aspect Term 轉成語意向量，跟六大面向的種子詞向量算 cosine similarity，相似度最高的面向就是這個詞被歸類的類別，取代人工逐句判斷分類。"
+      "absa-wordcloud": "ABSA Pipeline 把每個 Aspect Term 轉成語意向量，跟六大面向的種子詞向量算 cosine similarity，相似度最高的面向就是這個詞被歸類的類別，取代人工逐句判斷分類。",
+      "ir-search-system": "語意檢索把查詢與每篇文件的句向量算 cosine similarity，取分數最高的文件；相關回饋後的重新排序，也是用 TF-IDF 向量的 cosine similarity。"
     },
     "category": "ALGO",
     "status": "published",
-    "relatedProjects": ["code-pulse", "absa-wordcloud"],
+    "relatedProjects": ["code-pulse", "absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "agglomerative-clustering", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "agglomerative-clustering", "type": "related" },
+      { "slug": "sentence-embedding", "type": "related" }
+    ]
   },
   "normalized-gain": {
     "term": "Normalized Gain（標準化增益）",
@@ -133,12 +137,18 @@
   "agglomerative-clustering": {
     "term": "Agglomerative Clustering（階層式分群）",
     "definition": "一種由下往上的分群演算法：一開始把每筆資料當成獨立一群，逐步合併距離最近的兩群，直到剩下指定的群數為止。",
-    "application": "專案最初嘗試用 Agglomerative Clustering 依語意向量的幾何距離自動把回饋分成六類，但發現部分類別間距離太接近（例如 UI 和動畫只差 0.007），分群邊界模糊，因此改用人工定義種子詞的 Anchor-Guided 分類法。",
+    "application": {
+      "absa-wordcloud": "專案最初嘗試用 Agglomerative Clustering 依語意向量的幾何距離自動把回饋分成六類，但發現部分類別間距離太接近（例如 UI 和動畫只差 0.007），分群邊界模糊，因此改用人工定義種子詞的 Anchor-Guided 分類法。",
+      "ir-search-system": "結果分群提供 k-means 與階層式兩種方法，階層式用 scipy 的 linkage（average linkage）與 fcluster 實作；查 mercury 分出 3 群（silhouette 0.29），silhouette 比 k-means 低，但隨機拿掉 20% 文件後重新分群的穩定度（ARI）略高。"
+    },
     "category": "ALGO",
     "status": "published",
-    "relatedProjects": ["absa-wordcloud"],
+    "relatedProjects": ["absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "cosine-similarity", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "k-means", "type": "contrasts-with" }
+    ]
   },
   "b2c": {
     "term": "B2C",
@@ -296,7 +306,7 @@
     "application": "個人網站的 Supabase 資料表用 RLS 讓匿名角色只能讀到 `is_visible = true` 的朋友創作，`invite_codes` 表則完全不開放任何 RLS policy 給匿名角色，只能透過 RPC 間接兌換，避免邀請碼被直接查詢外流。",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "security-definer", "type": "related" }]
   },
@@ -306,7 +316,7 @@
     "application": "個人網站的邀請碼兌換與二次編輯都寫成 `security definer` 的 RPC function，讓沒有任何資料表寫入權限的匿名使用者，也能透過這個函式完成「驗證邀請碼＋寫入朋友創作」這組動作，且只能做函式允許的事，不能任意寫入其他資料。",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "rls", "type": "related" },
@@ -317,12 +327,11 @@
     "term": "Race Condition（競態條件）",
     "definition": "多個操作同時存取、修改同一份資料時，因為執行順序的先後而導致結果不一致或出乎預期的問題，常見於多個使用者或多個執行緒同時讀寫同一筆記錄的情境。",
     "application": {
-      "personal-website": "如果兩位朋友在同一瞬間輸入同一組邀請碼，單純在前端「先檢查碼是否已用，再寫入」會有機會兩邊都通過檢查、碼被重複兌換。個人網站用資料庫的 `for update` 鎖住該列，確保「檢查＋標記已用＋寫入創作」這組操作不會被另一次同時執行的請求打斷。",
       "rxjs-flattening-operators": "RxJS 也會遇到同一類問題：同一個動作被重複觸發、送出多個非同步請求時，如果沒有用對的 flattening operator 攤平，舊的請求可能比新的請求晚回來，導致畫面顯示過期的結果。"
     },
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
     "relatedNodes": [
       { "slug": "security-definer", "type": "related" },
@@ -335,7 +344,7 @@
     "application": "朋友創作牆的 3D 怪獸卡片用 IntersectionObserver 偵測卡片是否捲進畫面可視範圍，只有捲進來才掛載即時渲染的 Three.js 場景，捲出去就卸載換回靜態佔位，避免同時存在過多 WebGL context 拖垮效能。",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "instancing", "type": "related" }]
   },
@@ -345,7 +354,7 @@
     "application": "3D 怪獸塗色功能把整隻怪獸拆成上百顆方塊，用 React Three Fiber 的 `<Instances>` 把它們合併成一次 instanced 渲染；因為 `limit` 只在掛載當下配置緩衝區大小、不是即時反應變化，需固定給一個夠大的上限再用 `range` 動態控制實際顯示數量，否則格數變動後會超出緩衝區容量而畫不出來。",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "intersection-observer", "type": "related" }]
   },
@@ -570,7 +579,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["3cpes-concrete-programming-environments"],
-    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "semi-structured-interview", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
+    ]
   },
   "paper-prototype": {
     "term": "Paper Prototype（紙本原型）",
@@ -752,7 +764,8 @@
     "relatedArticles": ["code-pulse-confidence-vs-competence"],
     "relatedNodes": [
       { "slug": "retrospective-pre-post", "type": "prerequisite" },
-      { "slug": "learning-confidence", "type": "related" }
+      { "slug": "learning-confidence", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
     ]
   },
   "rxjs": {
@@ -1102,7 +1115,7 @@
     "wpa": {
       "term": "WPA（Win Probability Added，勝率增值）",
       "definition": "一個行動前後，球隊勝率改變了多少。用勝率增值當判準，等於把得分期望值換成勝率，因此會自然考慮局數與比分。",
-      "application": "第 4 局起 WPA 版的盜壘門檻明顯低於 RE 版：第 6、7、8 局約 37–43%、24–27%、31–35%，RE 版則都在 54–60% 上下。原因是同一分在晚局份量更重。",
+      "application": "第 7、8 局 WPA 版的盜壘門檻大幅低於 RE 版：約 26%、33%，RE 版則約 57%、60%；第 2–6 局只略低於 RE 版。原因是同一分在晚局份量更重。",
       "category": "DA",
       "status": "published",
       "relatedProjects": ["cpbl-steal-decision"],
@@ -1430,5 +1443,165 @@
     "relatedProjects": [],
     "relatedArticles": ["prejudging-ideas-by-first-impression"],
     "relatedNodes": [{ "slug": "halo-effect", "type": "prerequisite" }]
+  },
+  "inverted-index": {
+    "term": "Inverted Index（倒排索引）",
+    "definition": "搜尋引擎最基本的資料結構：反過來記錄「每個詞出現在哪些文件、出現幾次、在什麼位置」，而不是記錄每份文件裡有哪些詞。查詢時直接查詞就能拿到候選文件清單，不必逐篇掃描；布林、片語查詢與 TF-IDF／BM25 排序都建立在它之上。",
+    "application": "前兩次作業從 35,011 篇 WARC 網頁建出倒排索引，期末專案的 TF-IDF／BM25 排序、相關回饋與結果分群都從這份索引取得詞頻與文件向量。",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "related" },
+      { "slug": "bm25", "type": "related" }
+    ]
+  },
+  "tf-idf": {
+    "term": "TF-IDF",
+    "definition": "詞頻（Term Frequency）乘上逆文件頻率（Inverse Document Frequency）的詞權重：一個詞在這篇文件出現越多次、在整個文件集越少見，權重就越高。文件與查詢都可以表示成 TF-IDF 向量，再用 cosine similarity 排序。",
+    "application": "TF-IDF 是 HW2 的基本排序方法，也是相關回饋與結果分群使用的文件向量：Rocchio 在 TF-IDF 向量上改寫查詢，分群則把前 100 篇的 TF-IDF 向量做長度正規化後再分群。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "inverted-index", "type": "prerequisite" },
+      { "slug": "bm25", "type": "related" },
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "rocchio", "type": "related" }
+    ]
+  },
+  "bm25": {
+    "term": "BM25",
+    "definition": "以 TF-IDF 為基礎改良的排序函數（Okapi BM25）：詞頻的貢獻會逐漸飽和，同一個詞出現 10 次不會比出現 3 次高出太多，並依文件長度調整分數，避免長文件吃香。是傳統關鍵字檢索最常用的基準方法。",
+    "application": "BM25 是四個基本方法中成績最好的（nDCG@10 0.69），但只比對字面，查 footwear 找不到只寫 shoe 的文件，所以再和語意分數合併成混合排序。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "related" },
+      { "slug": "sentence-embedding", "type": "contrasts-with" },
+      { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "sentence-embedding": {
+    "term": "Sentence Embedding（句向量）",
+    "definition": "用預訓練模型把一整句或一段文字轉成固定長度的向量，意思相近的文字在向量空間中也靠得近，即使用字完全不同。常見的是 Sentence-BERT 系列模型，搭配 cosine similarity 做語意搜尋、分群或分類。",
+    "application": "用 all-MiniLM-L6-v2 把每篇文件的標題加內文前 200 字離線編碼成正規化向量，查詢時算 cosine similarity 排序，因此查 footwear 也找得到登山靴和越野跑鞋。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "bm25", "type": "contrasts-with" },
+      { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "hybrid-search": {
+    "term": "Hybrid Search（混合檢索）",
+    "definition": "把關鍵字檢索（如 BM25）和語意檢索的分數合併排序：關鍵字擅長精確比對專有名詞與字面，語意擅長同義詞與換句話說，兩者互補。兩邊分數範圍不同，通常要先正規化再加權相加。",
+    "application": "分數 = α × BM25 + (1−α) × 語意，兩邊各取前 100 名並正規化到 0～1；α = 0.7 時 nDCG@10 最高（0.77），三項指標都勝過單用 BM25 或語意。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "bm25", "type": "related" },
+      { "slug": "sentence-embedding", "type": "related" },
+      { "slug": "ndcg", "type": "related" }
+    ]
+  },
+  "rocchio": {
+    "term": "Rocchio Algorithm（Rocchio 相關回饋）",
+    "definition": "經典的相關回饋方法：使用者標出哪些結果相關、哪些不相關後，把查詢向量往相關文件的平均移近、往不相關文件的平均移遠，公式為 q' = α·q + β·平均(相關) − γ·平均(不相關)，再用新查詢重新搜尋。",
+    "application": "使用者標記相關與不相關的結果後，系統以 α = 1.0、β = 0.75、γ = 0.15 改寫 TF-IDF 查詢向量；查 mercury 時標記汙染頁面相關、汽車頁面不相關，汽車頁面就全部退出前幾名。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "prerequisite" },
+      { "slug": "pseudo-relevance-feedback", "type": "related" }
+    ]
+  },
+  "pseudo-relevance-feedback": {
+    "term": "Pseudo-Relevance Feedback（虛擬相關回饋，PRF）",
+    "definition": "不需要使用者標記的相關回饋：直接假設第一輪搜尋的前幾名是相關文件，用它們自動擴展或改寫查詢再搜一次。前幾名本身不準時，容易把查詢帶偏（query drift）。",
+    "application": "第一輪 TF-IDF 搜尋後假設前 3 篇相關，用 Rocchio 自動改寫查詢再搜一次；評估結果 nDCG@10 只有 0.41，跟基本 TF-IDF 差不多、明顯低於 BM25，前幾名一混入不相關文件就會把查詢帶偏。",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "rocchio", "type": "prerequisite" }
+    ]
+  },
+  "k-means": {
+    "term": "K-means Clustering（K-means 分群）",
+    "definition": "先指定群數 k 並選出 k 個初始群中心，反覆「把每筆資料分給最近的中心、再把中心移到該群的平均位置」，直到分群不再變動。速度快、群大小通常較平均，但要事先決定 k，結果也受初始中心影響。",
+    "application": "對搜尋結果前 100 篇的 TF-IDF 向量用 numpy 自行實作 k-means，k = 2～6 中取 silhouette 分數最高者；查 mercury 自動分出 6 群（silhouette 0.46），汽車、行星、汙染各自成群。",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "agglomerative-clustering", "type": "contrasts-with" },
+      { "slug": "silhouette-score", "type": "related" },
+      { "slug": "pca", "type": "related" }
+    ]
+  },
+  "silhouette-score": {
+    "term": "Silhouette Score（輪廓係數）",
+    "definition": "評估分群品質的指標：每筆資料比較「跟同群其他資料的平均距離」與「跟最近的另一群的平均距離」，數值介於 -1 到 1，越接近 1 代表群內越緊密、群與群分得越開。常用來在沒有標準答案時挑選群數 k。",
+    "application": "分群時計算 k = 2～6 的 silhouette 分數，取最高者當自動群數；若最佳分數低於 0.05，就當作沒有明顯分群，不硬把結果分開。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "k-means", "type": "related" },
+      { "slug": "agglomerative-clustering", "type": "related" }
+    ]
+  },
+  "pca": {
+    "term": "PCA（主成分分析）",
+    "definition": "Principal Component Analysis，一種降維方法：找出資料變異最大的幾個方向（主成分），把高維資料投影到這些方向上，在盡量保留差異的前提下減少維度，常用來把高維向量畫成 2D 或 3D 圖。",
+    "application": "文件的 TF-IDF 向量維度很高，用 PCA 投影到 2D 畫成散佈圖，每個點是一篇文件、顏色代表群組，點一下就能打開該篇文件。",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "k-means", "type": "related" },
+      { "slug": "information-visualization", "type": "related" }
+    ]
+  },
+  "ndcg": {
+    "term": "nDCG（標準化折損累積增益）",
+    "definition": "Normalized Discounted Cumulative Gain，評估排序品質的指標：越相關的文件得分越高、排得越後面折扣越多，再除以理想排序的分數，正規化到 0～1。能處理 0／1／2 這種分級相關性，nDCG@10 表示只看前 10 名。",
+    "application": "評估用 25 個查詢、1,582 筆分 0／1／2 三級的相關性判斷，以 nDCG@10 搭配 P@10、MAP 比較各方法；混合排序的 α 也是依 nDCG@10 選出 0.7。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "selection-bias": {
+    "term": "Selection Bias（選擇偏誤）",
+    "definition": "分析用的樣本不是隨機取得，而是經過某種篩選（例如由當事人自己決定要不要參與），使樣本和想推論的母體系統性地不同，結論因此偏向被選進來的那一群。例如只用自願填寫問卷的使用者來評估產品滿意度，願意花時間回覆的人往往比一般使用者更投入，結果會偏高。",
+    "application": "實際盜壘成功率只來自教練與跑者選擇發動的嘗試，派出去的多半是快腿、時機也較有利，所以 67–70% 只代表實際有跑的那些划算，不能推論到任何跑者、任何時機。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["cpbl-steal-decision"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "snowball-sampling", "type": "related" },
+      { "slug": "response-shift-bias", "type": "related" }
+    ]
   }
 }

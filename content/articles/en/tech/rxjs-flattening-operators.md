@@ -2,11 +2,10 @@
 type: tech
 title: "Which RxJS Operator Should I Use: A Question-to-Answer Cheat Sheet"
 date: 2026-09-02
+written: 2026-09-02
 categories: [Notes, Web, Technical]
 excerpt: "A practical RxJS reference built from real Angular internship experience: which operator flattens nested Observables, how to transform and filter data, handle errors, and control subscriptions, organized as a lookup table."
 ---
-
-> Writing period: 2026-09-02
 
 ## Backstory
 

@@ -2,11 +2,10 @@
 type: paper
 title: "2024 Paper Notes on 《3CPEs: Learning Abstract Programming Concepts Through Concrete Objects》 How Do You Turn Abstract Concepts into a Learning Experience Elementary Students Can Understand?"
 date: 2026-09-16
+written: 2026-09-16
 categories: [Paper, Education]
 excerpt: Through designing 3CPEs, a concrete computational-concepts programming environment, and its CT Chef card game, and interviewing five elementary teachers, the study explores how to turn abstract programming concepts like variables, loops, conditionals, and functions into concrete metaphors elementary students can understand.
 ---
-
-> Written between: 2026-09-16
 
 **Original paper**: [3CPEs: Learning Abstract Programming Concepts Through Concrete Objects](https://dl.acm.org/doi/pdf/10.1145/3613905.3650833) (Ching-Ying Sung, Fu-Yin Cherng, Yi-Lun Chiu, Peng-Hsi Chen, Bing-Yu Chen, CHI EA 2024)
 

@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Loading from './components/Loading'
 import NavBar from './components/NavBar'
 import { useTrail } from './context/TrailContext'
+import { rememberListSearch } from './lib/listReturn'
 import { scrollBehavior } from './lib/motion'
 import { useTranslation } from './i18n/useTranslation'
 
@@ -32,19 +33,44 @@ export default function App() {
     }
   }, [pathname, clearTrail])
 
+  // 記下列表頁目前的篩選參數，讓詳情頁的「回列表」連結能帶回去（見 lib/listReturn.ts）
+  useEffect(() => {
+    rememberListSearch(pathname, search)
+  }, [pathname, search])
+
   // React Router 不會自動捲到 hash 對應的元素、也不會在切換路由時重置捲動位置
-  // （只有整頁重新載入時瀏覽器原生行為才會），SPA 內導覽（如 NavBar 的 CV、首頁的
-  // 研究興趣連結、About 的「查看完整經歷」）都需要自己補這段。
+  // （只有整頁重新載入時瀏覽器原生行為才會），SPA 內導覽（如 NavBar 的 CV、About
+  // 的「查看完整經歷」）都需要自己補這段。
   // 但兩種情況要還原離開時的捲動位置，而不是跳回最上面：
   // ① 瀏覽器「上一頁」返回（navigationType === 'POP'）
   // ② 語意上是「回列表」的連結（如知識點文章的「← 回知識列表」）——技術上仍是 PUSH，
   //    靠連結自己在 <Link state={{ restoreScroll: true }}> 標記意圖來還原對應路徑的位置。
   useEffect(() => {
     if (hash) {
-      const id = hash.slice(1)
-      const el = document.getElementById(id)
-      el?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
-      return
+      // useLocation 給的 hash 是百分比編碼過的，中文標題的 id（例如 #結論）要先解碼才找得到元素
+      let id = hash.slice(1)
+      try {
+        id = decodeURIComponent(id)
+      } catch {
+        // 編碼不合法就照原字串找
+      }
+      const scrollToTarget = () => {
+        const el = document.getElementById(id)
+        el?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' })
+        return Boolean(el)
+      }
+      if (scrollToTarget()) return
+      // 直接打開或重新整理帶 hash 的網址時，頁面是 lazy 載入的，這時內容通常還沒渲染，
+      // 等目標元素出現再捲過去；等太久（網址的 hash 本來就不存在）就放棄
+      const observer = new MutationObserver(() => {
+        if (scrollToTarget()) observer.disconnect()
+      })
+      observer.observe(document.body, { childList: true, subtree: true })
+      const timeout = window.setTimeout(() => observer.disconnect(), 3000)
+      return () => {
+        observer.disconnect()
+        window.clearTimeout(timeout)
+      }
     }
     if (navigationType === 'POP') {
       window.scrollTo(0, scrollPositionsByKey.get(key) ?? 0)

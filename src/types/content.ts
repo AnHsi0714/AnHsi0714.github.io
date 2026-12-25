@@ -145,4 +145,7 @@ export interface Article {
   // 手動指定「下一篇文章」的 slug，蓋過預設的依日期排序取下一篇；
   // 沒填或指向的文章不存在／未上架時，一律 fallback 回預設排序邏輯
   nextSlug?: string;
+  // 撰寫期間（frontmatter 的 written，例如 "2026-11-28 ~ 2026-12-05" 或單一日期）；
+  // 有寫時詳情頁標題下方改顯示它、取代發布日期，列表排序與篩選仍用 date
+  written?: string;
 }

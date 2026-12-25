@@ -11,6 +11,7 @@ import Input from "../../components/Input";
 import EmptyState from "../../components/EmptyState";
 import Modal from "../../components/Modal";
 import Skeleton from "../../components/Skeleton";
+import RotatingWord from "../../components/RotatingWord";
 import styles from "./GalleryGrid.module.scss";
 import { useLocalized } from "../../lib/localized";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
@@ -213,6 +214,13 @@ export default function GalleryGrid() {
     <section className={styles.room}>
       <div className={styles.header}>
         <h1>{t.gallery.title}</h1>
+        <p className={styles.tagline}>
+          {t.gallery.tagline.before}
+          <RotatingWord
+            words={t.gallery.tagline.words}
+            after={t.gallery.tagline.after}
+          />
+        </p>
         <p>{t.gallery.subtitle}</p>
 
         <div className="relative mt-4 inline-block" ref={filterRef}>

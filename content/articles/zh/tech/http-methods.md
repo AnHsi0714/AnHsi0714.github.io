@@ -2,11 +2,10 @@
 type: tech
 title: HTTP Method 不只是 CRUD：理解 GET、POST、PUT、PATCH、DELETE
 date: 2026-09-01
+written: 2026-08-29 ~ 2026-09-01
 categories: [筆記, Web, 技術]
 excerpt: 理解 GET/POST/PUT/DELETE 實際用意，改用「我想對 Resource 做什麼」的角度理解，此外探討 PUT 和 PATCH 差異。
 ---
-
-> 撰寫期間：2026-08-29 – 2026-09-01
 
 ## 前情提要
 

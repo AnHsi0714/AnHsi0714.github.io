@@ -2,11 +2,10 @@
 type: tech
 title: RxJS 操作符該怎麼選：從問題直接查答案的對照表
 date: 2026-09-02
+written: 2026-09-02
 categories: [筆記, Web, 技術]
 excerpt: 從實習寫 Angular 的經驗整理 RxJS 常用的 operator：攤平巢狀 Observable 該選哪個、資料要怎麼轉換和過濾、錯誤要怎麼處理、什麼時候只訂閱一次，整理成一張可以直接查的對照表。
 ---
-
-> 撰寫期間：2026-09-02
 
 ## 前情提要
 

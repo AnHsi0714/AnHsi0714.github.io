@@ -2,11 +2,10 @@
 type: journal
 title: 從 CodePulse 看一次 User Study
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: 拆解畢業專題 CodePulse 的一次使用者研究：研究問題、A/B 前後測的設計與執行、測驗表現與分數未顯著的解讀、回饋問卷中的學習信心與資訊負荷發現、研究限制，以及最後的反思。
 ---
-
-> 撰寫期間：2026-08-08 – 2026-08-08
 
 這篇記錄的是畢業專題 CodePulse 裡，我設計與執行的使用者研究，是〈[探索 HCI：從「好不好用」到「為什麼」](/articles/exploring-hci)〉的延伸。
 
@@ -28,11 +27,6 @@ excerpt: 拆解畢業專題 CodePulse 的一次使用者研究：研究問題、
 
 測驗表現以 <span data-term="normalized-gain">Normalized Gain</span> 衡量，兩組皆呈正向趨勢，但都未達統計顯著。
 
-<figure>
-  <img src="/images/projects/code-pulse/test-score.png" alt="前後測測驗分數比較" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">前後測測驗分數比較</figcaption>
-</figure>
-
 ### 為什麼測驗分數沒有顯著提升
 
 回頭檢視受試者表現後，我開始思考，這可能不完全代表 CodePulse 沒有學習效果，而與題目難度與受試者先備知識有關。
@@ -47,10 +41,16 @@ excerpt: 拆解畢業專題 CodePulse 的一次使用者研究：研究問題、
 
 相較之下，使用者對「自己能否進一步學習更困難演算法」的<span data-term="learning-confidence">學習信心</span>在兩組皆達統計顯著（大學組 p < 0.001；高中組 p = 0.021）。這項信心是透過問卷中的 Likert 量表自評得出，屬於<span data-term="self-reported-confidence">自陳信心</span>測量。
 
-<figure>
-  <img src="/images/projects/code-pulse/confidence-score.png" alt="前後測學習信心比較" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">前後測學習信心比較</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/test-score.png" alt="前後測測驗分數比較" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">前後測測驗分數比較</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/confidence-score.png" alt="前後測學習信心比較" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">前後測學習信心比較</figcaption>
+  </figure>
+</div>
 
 在另個項目，使用者也傾向認為相較於傳統課本與 PPT，CodePulse <span data-term="self-perceived-learning-effectiveness">讓學習更加直觀</span>，主觀上覺得這樣的教學體驗比傳統教學更有幫助。
 

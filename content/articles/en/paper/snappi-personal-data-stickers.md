@@ -2,13 +2,12 @@
 type: paper
 title: "2022 Paper Notes on 《SnapPI: Understanding Everyday Use of Personal Informatics Data Stickers on Ephemeral Social Media》: Data Isn't Just Data: SnapPI and Personal Data Sharing in Social Contexts"
 date: 2026-08-08
+written: 2026-08-08 ~ 2026-08-09
 categories: [Paper, HCI, Social Media]
 featured: true
 coverUrl: /images/articles/snappi-personal-data-stickers/sticker-creation-flow.png
 excerpt: How do people use personal data stickers in everyday social contexts? What do these stickers help with when it comes to sharing personal data, and what problems might they bring?
 ---
-
-> Written between: 2026-08-08 – 2026-08-09
 
 **License**: CC BY 4.0
 

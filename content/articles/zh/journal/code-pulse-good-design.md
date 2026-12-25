@@ -2,12 +2,11 @@
 type: journal
 title: 從 CodePulse 認識「好設計」
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: 用 affordance、signifiers、feedback、mapping、discoverability 五個好設計元素，回頭檢視畢業專題 CodePulse 的介面設計。
 nextSlug: ai-interaction-five-principles
 ---
-
-> 撰寫期間：2026-08-08
 
 這篇是〈[探索 HCI：從「好不好用」到「為什麼」](/articles/exploring-hci)〉的延伸，記錄我看了一系列人機互動概論的介紹影片[^1]後，對「什麼是好設計」的理解，以及回頭用這些概念檢視 CodePulse 介面設計的過程。
 
@@ -67,21 +66,22 @@ CodePulse 辨識演算法執行時會顯示 loading 文字，讓使用者知道�
 
 重新檢視後我發現，CodePulse 裡的動畫教學設定上是可以自由觀看，不需要照順序解鎖，但測驗關卡卻需要依序過關才能開啟。因為兩者被放在同一種節點樣式裡呈現，動畫關卡在視覺上也長得像被鎖住的關卡，使用者容易誤以為要先破關才能看動畫。這其實同時踩到兩個問題：一是 signifier 傳達了錯誤訊息（鎖頭樣式暗示「不可互動」，但實際上可以互動）；二是視覺呈現的關卡狀態與實際互動規則沒有一致對應，使用者建立的心智模型因此是錯的。
 
-<figure>
-  <img src="/images/articles/code-pulse-good-design/lock.png" alt="CodePulse 學習路徑節點圖，Stack、Queue、Linked List 因測驗尚未解鎖而顯示鎖頭圖示，只有 Array 顯示可播放的圖示" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">圖三：鎖頭圖示代表的是測驗關卡尚未解鎖（設計上以測驗進度為主），但同一個節點底下的動畫教學其實不受此限制、仍可自由觀看，這點卻不容易被使用者發現</figcaption>
-</figure>
-
 使用者看到鎖頭後，很自然地建立「必須依序解鎖」的心智模型；但實際互動卻不需要這項限制。當 signifier 傳達的資訊與系統實際行為不一致時，即使功能本身沒有問題，也可能造成使用者理解上的障礙。
 
 **後續：節點拆成兩半**
 
 這個問題在後續已經在平台上調整：每個節點被拆成左右兩半，左半是青色、帶書本圖示的動畫教學，右半是灰色、帶鎖頭的測驗。鎖頭現在只出現在真正被鎖住的測驗那一半，動畫教學則用亮色與書本圖示表示可以直接點開。
 
-<figure>
-  <img src="/images/articles/code-pulse-good-design/lock-split-node.png" alt="CodePulse 調整後的學習路徑節點圖，Stack、Queue、Linked List 的節點左半為青色書本圖示（動畫教學可觀看），右半為灰色鎖頭（測驗尚未解鎖），Array 仍顯示可播放的圖示" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">圖四：調整後的節點把動畫教學（左半，書本）與測驗（右半，鎖頭）分開呈現，鎖頭只對應真正被鎖住的部分</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/articles/code-pulse-good-design/lock.png" alt="CodePulse 學習路徑節點圖，Stack、Queue、Linked List 因測驗尚未解鎖而顯示鎖頭圖示，只有 Array 顯示可播放的圖示" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">圖三：調整前，整個節點顯示鎖頭，看不出底下的動畫教學其實可以自由觀看</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/articles/code-pulse-good-design/lock-split-node.png" alt="CodePulse 調整後的學習路徑節點圖，Stack、Queue、Linked List 的節點左半為青色書本圖示（動畫教學可觀看），右半為灰色鎖頭（測驗尚未解鎖），Array 仍顯示可播放的圖示" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">圖四：調整後，節點拆成動畫教學（左半，書本）與測驗（右半，鎖頭），鎖頭只對應真正被鎖住的部分</figcaption>
+  </figure>
+</div>
 
 這個修正讓 signifier 的訊息與實際行為對得上：使用者看得出哪一半能用、哪一半還不能用，不必再從整顆節點的鎖頭去猜。
 

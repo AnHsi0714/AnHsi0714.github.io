@@ -2,12 +2,11 @@
 type: journal
 title: Learning "Good Design" Through CodePulse
 date: 2026-08-08
+written: 2026-08-08
 categories: [HCI]
 excerpt: Using five elements of good design (affordance, signifiers, feedback, mapping, and discoverability) to look back at the interface design of my capstone project, CodePulse.
 nextSlug: ai-interaction-five-principles
 ---
-
-> Written on 2026-08-08
 
 This piece is a companion to [Exploring HCI: From Usability to Understanding Why](/articles/exploring-hci). It records what I took away from a series of introductory videos on human-computer interaction[^1] about what makes a design "good," and the process of using those concepts to look back at CodePulse's interface.
 
@@ -67,21 +66,22 @@ On the whole, most actions in CodePulse can be naturally discovered by users. Bu
 
 Looking back over it again, I noticed that CodePulse's animated lessons can actually be watched freely, in any order, while the quiz levels must be unlocked sequentially. Because both are rendered with the same node style, an animation-lesson node visually looks just as "locked" as a quiz level, so users can easily assume they need to clear a level first before they're allowed to watch the animation. This actually runs into two problems at once: first, the signifier sends the wrong message (the lock icon implies "not interactive," when it actually is); second, the state shown on screen doesn't line up consistently with the actual interaction rules, so the mental model users form ends up being wrong.
 
-<figure>
-  <img src="/images/articles/code-pulse-good-design/lock.png" alt="CodePulse's learning-path node map, where Stack, Queue, and Linked List show a lock icon because their quizzes aren't unlocked yet, while only Array shows a playable icon" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Figure 3: The lock icon marks a node whose quiz is still locked (the design centers progression on the quiz), but the animated lesson under that same node is actually unrestricted and can still be watched freely — something users rarely notice</figcaption>
-</figure>
-
 Seeing the lock icon, users naturally form the mental model that levels "must be unlocked in order." But the actual interaction doesn't require that at all. When what a signifier communicates doesn't match the system's real behavior, it can create a barrier to understanding even when the underlying functionality is working just fine.
 
 **Follow-up: splitting the node in two**
 
 This has since been adjusted on the platform: each node is now split into a left and a right half. The left half is a cyan animated lesson with a book icon, and the right half is a gray quiz with a lock. The lock now appears only on the half that is actually locked, while the lesson is shown in a bright color with a book icon to signal that it can be opened right away.
 
-<figure>
-  <img src="/images/articles/code-pulse-good-design/lock-split-node.png" alt="CodePulse's revised learning-path node map, where Stack, Queue, and Linked List nodes each have a cyan book-icon left half (animated lesson available) and a gray lock right half (quiz still locked), while Array still shows a playable icon" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">Figure 4: The revised node separates the animated lesson (left, book) from the quiz (right, lock), so the lock maps only to the part that is really locked</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/articles/code-pulse-good-design/lock.png" alt="CodePulse's learning-path node map, where Stack, Queue, and Linked List show a lock icon because their quizzes aren't unlocked yet, while only Array shows a playable icon" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Figure 3: Before, the whole node shows a lock, hiding that its animated lesson can be watched freely</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/articles/code-pulse-good-design/lock-split-node.png" alt="CodePulse's revised learning-path node map, where Stack, Queue, and Linked List nodes each have a cyan book-icon left half (animated lesson available) and a gray lock right half (quiz still locked), while Array still shows a playable icon" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">Figure 4: After, the node is split into the animated lesson (left, book) and the quiz (right, lock), so the lock maps only to the part that is really locked</figcaption>
+  </figure>
+</div>
 
 This fix brings the signifier back in line with actual behavior: users can see which half is usable and which isn't yet, instead of guessing from a single lock on the whole node.
 

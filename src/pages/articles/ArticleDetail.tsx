@@ -53,9 +53,11 @@ export default function ArticleDetail() {
     );
   }
 
-  const subtitle = article.author
-    ? `${article.author} · ${article.date}`
+  // 有撰寫期間就顯示撰寫期間，不再另外列發布日期，避免同一段時間在標題下與內文重複出現
+  const when = article.written
+    ? `${t.articles.writtenLabel} ${article.written}`
     : article.date;
+  const subtitle = article.author ? `${article.author} · ${when}` : when;
 
   return (
     <>
@@ -86,6 +88,10 @@ export default function ArticleDetail() {
           )}
         </div>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">{subtitle}</p>
+
+        {article.excerpt && (
+          <p className="mt-2 text-[var(--color-text-muted)]">{article.excerpt}</p>
+        )}
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {article.categories.map((category) => (

@@ -2,12 +2,11 @@
 type: tech
 title: NgRx 到底在幹嘛：Angular 的狀態管理
 date: 2026-09-02
+written: 2026-09-02
 categories: [筆記, Web, 技術]
 excerpt: 從實習接觸 NgRx 的經驗，拆解 Store、Action、Reducer、Effect、Selector 這幾個核心概念，以及為什麼 Angular 專案需要多一層狀態管理，還有哪些狀態其實不需要進 Store，用 Signal 處理就好。
 status: draft
 ---
-
-> 撰寫期間：2026-09-02
 
 ## 前情提要
 

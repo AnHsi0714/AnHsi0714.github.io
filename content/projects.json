@@ -2,13 +2,14 @@
   {
     "slug": "personal-website",
     "name": "個人網站",
-    "desc": "用 React + Vite + TypeScript + Supabase 打造的個人網站，整合文章、專案、知識庫與經歷。",
+    "desc": "用 React + Vite + TypeScript 打造的中英雙語個人網站，整合文章、專案、知識庫與經歷。",
     "date": "2026-06",
     "status": "done",
     "tags": ["WEB"],
     "teamSize": 1,
     "period": "2026/06 ~ 2026/09",
     "screenshotUrl": "/images/projects/personal-website/home.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
     "githubUrl": "https://github.com/AnHsi0714/AnHsi0714.github.io"
   },
   {
@@ -100,5 +101,18 @@
     "teamSize": 1,
     "period": "2026/11",
     "githubUrl": "https://github.com/AnHsi0714/projectMomentum"
+  },
+  {
+    "slug": "ir-search-system",
+    "name": "互動式搜尋系統 Interactive Search",
+    "desc": "互動式網頁搜尋系統：標記相關與不相關的結果來修正查詢（Rocchio 相關回饋）並建議擴展詞、將結果依主題自動分群並畫成散佈圖（k-means／階層式分群），以及結合 BM25 與語意向量的混合排序，找得到字面不同但意思相近的文件。",
+    "date": "2026-12",
+    "status": "done",
+    "tags": ["NLP", "AI", "WEB"],
+    "teamSize": 4,
+    "period": "2026/11 ~ 2026/12",
+    "screenshotUrl": "/images/projects/ir-search-system/search-cluster.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
+    "githubUrl": "https://github.com/JustaFan0201/IR_HW/tree/main/final_project"
   }
 ]

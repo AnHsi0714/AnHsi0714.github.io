@@ -117,21 +117,22 @@ CodePulse 想解決的核心問題是：能不能讓學習者不只是看預先�
 
 高中組與大學組的 <span data-term="normalized-gain">Normalized Gain</span> 分別為 0.230 與 0.222，皆呈正向變化，但前後測差異均未達統計顯著（高中組 p = 0.214；大學組 p = 0.292）。此結果可能受樣本數與單次操作時間有限等因素影響，目前尚不足以證實平台對測驗表現具有顯著提升效果。
 
-<figure>
-  <img src="/images/projects/code-pulse/test-score.png" alt="前後測測驗分數比較" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">前後測測驗分數比較</figcaption>
-</figure>
-
 回頭檢視受試者表現後，這可能不完全代表 CodePulse 沒有學習效果，而與題目難度與受試者先備知識有關。部分程度較高的受試者（大二生）在前測就已經能穩定答對較容易的題目；面對較難的題目，原本就會的人前後測通常都答對，不會的人前後測通常都答錯，這種天花板效應讓分數本來就沒有太多進步空間，很難反映出操作 CodePulse 後理解方式的改變。高中組則相對容易出現用猜的情形，前後測分數本身的穩定度較低，同樣會削弱分數呈現學習效果的能力。另一方面，對先備知識較不足的受試者而言，部分題目可能又超出其原本能理解的範圍，使得一次短時間的操作體驗不足以轉化成測驗表現。
 
 ### 學習信心與問卷回饋
 
 相較之下，<span data-term="learning-confidence">學習信心</span>在兩組皆達統計顯著（大學組 p < 0.001；高中組 p = 0.021），這項信心是透過問卷中的 Likert 量表讓受試者自評得出，屬於<span data-term="self-reported-confidence">自陳信心</span>測量，顯示受試者在使用平台後，對演算法學習的信心有所提升。此結果初步顯示，動態視覺化可能有助於提升學習者對演算法概念的理解信心與學習意願。
 
-<figure>
-  <img src="/images/projects/code-pulse/confidence-score.png" alt="前後測學習信心比較" style="display: block; margin: 0 auto; max-width: 100%;" />
-  <figcaption style="text-align: center;">前後測學習信心比較</figcaption>
-</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/test-score.png" alt="前後測測驗分數比較" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">前後測測驗分數比較</figcaption>
+  </figure>
+  <figure style="flex: 1 1 320px; min-width: 0; margin: 0;">
+    <img src="/images/projects/code-pulse/confidence-score.png" alt="前後測學習信心比較" style="display: block; width: 100%; height: auto;" />
+    <figcaption style="text-align: center;">前後測學習信心比較</figcaption>
+  </figure>
+</div>
 
 問卷回饋中，「逐行執行動畫」在視覺化功能的清晰度與實用性評比拿下最高分（4.18 / 5）；複選「哪些工具對學習有幫助」時，也是最多受試者勾選的項目（37 / 56）；若只能保留一個核心功能，同樣是最多人的選擇（19 / 56，領先第二名的基礎錯誤檢測 12 / 56）。三個獨立題目指向同一個結論：逐行執行動畫是使用者心中整個平台最核心的價值。
 

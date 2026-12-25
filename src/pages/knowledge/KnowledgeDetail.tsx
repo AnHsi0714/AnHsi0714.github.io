@@ -41,7 +41,7 @@ export default function KnowledgeDetail() {
     node ? `${node.term} · Cheng An Hsi` : `${t.knowledge.notFoundTitle} · Cheng An Hsi`,
     node ? deriveExcerpt(node.definition, 150) : undefined,
   );
-  const { pushTrailEntry } = useTrail();
+  const { trail, pushTrailEntry } = useTrail();
   const isPublished = node?.status === "published";
 
   useEffect(() => {
@@ -67,6 +67,25 @@ export default function KnowledgeDetail() {
   // 獨立的知識節點頁沒有「目前在哪個專案／文章」的情境，被多個專案共用的詞就全部列出，
   // 不挑單一情境（挑單一情境是 Term 彈窗在專案/文章頁內文裡才做的事）
   const applicationEntries = resolveApplicationEntries(node);
+
+  // 但輪播先停在「剛剛從哪裡點進來」的那一則：軌跡上前一站若是這個詞引用的專案／文章，
+  // 就先顯示它的說明；從別的知識點、列表或直接開網址進來則維持第一則。
+  // 這頁自己的那一站是在 effect 裡才 push 進軌跡，第一次 render 時軌跡最後一站還是上一頁，
+  // push 之後（或從軌跡跳回這站時）最後一站則是這頁自己，兩種情況都要能取到上一頁
+  const lastTrailEntry = trail[trail.length - 1];
+  const cameFrom =
+    lastTrailEntry?.type === "knowledge" && lastTrailEntry.slug === node.slug
+      ? trail[trail.length - 2]
+      : lastTrailEntry;
+  const initialApplicationIndex =
+    cameFrom && cameFrom.type !== "knowledge"
+      ? Math.max(
+          0,
+          applicationEntries.findIndex(
+            (entry) => entry.slug === cameFrom.slug && entry.kind === cameFrom.type,
+          ),
+        )
+      : 0;
 
   const relatedProjects = (node.relatedProjects ?? [])
     .map((projectSlug) => projects.find((p) => p.slug === projectSlug))
@@ -120,6 +139,9 @@ export default function KnowledgeDetail() {
         {applicationEntries.length > 0 && (
           <div className="mt-4">
             <GroupedCarousel
+              // 換到另一個知識點時元件不會卸載，用 key 重新掛載，起始那則才會依新的來源重算
+              key={node.slug}
+              initialGroup={initialApplicationIndex}
               items={applicationEntries}
               groupSize={1}
               autoRotate={false}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
+import { listReturnPath } from "../lib/listReturn";
 import { scrollBehavior } from "../lib/motion";
 import type { MarkdownHeading, MarkdownHeadingLevel } from "../lib/markdown";
 
@@ -116,7 +117,7 @@ export default function TableOfContents({ title, sections, backLink, tint }: Tab
       />
       {backLink && (
         <Link
-          to={backLink.to}
+          to={listReturnPath(backLink.to)}
           state={{ restoreScroll: true }}
           aria-label={backLink.label}
           data-tip={backLink.label}

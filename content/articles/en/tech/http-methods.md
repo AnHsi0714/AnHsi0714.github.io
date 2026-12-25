@@ -2,11 +2,10 @@
 type: tech
 title: "HTTP Methods Aren't Just CRUD: Understanding GET, POST, PUT, PATCH, DELETE"
 date: 2026-09-01
+written: 2026-08-29 ~ 2026-09-01
 categories: [Notes, Web, Technical]
 excerpt: Stop memorizing GET/POST/PUT/DELETE as read/create/update/delete. Think in terms of "what do I want to do to this Resource" instead, and finally get straight on what actually separates PUT from PATCH.
 ---
-
-> Writing period: 2026-08-29 – 2026-09-01
 
 ## Backstory
 

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import projectsDataZh from "../../../content/projects.json";
 import projectsDataEn from "../../../content/projects.en.json";
 import ProjectCard from "../../components/ProjectCard";
@@ -8,6 +9,7 @@ import Input from "../../components/Input";
 import EmptyState from "../../components/EmptyState";
 import Reveal from "../../components/Reveal";
 import TextLink from "../../components/TextLink";
+import RotatingWord from "../../components/RotatingWord";
 import type { Project, ProjectStatus, ProjectTag } from "../../types/content";
 import { useLocalized } from "../../lib/localized";
 import { useTranslation } from "../../i18n/useTranslation";
@@ -28,13 +30,50 @@ export default function Projects() {
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
-  const [titleQuery, setTitleQuery] = useState("");
-  const [selectedTags, setSelectedTags] = useState<ProjectTag[]>([]);
-  const [selectedStatuses, setSelectedStatuses] = useState<ProjectStatus[]>([]);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
-  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
-  const [featuredFilter, setFeaturedFilter] = useState<FeaturedFilter>("all");
+  // 篩選條件放在網址參數而不是元件 state：點進專案再返回（瀏覽器上一頁或「回列表」連結）時，
+  // 列表重新掛載後能從網址還原，不會被重置成預設值。用 replace 更新，避免每次調整都多一筆瀏覽紀錄。
+  // 多選的標籤／狀態以逗號串接存成一個參數。
+  const [searchParams, setSearchParams] = useSearchParams();
+  const updateParam = useCallback(
+    (key: string, value: string, defaultValue: string) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          if (value === defaultValue) params.delete(key);
+          else params.set(key, value);
+          return params;
+        },
+        { replace: true },
+      );
+    },
+    [setSearchParams],
+  );
+
+  const titleQuery = searchParams.get("q") ?? "";
+  const tagsParam = searchParams.get("tags") ?? "";
+  const selectedTags = useMemo(
+    () => (tagsParam ? (tagsParam.split(",") as ProjectTag[]) : []),
+    [tagsParam],
+  );
+  const statusParam = searchParams.get("status") ?? "";
+  const selectedStatuses = useMemo(
+    () =>
+      statusParam
+        ? (statusParam.split(",").filter((s) =>
+            allStatuses.includes(s as ProjectStatus),
+          ) as ProjectStatus[])
+        : [],
+    [statusParam],
+  );
+  const dateFrom = searchParams.get("from") ?? "";
+  const dateTo = searchParams.get("to") ?? "";
+  const sortOrder: SortOrder =
+    searchParams.get("sort") === "oldest" ? "oldest" : "newest";
+  const featuredParam = searchParams.get("featured");
+  const featuredFilter: FeaturedFilter =
+    featuredParam === "featured" || featuredParam === "not-featured"
+      ? featuredParam
+      : "all";
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -51,15 +90,17 @@ export default function Projects() {
   }, [isFilterOpen]);
 
   const toggleTag = (tag: ProjectTag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
-    );
+    const next = selectedTags.includes(tag)
+      ? selectedTags.filter((t) => t !== tag)
+      : [...selectedTags, tag];
+    updateParam("tags", next.join(","), "");
   };
 
   const toggleStatus = (status: ProjectStatus) => {
-    setSelectedStatuses((prev) =>
-      prev.includes(status) ? prev.filter((s) => s !== status) : [...prev, status],
-    );
+    const next = selectedStatuses.includes(status)
+      ? selectedStatuses.filter((s) => s !== status)
+      : [...selectedStatuses, status];
+    updateParam("status", next.join(","), "");
   };
 
   const activeFilterCount =
@@ -123,7 +164,11 @@ export default function Projects() {
       <Reveal>
         <h1 className="text-2xl font-bold">{t.projects.title}</h1>
         <p className="mt-2 text-[var(--color-text-muted)]">
-          {t.projects.subtitle}
+          {t.projects.subtitleRotating.before}
+          <RotatingWord
+            words={t.projects.subtitleRotating.words}
+            after={t.projects.subtitleRotating.after}
+          />
         </p>
         <TextLink to="/knowledge" className="mt-1 block text-sm">
           {t.knowledge.entryPointHint}
@@ -134,7 +179,7 @@ export default function Projects() {
         <Chip
           clickable
           selected={selectedTags.length === 0}
-          onClick={() => setSelectedTags([])}
+          onClick={() => updateParam("tags", "", "")}
         >
           {t.common.filterAll}
         </Chip>
@@ -167,20 +212,20 @@ export default function Projects() {
                 label={t.common.searchTitle}
                 placeholder={t.common.keywordPlaceholder}
                 value={titleQuery}
-                onChange={(event) => setTitleQuery(event.target.value)}
+                onChange={(event) => updateParam("q", event.target.value, "")}
                 className="w-40"
               />
               <Input
                 label={t.common.startMonth}
                 type="month"
                 value={dateFrom}
-                onChange={(event) => setDateFrom(event.target.value)}
+                onChange={(event) => updateParam("from", event.target.value, "")}
               />
               <Input
                 label={t.common.endMonth}
                 type="month"
                 value={dateTo}
-                onChange={(event) => setDateTo(event.target.value)}
+                onChange={(event) => updateParam("to", event.target.value, "")}
               />
             </div>
 
@@ -213,8 +258,10 @@ export default function Projects() {
                   clickable
                   selected={featuredFilter === value}
                   onClick={() =>
-                    setFeaturedFilter((prev) =>
-                      prev === value && value !== "all" ? "all" : value,
+                    updateParam(
+                      "featured",
+                      featuredFilter === value && value !== "all" ? "all" : value,
+                      "all",
                     )
                   }
                 >
@@ -231,7 +278,7 @@ export default function Projects() {
                 type="button"
                 size="sm"
                 variant={sortOrder === "newest" ? "primary" : "secondary"}
-                onClick={() => setSortOrder("newest")}
+                onClick={() => updateParam("sort", "newest", "newest")}
               >
                 {t.common.newest}
               </Button>
@@ -239,7 +286,7 @@ export default function Projects() {
                 type="button"
                 size="sm"
                 variant={sortOrder === "oldest" ? "primary" : "secondary"}
-                onClick={() => setSortOrder("oldest")}
+                onClick={() => updateParam("sort", "oldest", "newest")}
               >
                 {t.common.oldest}
               </Button>

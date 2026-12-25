@@ -2,11 +2,10 @@
 type: paper
 title: 2024 文獻筆記《3CPEs：用具體物品學習抽象程式概念》如何將抽象概念轉化為小學生能理解的學習體驗？
 date: 2026-09-16
+written: 2026-09-16
 categories: [論文, 教育]
 excerpt: 透過設計 3CPEs 這套具象化程式教育環境與 CT Chef 卡片遊戲，並訪談五位國小教師，探討如何把變數、迴圈、條件、函式等抽象程式概念轉化成小學生能理解的具體隱喻。
 ---
-
-> 撰寫期間：2026-09-16
 
 **原文連結**：[3CPEs：用具體物品學習抽象程式概念](https://dl.acm.org/doi/pdf/10.1145/3613905.3650833)（Ching-Ying Sung、Fu-Yin Cherng、Yi-Lun Chiu、Peng-Hsi Chen、Bing-Yu Chen，CHI EA 2024）
 

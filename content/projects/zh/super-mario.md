@@ -48,14 +48,14 @@ OOPL 的期末專案
 
 ### 遊戲畫面
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-  <img src="/images/projects/super-mario/gameimg (2).png" alt="標題畫面" style="width: 100%; display: block;" />
-  <img src="/images/projects/super-mario/gameimg (1).png" alt="關卡 1-2 遊戲畫面" style="width: 100%; display: block;" />
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start;">
+  <img src="/images/projects/super-mario/gameimg (2).png" alt="標題畫面" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
+  <img src="/images/projects/super-mario/gameimg (1).png" alt="關卡 1-2 遊戲畫面" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
 </div>
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
-  <img src="/images/projects/super-mario/gameimg (3).png" alt="關卡 1-1 遊戲畫面" style="width: 100%; display: block;" />
-  <img src="/images/projects/super-mario/gameimg (4).png" alt="關卡 1-1 後段遊戲畫面" style="width: 100%; display: block;" />
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: flex-start; margin-top: 1rem;">
+  <img src="/images/projects/super-mario/gameimg (3).png" alt="關卡 1-1 遊戲畫面" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
+  <img src="/images/projects/super-mario/gameimg (4).png" alt="關卡 1-1 後段遊戲畫面" style="flex: 1 1 320px; min-width: 0; width: 100%; height: auto; display: block;" />
 </div>
 
 ## 程式設計

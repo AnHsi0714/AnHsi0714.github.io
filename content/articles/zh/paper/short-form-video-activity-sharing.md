@@ -2,11 +2,10 @@
 type: paper
 title: 2025 文獻筆記《了解人們如何在短影音中分享個人活動》短影音中的活動分享與敘事策略
 date: 2026-09-07
+written: 2026-09-03 ~ 2026-09-07
 categories: [論文, HCI, 社群媒體]
 excerpt: 分析 TikTok 上跑步、素描、學習三個領域的短影音，探討分享者如何透過目標呈現、進度標記與數字總結等敘事策略，達成資訊支持、情感支持、課責與自我呈現等分享目的。
 ---
-
-> 撰寫期間：2026-09-03 – 2026-09-07
 
 **原文連結**：[了解人們如何在短影音中分享個人活動](https://denniswang.net/static/wang2025.pdf)（Dennis Wang、Jun Zhu、Daniel A. Epstein，CSCW 2025）
 
