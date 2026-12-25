@@ -306,7 +306,7 @@
     "application": "The personal website's Supabase tables use RLS so the anonymous role can only read friend creations where is_visible = true; the invite_codes table has no RLS policy open to the anonymous role at all: codes can only be redeemed indirectly through an RPC, preventing them from being queried and leaked directly.",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "security-definer", "type": "related" }]
   },
@@ -316,7 +316,7 @@
     "application": "The personal website's invite-code redemption and re-editing flows are both written as security definer RPC functions, letting an anonymous user with no table write permissions at all complete the combined \"validate invite code + write friend creation\" action, while being restricted to only what the function allows, with no ability to write arbitrary data elsewhere.",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "rls", "type": "related" },
@@ -327,12 +327,11 @@
     "term": "Race Condition",
     "definition": "A bug where multiple operations access and modify the same data at the same time, and the result becomes inconsistent or unexpected depending on execution order; this is common when multiple users or threads read and write the same record simultaneously.",
     "application": {
-      "personal-website": "If two friends submit the same invite code at nearly the same instant, a naive frontend flow of \"check if the code is used, then write\" could let both pass the check and redeem the code twice. The personal website uses the database's FOR UPDATE to lock the row, ensuring the \"check + mark used + write creation\" sequence can't be interrupted by another concurrent request.",
       "rxjs-flattening-operators": "RxJS runs into the same kind of problem: when the same action fires repeatedly and sends out several async requests, not flattening them with the right operator can let an older request come back after a newer one, leaving the screen showing a stale result."
     },
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
     "relatedNodes": [
       { "slug": "security-definer", "type": "related" },
@@ -345,7 +344,7 @@
     "application": "The 3D creature cards on the friends' creation wall use IntersectionObserver to detect whether a card has scrolled into view: only then does it mount a live-rendered Three.js scene, unmounting back to a static placeholder once it scrolls out, so too many WebGL contexts never exist at once and drag down performance.",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "instancing", "type": "related" }]
   },
@@ -355,7 +354,7 @@
     "application": "The 3D creature-painting feature splits an entire creature into hundreds of cubes and merges them into a single instanced render using React Three Fiber's <Instances>; since limit only allocates the buffer size at mount time and doesn't react to later changes, it must be given a sufficiently large fixed upper bound while range dynamically controls how many are actually shown; otherwise, a change in cube count can exceed buffer capacity and fail to render.",
     "category": "WEB",
     "status": "published",
-    "relatedProjects": ["personal-website"],
+    "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "intersection-observer", "type": "related" }]
   },
