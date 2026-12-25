@@ -1,4 +1,4 @@
-import type { HTMLAttributes, KeyboardEvent, MouseEvent } from "react";
+import type { HTMLAttributes, KeyboardEvent } from "react";
 import styles from "./Chip.module.scss";
 
 // 分類色：給經歷等「依分類上色」的情境用，沒有狀態語意；其餘情況用 default 灰色即可
@@ -69,7 +69,8 @@ export default function Chip({
     onKeyDown?.(event);
     if (isInteractive && (event.key === "Enter" || event.key === " ")) {
       event.preventDefault();
-      onClick!(event as unknown as MouseEvent<HTMLSpanElement>);
+      // 觸發真正的 click，讓 onClick 收到原生 MouseEvent，而不是把 KeyboardEvent 硬轉型過去
+      event.currentTarget.click();
     }
   };
 
