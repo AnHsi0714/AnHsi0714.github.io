@@ -2,13 +2,14 @@
   {
     "slug": "personal-website",
     "name": "個人網站",
-    "desc": "用 React + Vite + TypeScript + Supabase 打造的個人網站，整合文章、專案、知識庫與經歷。",
+    "desc": "用 React + Vite + TypeScript 打造的中英雙語個人網站，整合文章、專案、知識庫與經歷。",
     "date": "2026-06",
     "status": "done",
     "tags": ["WEB"],
     "teamSize": 1,
     "period": "2026/06 ~ 2026/09",
     "screenshotUrl": "/images/projects/personal-website/home.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
     "githubUrl": "https://github.com/AnHsi0714/AnHsi0714.github.io"
   },
   {

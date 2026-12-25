@@ -2,13 +2,14 @@
   {
     "slug": "personal-website",
     "name": "Personal Website",
-    "desc": "A personal website built with React + Vite + TypeScript + Supabase, bringing together articles, projects, a knowledge base, and experience.",
+    "desc": "A bilingual personal website built with React + Vite + TypeScript, bringing together articles, projects, a knowledge base, and experience.",
     "date": "2026-06",
     "status": "done",
     "tags": ["WEB"],
     "teamSize": 1,
     "period": "2026/06 ~ 2026/09",
     "screenshotUrl": "/images/projects/personal-website/home.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
     "githubUrl": "https://github.com/AnHsi0714/AnHsi0714.github.io"
   },
   {
