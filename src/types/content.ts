@@ -15,10 +15,8 @@ export type ProjectStatus = "todo" | "in-progress" | "done";
 export type ProjectTag =
   | "NLP"
   | "AI"
-  | "OOP"
   | "GAME"
   | "WEB"
-  | "DB"
   | "VIZ"
   | "EDU"
   | "DATA";
