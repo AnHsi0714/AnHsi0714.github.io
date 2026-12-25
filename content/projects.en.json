@@ -100,5 +100,18 @@
     "teamSize": 1,
     "period": "2026/11",
     "githubUrl": "https://github.com/AnHsi0714/projectMomentum"
+  },
+  {
+    "slug": "ir-search-system",
+    "name": "Interactive Search System",
+    "desc": "An interactive web search system: mark results as relevant or not to refine the query (Rocchio relevance feedback) with suggested expansion terms, auto-cluster results by topic on a scatter plot (k-means / hierarchical clustering), and rank with a hybrid of BM25 and semantic embeddings to find pages that use different words for the same idea.",
+    "date": "2026-12",
+    "status": "done",
+    "tags": ["NLP", "AI", "WEB"],
+    "teamSize": 4,
+    "period": "2026/11 ~ 2026/12",
+    "screenshotUrl": "/images/projects/ir-search-system/search-cluster.png",
+    "screenshotPosition": { "w": 0, "h": 0 },
+    "githubUrl": "https://github.com/JustaFan0201/IR_HW/tree/main/final_project"
   }
 ]
