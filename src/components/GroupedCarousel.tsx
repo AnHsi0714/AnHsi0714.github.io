@@ -25,6 +25,9 @@ interface GroupedCarouselProps<T> {
   edgeNavLabels?: { previous: string; next: string };
   // 內容是需要慢慢讀的長段文字時關掉自動輪換，只讓使用者點圓點切換
   autoRotate?: boolean;
+  // 一開始顯示第幾組（預設第一組），只在掛載時讀一次；換一批內容要重新決定時，
+  // 呼叫端用 key 讓元件重新掛載
+  initialGroup?: number;
 }
 
 export default function GroupedCarousel<T>({
@@ -36,9 +39,12 @@ export default function GroupedCarousel<T>({
   edgeNav = false,
   edgeNavLabels,
   autoRotate = true,
+  initialGroup = 0,
 }: GroupedCarouselProps<T>) {
   const groups = chunk(items, groupSize);
-  const [groupIndex, setGroupIndex] = useState(0);
+  const [groupIndex, setGroupIndex] = useState(() =>
+    initialGroup >= 0 && initialGroup < groups.length ? initialGroup : 0,
+  );
   const [collapsed, setCollapsed] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   // 自動輪播是持續移動的內容，減少動態效果時改成只靠使用者手動切換（WCAG 2.2.2）
