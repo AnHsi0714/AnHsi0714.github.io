@@ -580,7 +580,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["3cpes-concrete-programming-environments"],
-    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "semi-structured-interview", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
+    ]
   },
   "paper-prototype": {
     "term": "Paper Prototype（紙本原型）",
@@ -762,7 +765,8 @@
     "relatedArticles": ["code-pulse-confidence-vs-competence"],
     "relatedNodes": [
       { "slug": "retrospective-pre-post", "type": "prerequisite" },
-      { "slug": "learning-confidence", "type": "related" }
+      { "slug": "learning-confidence", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
     ]
   },
   "rxjs": {
@@ -1586,6 +1590,19 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "selection-bias": {
+    "term": "Selection Bias（選擇偏誤）",
+    "definition": "分析用的樣本不是隨機取得，而是經過某種篩選（例如由當事人自己決定要不要參與），使樣本和想推論的母體系統性地不同，結論因此偏向被選進來的那一群。例如只用自願填寫問卷的使用者來評估產品滿意度，願意花時間回覆的人往往比一般使用者更投入，結果會偏高。",
+    "application": "實際盜壘成功率只來自教練與跑者選擇發動的嘗試，派出去的多半是快腿、時機也較有利，所以 67–70% 只代表實際有跑的那些划算，不能推論到任何跑者、任何時機。",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["cpbl-steal-decision"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "snowball-sampling", "type": "related" },
+      { "slug": "response-shift-bias", "type": "related" }
     ]
   }
 }

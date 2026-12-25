@@ -97,7 +97,7 @@ Each batter is simulated with their own outcome probabilities, and batters with 
 
 The charts and numbers below use the **CPBL 2025 season** as the main example, and results pooled over four seasons are marked as such.
 
-Across four seasons (2023 to 2026) of CPBL data, **the median break-even threshold sits at 54%-59% while the actual success rate is about 67%-70%**, 9 to 16 points higher every season. Overall, stealing with two outs pays off, so the question is not whether to steal, but when.
+Across four seasons (2023 to 2026) of CPBL data, **the median break-even threshold sits at 54%-59% while the actual success rate is about 67%-70%**, 9 to 16 points higher every season. Overall, stealing with two outs pays off, so the question is not whether to steal, but when. The actual success rate only covers attempts that were chosen, though, so read it with <span data-term="selection-bias">selection bias</span> in mind (see "Limitations").
 
 | Season | Break-even threshold (median) | Actual steal success rate | Above threshold (points) |
 | ------ | ----------------------------- | ------------------------- | ------------------------ |
@@ -343,4 +343,13 @@ Stolen bases are not a structured field and are parsed from text. To make sure t
 - Conclusions do not change with the number of simulations, and 2,000 is already converged
 - We fixed a problem in the official pitch-by-pitch data where pitching-change and pinch-hitter announcement rows carried over a stale out count (about 3% of the data)
 
-The data also has limits: once actual steal attempts are split up, only a few dozen remain, too few for statistical tests, so the main conclusions rest on the simulation; the data has no catcher pop time or runner speed, so those effects can only be described qualitatively; and 2023 had five teams and 300 games versus six teams and 360 games from 2024, so comparisons across years need care.
+## Limitations
+
+- **<span data-term="selection-bias">Selection bias</span>**: actual steal success rates come only from the attempts coaches and runners chose to make. The runners sent are mostly the fast ones, and the timing tends to be favorable, so "actual success of 67-70%, 9 to 16 points above the threshold" means the steals that were attempted paid off. It does not mean any runner would succeed at that rate at any time. Team decision quality, the list of runners who clear the threshold, and the left- vs. right-handed comparison all rest on the same self-selected attempts and are affected in the same way
+- **Few actual attempts**: once actual steal attempts are split up, only a few dozen remain, too few for statistical tests, so the main conclusions rest on the simulation
+- **Variables the data lacks**: there is no catcher throwing ability or individual runner speed in the data, so the model uses league averages, and the tactical intent of the moment (playing for a big inning or for one run) cannot be quantified either; these effects can only be described qualitatively and are left to the coach
+- **Lineup slot and batter type are tangled**: managers do not assign slots at random, so part of the slot differences comes from who bats there (see "Lineup Position and Batter Type")
+- **Comparisons across years and leagues**: 2023 had five teams and 300 games, versus six teams and 360 games from 2024; KBO data comes from text play-by-play with no player IDs or running score, and its simulated RE24 correlates with the real one at about 0.98, a little less reliable than CPBL and MLB
+- **Early-inning WPA thresholds are unstable**: innings 1 to 3 have small denominators and unstable ratios, so cite WPA thresholds from the 4th inning on
+- **The 2026 pickoff rule**: pickoff rates fell, but there is no evidence that success rates rose because of it, so the threshold was not adjusted
+

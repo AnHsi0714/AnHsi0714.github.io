@@ -577,7 +577,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["3cpes-concrete-programming-environments"],
-    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "semi-structured-interview", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
+    ]
   },
   "paper-prototype": {
     "term": "Paper Prototype",
@@ -747,7 +750,8 @@
     "relatedArticles": ["code-pulse-confidence-vs-competence"],
     "relatedNodes": [
       { "slug": "retrospective-pre-post", "type": "prerequisite" },
-      { "slug": "learning-confidence", "type": "related" }
+      { "slug": "learning-confidence", "type": "related" },
+      { "slug": "selection-bias", "type": "related" }
     ]
   },
   "rxjs": {
@@ -1571,6 +1575,19 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "selection-bias": {
+    "term": "Selection Bias",
+    "definition": "The sample being analyzed is not drawn at random but filtered in some way (for example, people decide for themselves whether to take part), so it differs systematically from the population you want to draw conclusions about, and the results lean toward the group that got selected. For example, judging product satisfaction only from users who chose to fill in a survey tends to overstate it, because people willing to spend time replying are usually more engaged than typical users.",
+    "application": "Actual steal success rates come only from the attempts coaches and runners chose to make, mostly by fast runners at favorable moments, so 67-70% only says the steals that were attempted paid off; it cannot be extended to any runner at any time.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["cpbl-steal-decision"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "snowball-sampling", "type": "related" },
+      { "slug": "response-shift-bias", "type": "related" }
     ]
   }
 }
