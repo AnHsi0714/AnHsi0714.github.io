@@ -44,13 +44,17 @@
     "definition": "A measure of how similar the direction of two vectors is, ranging from -1 to 1: the closer to 1, the more semantically similar the two are; commonly used to compare code or text after being converted into vectors.",
     "application": {
       "code-pulse": "CodePulse converts a user's code into a semantic vector and compares it against a prebuilt library of standard-algorithm vectors via cosine similarity; a similarity above the threshold (0.80) triggers the corresponding Level 1 semantic animation.",
-      "absa-wordcloud": "The ABSA Pipeline converts each Aspect Term into a semantic vector and compares it against the seed-word vectors of six categories via cosine similarity; the category with the highest similarity becomes the term's assigned category, replacing manual sentence-by-sentence classification."
+      "absa-wordcloud": "The ABSA Pipeline converts each Aspect Term into a semantic vector and compares it against the seed-word vectors of six categories via cosine similarity; the category with the highest similarity becomes the term's assigned category, replacing manual sentence-by-sentence classification.",
+      "ir-search-system": "Semantic retrieval ranks documents by the cosine similarity between the query's and each document's sentence embedding; re-ranking after relevance feedback also uses cosine similarity, on TF-IDF vectors."
     },
     "category": "ALGO",
     "status": "published",
-    "relatedProjects": ["code-pulse", "absa-wordcloud"],
+    "relatedProjects": ["code-pulse", "absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "agglomerative-clustering", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "agglomerative-clustering", "type": "related" },
+      { "slug": "sentence-embedding", "type": "related" }
+    ]
   },
   "normalized-gain": {
     "term": "Normalized Gain",
@@ -133,12 +137,18 @@
   "agglomerative-clustering": {
     "term": "Agglomerative Clustering",
     "definition": "A bottom-up clustering algorithm: each data point starts as its own cluster, and the two closest clusters are repeatedly merged until the desired number of clusters remains.",
-    "application": "The project initially tried using Agglomerative Clustering to automatically sort feedback into six categories based on the geometric distance between semantic vectors, but found some categories sat too close together (e.g., UI and Animation differed by only 0.007), blurring the cluster boundaries, so the approach was switched to an Anchor-Guided classification method using manually defined seed words.",
+    "application": {
+      "absa-wordcloud": "The project initially tried using Agglomerative Clustering to automatically sort feedback into six categories based on the geometric distance between semantic vectors, but found some categories sat too close together (e.g., UI and Animation differed by only 0.007), blurring the cluster boundaries, so the approach was switched to an Anchor-Guided classification method using manually defined seed words.",
+      "ir-search-system": "Result clustering offers both k-means and hierarchical clustering, the latter built on scipy's linkage (average linkage) and fcluster; for mercury it finds 3 clusters (silhouette 0.29), a lower silhouette than k-means but slightly more stable (ARI) when 20% of documents are randomly removed and re-clustered."
+    },
     "category": "ALGO",
     "status": "published",
-    "relatedProjects": ["absa-wordcloud"],
+    "relatedProjects": ["absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "cosine-similarity", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "k-means", "type": "contrasts-with" }
+    ]
   },
   "b2c": {
     "term": "B2C",
@@ -1415,5 +1425,152 @@
     "relatedProjects": [],
     "relatedArticles": ["prejudging-ideas-by-first-impression"],
     "relatedNodes": [{ "slug": "halo-effect", "type": "prerequisite" }]
+  },
+  "inverted-index": {
+    "term": "Inverted Index",
+    "definition": "The most basic data structure in a search engine: instead of recording which words each document contains, it records the reverse, which documents each word appears in, how often, and where. A query looks up its words directly to get candidate documents without scanning every page; boolean and phrase queries and TF-IDF/BM25 ranking are all built on it.",
+    "application": "The first two assignments built an inverted index from 35,011 WARC web pages, and the final project's TF-IDF/BM25 ranking, relevance feedback, and clustering all draw term frequencies and document vectors from it.",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "related" },
+      { "slug": "bm25", "type": "related" }
+    ]
+  },
+  "tf-idf": {
+    "term": "TF-IDF",
+    "definition": "A term weight made of term frequency times inverse document frequency: the more often a word appears in a document, and the rarer it is across the collection, the higher its weight. Documents and queries can both be represented as TF-IDF vectors and ranked by cosine similarity.",
+    "application": "TF-IDF was HW2's basic ranking method and is also the document vector used by relevance feedback and clustering: Rocchio rewrites the query on TF-IDF vectors, and clustering length-normalizes the top 100 results' TF-IDF vectors before grouping them.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "inverted-index", "type": "prerequisite" },
+      { "slug": "bm25", "type": "related" },
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "rocchio", "type": "related" }
+    ]
+  },
+  "bm25": {
+    "term": "BM25",
+    "definition": "A ranking function (Okapi BM25) that improves on TF-IDF: term frequency saturates, so a word appearing 10 times doesn't score much higher than one appearing 3 times, and scores are adjusted for document length so long documents don't get an unfair edge. It is the standard baseline for traditional keyword retrieval.",
+    "application": "BM25 scored best of the four basic methods (nDCG@10 0.69), but it only matches literal words, so searching footwear misses pages that only say shoe; that's why it is combined with semantic scores into hybrid ranking.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "related" },
+      { "slug": "sentence-embedding", "type": "contrasts-with" },
+      { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "sentence-embedding": {
+    "term": "Sentence Embedding",
+    "definition": "A pretrained model turns a whole sentence or passage into a fixed-length vector, so texts with similar meanings sit close together in vector space even when they share no words. Sentence-BERT-style models are common, paired with cosine similarity for semantic search, clustering, or classification.",
+    "application": "all-MiniLM-L6-v2 encodes each document's title plus the first 200 words of its body offline into a normalized vector, and queries are ranked by cosine similarity, so searching footwear also finds hiking boots and trail running shoes.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "cosine-similarity", "type": "related" },
+      { "slug": "bm25", "type": "contrasts-with" },
+      { "slug": "hybrid-search", "type": "related" }
+    ]
+  },
+  "hybrid-search": {
+    "term": "Hybrid Search",
+    "definition": "Ranking by a combination of keyword retrieval scores (such as BM25) and semantic retrieval scores: keywords are good at exact matches on names and literal wording, semantics at synonyms and paraphrases, so the two complement each other. Because the two score ranges differ, they are usually normalized before a weighted sum.",
+    "application": "Score = α × BM25 + (1−α) × semantic, with each side's top 100 normalized to 0–1; α = 0.7 gave the best nDCG@10 (0.77), beating BM25 alone and semantic alone on all three metrics.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "bm25", "type": "related" },
+      { "slug": "sentence-embedding", "type": "related" },
+      { "slug": "ndcg", "type": "related" }
+    ]
+  },
+  "rocchio": {
+    "term": "Rocchio Algorithm",
+    "definition": "A classic relevance feedback method: once the user marks which results are relevant and which aren't, the query vector moves toward the mean of the relevant documents and away from the mean of the non-relevant ones, q' = α·q + β·mean(relevant) − γ·mean(non-relevant), and the new query is searched again.",
+    "application": "After users mark results as relevant or not, the system rewrites the TF-IDF query vector with α = 1.0, β = 0.75, γ = 0.15; for mercury, marking pollution pages relevant and car pages non-relevant pushes every car page out of the top results.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "tf-idf", "type": "prerequisite" },
+      { "slug": "pseudo-relevance-feedback", "type": "related" }
+    ]
+  },
+  "pseudo-relevance-feedback": {
+    "term": "Pseudo-Relevance Feedback (PRF)",
+    "definition": "Relevance feedback without user marks: the top results of a first search are simply assumed relevant and used to expand or rewrite the query for a second search. When those top results are off, the query drifts away from what the user meant.",
+    "application": "After a first TF-IDF search, the top 3 results are assumed relevant and Rocchio rewrites the query for a second search; in evaluation PRF reached only 0.41 nDCG@10, about the same as basic TF-IDF and well below BM25, because a few irrelevant top results pull the query off course.",
+    "category": "NLP",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "rocchio", "type": "prerequisite" }
+    ]
+  },
+  "k-means": {
+    "term": "K-means Clustering",
+    "definition": "Pick a number of clusters k and k initial centers, then repeatedly assign each point to its nearest center and move each center to the mean of its cluster, until assignments stop changing. It is fast and tends to give evenly sized clusters, but k must be chosen up front and results depend on the initial centers.",
+    "application": "k-means is implemented from scratch in numpy on the top 100 results' TF-IDF vectors, picking the k from 2–6 with the highest silhouette score; for mercury it finds 6 clusters (silhouette 0.46), separating cars, the planet, and pollution.",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "agglomerative-clustering", "type": "contrasts-with" },
+      { "slug": "silhouette-score", "type": "related" },
+      { "slug": "pca", "type": "related" }
+    ]
+  },
+  "silhouette-score": {
+    "term": "Silhouette Score",
+    "definition": "A clustering quality measure: each point compares its average distance to the rest of its own cluster with its average distance to the nearest other cluster. Scores range from -1 to 1; the closer to 1, the tighter the clusters and the further apart they are. It is commonly used to choose k when there are no ground-truth labels.",
+    "application": "Clustering computes the silhouette score for k = 2–6 and uses the highest as the automatic number of clusters; if the best score is below 0.05, the results are treated as having no clear clusters rather than being split by force.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "k-means", "type": "related" },
+      { "slug": "agglomerative-clustering", "type": "related" }
+    ]
+  },
+  "pca": {
+    "term": "PCA (Principal Component Analysis)",
+    "definition": "A dimensionality reduction method: find the few directions along which the data varies most (the principal components) and project the data onto them, reducing dimensions while keeping as much of the variation as possible. It is often used to draw high-dimensional vectors as a 2D or 3D plot.",
+    "application": "Document TF-IDF vectors have very many dimensions, so PCA projects them to 2D for a scatter plot: each point is a document, its color is its cluster, and clicking a point opens that document.",
+    "category": "ALGO",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "k-means", "type": "related" },
+      { "slug": "information-visualization", "type": "related" }
+    ]
+  },
+  "ndcg": {
+    "term": "nDCG (Normalized Discounted Cumulative Gain)",
+    "definition": "A ranking quality measure: more relevant documents earn more, documents further down the list are discounted more, and the total is divided by the score of the ideal ranking to normalize it to 0–1. It handles graded relevance such as 0/1/2, and nDCG@10 looks only at the top 10.",
+    "application": "Evaluation used 25 queries and 1,582 relevance judgments graded 0/1/2, comparing methods by nDCG@10 alongside P@10 and MAP; hybrid ranking's α = 0.7 was also chosen by nDCG@10.",
+    "category": "EVAL",
+    "status": "published",
+    "relatedProjects": ["ir-search-system"],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "hybrid-search", "type": "related" }
+    ]
   }
 }
