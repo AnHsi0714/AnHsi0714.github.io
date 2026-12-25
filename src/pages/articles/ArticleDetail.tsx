@@ -87,6 +87,10 @@ export default function ArticleDetail() {
         </div>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">{subtitle}</p>
 
+        {article.excerpt && (
+          <p className="mt-2 text-[var(--color-text-muted)]">{article.excerpt}</p>
+        )}
+
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {article.categories.map((category) => (
             <span
