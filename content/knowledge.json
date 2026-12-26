@@ -1614,7 +1614,8 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "qualitative-data", "type": "prerequisite" },
-      { "slug": "human-centered-computing", "type": "related" }
+      { "slug": "human-centered-computing", "type": "related" },
+      { "slug": "crm", "type": "related" }
     ]
   },
   "black-swan": {
@@ -1883,5 +1884,101 @@
     "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "crm": {
+    "term": "Customer Relationship Management（顧客關係管理，CRM）",
+    "definition": "有系統地蒐集與管理顧客資料，目的是理解顧客、維繫長期關係，而不是只追求單次成交。常用 CRM 系統把顧客的購買紀錄、客服往來、行銷互動整合在一起。\n\n常見做法包括：依消費行為或價值做顧客分群、描繪顧客從認識品牌到回購的旅程，再針對不同族群和階段提供個人化的互動，例如會員生日優惠、久未回購的提醒、依購買紀錄推薦商品。留住舊顧客的成本通常比開發新顧客低，這是 CRM 受重視的主要原因。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "omnichannel-marketing", "type": "related" }
+    ]
+  },
+  "hunger-marketing": {
+    "term": "Hunger Marketing（飢餓行銷）",
+    "definition": "刻意控制供給，用限量、限時或排隊等方式製造稀缺感，讓消費者覺得「現在不買就沒了」，進而刺激購買、拉高話題與品牌價值。背後利用的是人對稀缺事物評價較高、害怕錯過的心理。\n\n例如新手機首批限量開賣、聯名商品限時發售、餐廳每天只賣固定份數。不過用過頭或讓人覺得是故意吊胃口，可能引起反感，消費者也可能轉向替代品。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "word-of-mouth-marketing": {
+    "term": "Word of Mouth Marketing（口碑行銷）",
+    "definition": "讓顧客主動向親友分享與推薦品牌，透過人與人之間的信任傳播。比起品牌自己打廣告，來自認識的人或真實使用者的推薦更容易被相信。\n\n做法包括先把產品和服務做到值得推薦、設計推薦好友的獎勵機制、鼓勵顧客留下評論與使用心得，以及好好回應負評。網路時代的口碑除了親友間口耳相傳，也包括 Google 評論、社群貼文與論壇討論。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "viral-marketing", "type": "related" },
+      { "slug": "kol-marketing", "type": "related" }
+    ]
+  },
+  "viral-marketing": {
+    "term": "Viral Marketing（病毒行銷）",
+    "definition": "設計容易引起共鳴、讓人想轉傳的內容，讓它像病毒一樣在人與人之間快速擴散，以很低的成本觸及大量受眾。關鍵在於內容本身有分享的動機，例如好笑、感人、實用、有爭議，或能代表分享者的身分與態度。\n\n例如 2014 年的冰桶挑戰，參與者完成後點名朋友接力，在社群上迅速擴散。不過爆紅很難事先保證，熱度也往往來得快去得快。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "content-marketing", "type": "related" }
+    ]
+  },
+  "story-marketing": {
+    "term": "Story Marketing（故事行銷）",
+    "definition": "用故事而不是規格或價格來傳遞品牌理念，讓消費者在情感上產生連結，也更容易記住品牌。人對故事的記憶通常比對數據和條列特色深刻。\n\n常見的故事素材包括品牌創辦的起源、產品背後的職人或產地、顧客的真實經歷。好的故事有角色、衝突與轉折，而且要跟品牌真正的價值一致；編造或誇大的故事一旦被揭穿，反而會傷害信任。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "content-marketing", "type": "related" }]
+  },
+  "experience-marketing": {
+    "term": "Experience Marketing（體驗行銷）",
+    "definition": "不只賣產品本身，而是透過互動、場景與參與感，讓消費者親身感受品牌，創造難忘的體驗，進而建立情感連結與記憶點。也常稱為 experiential marketing。\n\n例如快閃店、可以動手試玩的展場、讓顧客自己調配口味的門市，或是把購物空間設計成一種氛圍。重點是讓顧客從看廣告的旁觀者，變成實際參與的人。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "omnichannel-marketing", "type": "related" }]
+  },
+  "content-marketing": {
+    "term": "Content Marketing（內容行銷）",
+    "definition": "持續提供對目標受眾有價值的內容，例如教學文章、影片、電子報、Podcast，吸引顧客主動接近品牌，而不是用廣告打斷他們。目標是建立信任與專業形象，讓顧客在需要時自然想到這個品牌。\n\n例如料理用品品牌經營食譜頻道、軟體公司寫技術部落格。內容行銷效果通常累積得比較慢，需要長期經營，但好的內容能被搜尋到、被分享，持續帶來流量。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "story-marketing", "type": "related" },
+      { "slug": "viral-marketing", "type": "related" }
+    ]
+  },
+  "kol-marketing": {
+    "term": "Key Opinion Leader Marketing（KOL 行銷／影響力行銷）",
+    "definition": "與在特定領域有影響力的人合作，例如網紅、專家、YouTuber，透過他們向粉絲介紹產品，帶動注意與購買決策。粉絲對 KOL 的信任，會部分轉移到他推薦的品牌上。\n\n挑選 KOL 時，受眾是否符合目標客群、形象是否跟品牌相符，往往比粉絲數更重要；粉絲數較少但互動率高的「微網紅」，有時效果更好。合作內容也應清楚標示是業配，避免誤導消費者。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "word-of-mouth-marketing", "type": "related" }]
+  },
+  "omnichannel-marketing": {
+    "term": "Omnichannel Marketing（全通路行銷）",
+    "definition": "整合品牌所有與顧客接觸的通路，例如實體門市、官網、App、社群、客服，讓顧客不管從哪裡接觸、在哪裡切換，都能得到一致且連續的消費體驗。\n\n跟「多通路」不同，多通路只是同時經營很多通路、各自獨立；全通路則要求資料與服務互通，例如線上下單、門市取貨，購物車與會員點數在 App 和門市間同步，客服也看得到顧客在其他通路的紀錄。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crm", "type": "related" },
+      { "slug": "experience-marketing", "type": "related" }
+    ]
   }
 }

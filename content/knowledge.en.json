@@ -1599,7 +1599,8 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "qualitative-data", "type": "prerequisite" },
-      { "slug": "human-centered-computing", "type": "related" }
+      { "slug": "human-centered-computing", "type": "related" },
+      { "slug": "crm", "type": "related" }
     ]
   },
   "black-swan": {
@@ -1868,5 +1869,101 @@
     "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "crm": {
+    "term": "Customer Relationship Management (CRM)",
+    "definition": "Systematically collecting and managing customer data to understand customers and maintain long-term relationships, rather than chasing one-off sales. A CRM system typically brings together each customer's purchase history, support conversations, and marketing interactions.\n\nCommon practices include segmenting customers by behavior or value, mapping their journey from discovering the brand to buying again, and offering personalized interactions for each segment and stage, such as birthday perks for members, reminders to lapsed customers, or recommendations based on past purchases. Keeping existing customers usually costs less than winning new ones, which is the main reason CRM matters.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "omnichannel-marketing", "type": "related" }
+    ]
+  },
+  "hunger-marketing": {
+    "term": "Hunger Marketing",
+    "definition": "Deliberately limiting supply, through limited quantities, time-limited sales, or queues, to create a sense of scarcity so consumers feel 'if I don't buy now, it'll be gone', which drives purchases and boosts buzz and brand value. It plays on people valuing scarce things more and fearing missing out.\n\nExamples include a limited first batch of a new phone, a time-limited collaboration release, or a restaurant that sells only a fixed number of servings a day. Overdone, or if it feels like deliberate teasing, it can backfire, and consumers may turn to alternatives.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "word-of-mouth-marketing": {
+    "term": "Word of Mouth Marketing",
+    "definition": "Getting customers to share and recommend a brand to friends and family on their own, spreading through trust between people. A recommendation from someone you know or a real user is more believable than the brand's own advertising.\n\nPractices include first making the product and service worth recommending, designing referral rewards, encouraging customers to leave reviews and share their experience, and responding well to negative reviews. Online, word of mouth includes not just friends telling friends but also Google reviews, social media posts, and forum discussions.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "viral-marketing", "type": "related" },
+      { "slug": "kol-marketing", "type": "related" }
+    ]
+  },
+  "viral-marketing": {
+    "term": "Viral Marketing",
+    "definition": "Designing content that resonates and makes people want to pass it on, so it spreads quickly from person to person like a virus and reaches a large audience at very low cost. The key is that the content itself gives people a reason to share, such as being funny, moving, useful, controversial, or saying something about the sharer's identity or stance.\n\nFor example, the 2014 Ice Bucket Challenge, where participants nominated friends to go next, spread rapidly across social media. Going viral is hard to guarantee in advance, though, and the buzz often fades as fast as it came.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "content-marketing", "type": "related" }
+    ]
+  },
+  "story-marketing": {
+    "term": "Story Marketing",
+    "definition": "Conveying a brand's ideas through stories rather than specs or prices, so consumers connect emotionally and remember the brand more easily. People usually remember stories more vividly than data or bullet-point features.\n\nCommon story material includes how the brand was founded, the craftspeople or origins behind a product, and customers' real experiences. A good story has characters, conflict, and a turning point, and it has to match what the brand truly stands for; a made-up or exaggerated story damages trust once it's exposed.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "content-marketing", "type": "related" }]
+  },
+  "experience-marketing": {
+    "term": "Experience Marketing",
+    "definition": "Rather than selling only the product itself, letting consumers experience the brand firsthand through interaction, settings, and participation, creating memorable experiences that build emotional connection and stick in memory. Also commonly called experiential marketing.\n\nExamples include pop-up stores, hands-on exhibition booths, shops where customers mix their own flavors, or designing a retail space around an atmosphere. The point is to turn customers from bystanders watching an ad into people actually taking part.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "omnichannel-marketing", "type": "related" }]
+  },
+  "content-marketing": {
+    "term": "Content Marketing",
+    "definition": "Consistently providing content that's valuable to the target audience, such as tutorials, videos, newsletters, or podcasts, to draw customers toward the brand on their own instead of interrupting them with ads. The goal is to build trust and expertise so customers naturally think of the brand when they need it.\n\nFor example, a cookware brand running a recipe channel, or a software company writing a technical blog. Content marketing usually pays off slowly and takes sustained effort, but good content can be found through search and shared, bringing in traffic over time.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "story-marketing", "type": "related" },
+      { "slug": "viral-marketing", "type": "related" }
+    ]
+  },
+  "kol-marketing": {
+    "term": "Key Opinion Leader (KOL) Marketing",
+    "definition": "Partnering with people who have influence in a particular field, such as influencers, experts, or YouTubers, to introduce products to their followers and drive attention and purchase decisions. Followers' trust in a KOL partly carries over to the brands they recommend.\n\nWhen choosing a KOL, whether their audience matches the target customers and their image fits the brand often matters more than follower count; micro-influencers with fewer followers but higher engagement sometimes work better. Sponsored content should also be clearly disclosed to avoid misleading consumers.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "word-of-mouth-marketing", "type": "related" }]
+  },
+  "omnichannel-marketing": {
+    "term": "Omnichannel Marketing",
+    "definition": "Integrating every channel through which a brand touches customers, such as physical stores, the website, the app, social media, and customer service, so customers get a consistent, continuous experience wherever they engage and however they switch between channels.\n\nUnlike multichannel, which simply runs many channels independently, omnichannel requires data and services to connect: ordering online and picking up in store, a cart and loyalty points that sync between app and store, and support staff who can see a customer's history from other channels.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crm", "type": "related" },
+      { "slug": "experience-marketing", "type": "related" }
+    ]
   }
 }
