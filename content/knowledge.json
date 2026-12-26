@@ -1651,7 +1651,8 @@
     "relatedNodes": [
       { "slug": "gray-rhino", "type": "related" },
       { "slug": "alligator-effect", "type": "related" },
-      { "slug": "broken-windows-theory", "type": "related" }
+      { "slug": "broken-windows-theory", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" }
     ]
   },
   "alligator-effect": {
@@ -1806,5 +1807,81 @@
       { "slug": "agile-management", "type": "related" },
       { "slug": "ship-of-theseus", "type": "related" }
     ]
+  },
+  "murphys-law": {
+    "term": "Murphy's Law（莫非定律）",
+    "definition": "「凡是可能出錯的事，就一定會出錯。」不是說事情注定失敗，而是提醒人：只要某個環節有出錯的可能，次數一多，它遲早會發生。\n\n因此設計系統或計畫時，要事先想好每個可能出錯的地方與備援方案，例如重要資料要備份、上線前要有回滾機制、活動要準備雨天備案，而不是假設一切都會照計畫走。名稱一般認為來自 1949 年美國空軍工程師愛德華．莫非（Edward A. Murphy Jr.）。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "canary-indicator": {
+    "term": "Canary Indicator（金絲雀指標）",
+    "definition": "早期礦工會帶金絲雀下礦坑，金絲雀對一氧化碳等有毒氣體比人敏感，一旦牠出現異狀或死亡，礦工就知道要立刻撤離。\n\n金絲雀指標比喻最早出現異常、能在問題擴大前發出警訊的指標。重點是事先找出這類領先指標並持續觀察，例如客訴量突然上升、系統錯誤率微幅增加、核心員工開始離職，而不是等營收或服務全面崩壞才發現。軟體部署的「金絲雀發布」也是同樣的概念：先讓一小部分使用者用新版本，沒問題才全面上線。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "fruit-of-the-poisonous-tree": {
+    "term": "Fruit of the Poisonous Tree（毒樹果實理論）",
+    "definition": "源自美國刑事訴訟的證據法則：如果取得證據的源頭程序違法（毒樹），例如非法搜索，那麼從它衍生出來的證據（果實）原則上也不能用，即使那些證據本身是真的。\n\n延伸到管理與研究上，意思是源頭的程序有問題，後面建立在它之上的結果也可能一起受到污染。例如沒有取得同意就蒐集的使用者資料，後續再怎麼精細的分析也站不住腳；一開始就抽樣偏誤的調查，結論再漂亮也不能信。所以要在源頭把關，而不是事後再補救。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "risk-management": {
+    "term": "Risk Management（風險管理）",
+    "definition": "在事情發生之前，有系統地處理不確定性的過程，通常分成四步：識別可能的風險、分析它發生的機率與影響、決定如何控制（避免、降低、轉移或接受），再持續監督風險與對策是否有變化。\n\n常見工具是風險矩陣，把機率和影響程度排成表格，優先處理高機率、高影響的項目。例如專案管理會列出關鍵人員離職、供應商延遲等風險，事先準備替代人選或備用廠商。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "murphys-law", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" },
+      { "slug": "crisis-management", "type": "related" }
+    ]
+  },
+  "crisis-management": {
+    "term": "Crisis Management（危機管理）",
+    "definition": "危機已經發生之後，組織如何反應、控制損害並恢復運作。跟風險管理不同，風險管理著重在事前預防，危機管理處理的是事情已經爆發的當下與之後。\n\n通常包含幾個面向：迅速掌握狀況並由明確的負責人決策、對內對外一致且及時地溝通、控制損害擴大，最後復原並檢討改進。例如資料外洩時，盡快通知受影響的使用者、說明處理方式，往往比拖延或否認更能保住信任。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "resilience-management", "type": "related" }
+    ]
+  },
+  "resilience-management": {
+    "term": "Resilience Management（韌性管理）",
+    "definition": "培養組織或系統在遭受衝擊後恢復、調整，甚至變得更強的能力。它不假設所有風險都能事先預防，而是承認意外一定會發生，重點放在受到衝擊後能多快站起來。\n\n做法包括保留適度的備援與冗餘、分散對單一供應商或人員的依賴、讓團隊有應變的權限與練習，以及事後從經驗中學習調整。例如疫情期間，有多個供應來源、能快速轉成遠距工作的企業，受到的衝擊較小，也恢復得較快。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crisis-management", "type": "related" },
+      { "slug": "black-swan", "type": "related" }
+    ]
+  },
+  "ai-governance-management": {
+    "term": "AI Governance Management（AI 治理管理）",
+    "definition": "組織在開發與使用 AI 時建立的規範、流程與責任分工，涵蓋倫理、透明度、風險、安全與問責等面向，確保 AI 的使用符合法規，也值得使用者信任。\n\n實際做法包括：說明 AI 如何做出決策、檢查訓練資料與結果是否有偏見、評估並分級 AI 應用的風險、保護個人資料，以及明訂出錯時由誰負責。歐盟的《人工智慧法》（AI Act）和美國 NIST 的 AI 風險管理框架，都是常被參考的規範。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
   }
 }

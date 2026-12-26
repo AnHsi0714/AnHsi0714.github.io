@@ -1636,7 +1636,8 @@
     "relatedNodes": [
       { "slug": "gray-rhino", "type": "related" },
       { "slug": "alligator-effect", "type": "related" },
-      { "slug": "broken-windows-theory", "type": "related" }
+      { "slug": "broken-windows-theory", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" }
     ]
   },
   "alligator-effect": {
@@ -1791,5 +1792,81 @@
       { "slug": "agile-management", "type": "related" },
       { "slug": "ship-of-theseus", "type": "related" }
     ]
+  },
+  "murphys-law": {
+    "term": "Murphy's Law",
+    "definition": "\"Anything that can go wrong will go wrong.\" It doesn't say things are doomed to fail; it's a reminder that if any part can possibly fail, given enough tries it eventually will.\n\nSo when designing a system or a plan, think through every point of failure and its fallback in advance, such as backing up important data, having a rollback plan before a release, or preparing a rain plan for an event, instead of assuming everything will go to plan. The name is usually traced to US Air Force engineer Edward A. Murphy Jr. in 1949.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "canary-indicator": {
+    "term": "Canary Indicator",
+    "definition": "Miners once took canaries down the mine: canaries are more sensitive than people to toxic gases like carbon monoxide, so if one showed distress or died, the miners knew to get out at once.\n\nA canary indicator is the signal that turns abnormal first and warns of a problem before it grows. The point is to identify such leading indicators in advance and keep watching them, such as a sudden rise in complaints, a slight uptick in system errors, or key staff starting to leave, rather than noticing only once revenue or the service has collapsed. A canary release in software deployment follows the same idea: roll the new version out to a small share of users first, and go fully live only if nothing goes wrong.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "fruit-of-the-poisonous-tree": {
+    "term": "Fruit of the Poisonous Tree",
+    "definition": "A rule of evidence from US criminal procedure: if the original way evidence was obtained is illegal (the poisonous tree), such as an unlawful search, then evidence derived from it (the fruit) is generally inadmissible too, even if that evidence is itself genuine.\n\nApplied to management and research, it means that when the source process is flawed, results built on it may be tainted as well. For example, user data collected without consent can't support even the most careful analysis, and a survey with a biased sample from the start can't be trusted however polished its conclusions. So the check belongs at the source, not as an after-the-fact fix.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "risk-management": {
+    "term": "Risk Management",
+    "definition": "A systematic way of dealing with uncertainty before things happen, usually in four steps: identify possible risks, analyze their likelihood and impact, decide how to control them (avoid, reduce, transfer, or accept), and keep monitoring whether the risks and responses change.\n\nA common tool is the risk matrix, which lays out likelihood against impact so high-likelihood, high-impact items are handled first. For example, project management lists risks like key people leaving or suppliers running late, and lines up backup people or alternative vendors in advance.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "murphys-law", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" },
+      { "slug": "crisis-management", "type": "related" }
+    ]
+  },
+  "crisis-management": {
+    "term": "Crisis Management",
+    "definition": "How an organization responds, contains the damage, and recovers once a crisis has already hit. Unlike risk management, which focuses on prevention beforehand, crisis management deals with the moment the situation breaks and what follows.\n\nIt usually covers getting a quick grip on the situation with a clear decision-maker, communicating consistently and promptly inside and out, keeping the damage from spreading, and finally recovering and reviewing what to improve. For example, after a data breach, notifying affected users quickly and explaining what's being done usually preserves more trust than delaying or denying.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "resilience-management", "type": "related" }
+    ]
+  },
+  "resilience-management": {
+    "term": "Resilience Management",
+    "definition": "Building an organization's or system's ability to recover, adapt, and even grow stronger after a shock. It doesn't assume every risk can be prevented in advance; it accepts that surprises will happen and focuses on how fast you get back up after being hit.\n\nPractices include keeping some backup and redundancy, spreading dependence away from any single supplier or person, giving teams the authority and practice to respond, and learning and adjusting afterward. For example, during the pandemic, companies with multiple supply sources that could switch quickly to remote work were hit less hard and recovered faster.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crisis-management", "type": "related" },
+      { "slug": "black-swan", "type": "related" }
+    ]
+  },
+  "ai-governance-management": {
+    "term": "AI Governance Management",
+    "definition": "The rules, processes, and division of responsibility an organization sets up for developing and using AI, covering ethics, transparency, risk, safety, and accountability, so that its use of AI complies with regulations and earns users' trust.\n\nIn practice this includes explaining how AI reaches decisions, checking training data and outputs for bias, assessing and tiering the risk of AI applications, protecting personal data, and spelling out who is responsible when things go wrong. The EU AI Act and the US NIST AI Risk Management Framework are commonly referenced frameworks.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
   }
 }
