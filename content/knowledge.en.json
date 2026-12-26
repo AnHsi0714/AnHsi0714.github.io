@@ -469,7 +469,7 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["short-form-video-activity-sharing"],
-    "relatedNodes": []
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
   },
   "quantitative-data": {
     "term": "Quantitative Data",
@@ -566,7 +566,10 @@
       "3cpes-concrete-programming-environments",
       "seechart-accessible-visualization"
     ],
-    "relatedNodes": [{ "slug": "thematic-coding", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "thematic-coding", "type": "related" },
+      { "slug": "in-depth-interview", "type": "related" }
+    ]
   },
   "snowball-sampling": {
     "term": "Snowball Sampling",
@@ -1592,7 +1595,7 @@
   },
   "consumer-persona": {
     "term": "Consumer Persona",
-    "definition": "A fictional but concrete character that sums up the shared traits of a group of target consumers, drawn from interviews, surveys, or usage data: age, daily context, needs, pain points, and reasons for buying.\n\nWhen designing a product or planning marketing, a team discusses this character instead of a vague 'all users', asking things like 'would this feature help her?' rather than going by their own tastes.",
+    "definition": "A fictional but concrete character that sums up the shared traits of a group of target consumers, drawn from interviews, surveys, or usage data: age, daily context, needs, pain points, and reasons for buying.\n\nWhen designing a product or planning marketing, a team discusses this character instead of a vague 'all users', asking things like 'would this feature help her?' rather than going by their own tastes.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), a persona was written for each group based on the cross-tabulation results: independent travelers valued cultural experiences, group-tour travelers valued relaxation and convenience, so later marketing recommendations could target each group separately.",
     "category": "BIZ",
     "status": "published",
     "relatedProjects": [],
@@ -1600,7 +1603,8 @@
     "relatedNodes": [
       { "slug": "qualitative-data", "type": "prerequisite" },
       { "slug": "human-centered-computing", "type": "related" },
-      { "slug": "crm", "type": "related" }
+      { "slug": "crm", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
     ]
   },
   "black-swan": {
@@ -1747,7 +1751,7 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": []
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
   },
   "ship-of-theseus": {
     "term": "Ship of Theseus",
@@ -1879,7 +1883,9 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "consumer-persona", "type": "related" },
-      { "slug": "omnichannel-marketing", "type": "related" }
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "subscription-economy", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
     ]
   },
   "hunger-marketing": {
@@ -1931,7 +1937,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "omnichannel-marketing", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "experience-economy", "type": "related" }
+    ]
   },
   "content-marketing": {
     "term": "Content Marketing",
@@ -1952,7 +1961,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "word-of-mouth-marketing", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "fan-economy", "type": "related" }
+    ]
   },
   "omnichannel-marketing": {
     "term": "Omnichannel Marketing",
@@ -1965,5 +1977,165 @@
       { "slug": "crm", "type": "related" },
       { "slug": "experience-marketing", "type": "related" }
     ]
+  },
+  "sharing-economy": {
+    "term": "Sharing Economy",
+    "definition": "Consumption shifts from owning to using: idle goods, space, or time are shared with people who need them, paid for per use or per period instead of bought outright. Platforms usually match providers with users, and rating systems build trust between strangers.\n\nExamples include Airbnb letting hosts rent out spare rooms, and shared scooters or bikes billed by the minute. It raises resource utilization and lowers the barrier to access, but also brings disputes over regulation, insurance, and labor rights.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
+  },
+  "subscription-economy": {
+    "term": "Subscription Economy",
+    "definition": "A shift from one-off sales to paying monthly or yearly for an ongoing product or service. The business focus moves from 'selling once' to 'keeping customers around', so long-term customer relationships, renewal rates, and churn matter more.\n\nExamples include streaming services like Netflix and Spotify, software moving to subscriptions, and regular deliveries of groceries or coffee beans. Businesses get steadier revenue and build up customer data; customers face a lower barrier to start, though too many subscriptions can lead to 'subscription fatigue'.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "crm", "type": "related" }]
+  },
+  "platform-economy": {
+    "term": "Platform Economy",
+    "definition": "Instead of producing goods directly, a business builds a platform that connects supply and demand, such as buyers and sellers, riders and drivers, or app developers and users, and earns fees or ad revenue from the matching.\n\nAt its core are network effects: the more users on one side, the more attractive the platform is to the other side, which brings in still more users, so it tends toward 'the strong get stronger' with a few dominant platforms. Examples include e-commerce marketplaces, food delivery platforms, and mobile app stores.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "sharing-economy", "type": "related" },
+      { "slug": "matthew-effect", "type": "related" }
+    ]
+  },
+  "fan-economy": {
+    "term": "Fan Economy / Influencer Economy",
+    "definition": "A business model built on fans' trust in and attachment to idols, creators, or influencers. Fans will pay for merchandise, tickets, memberships, or endorsed products from people they like, so personal brands and communities become monetizable business assets.\n\nFor example, fans travel abroad for concerts or to visit filming locations. In a marketing research course project on how Busan could attract Taiwanese travelers aged 20–30, film and TV, esports, and baseball each turned out to have their own audience: a city having attractions doesn't mean travelers will go, and these interests need to serve as the entry point.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "kol-marketing", "type": "related" }]
+  },
+  "experience-economy": {
+    "term": "Experience Economy",
+    "definition": "Economic value moves beyond goods and services to 'experiences': customers pay not only for the product but for the memories and feelings it leaves. Pine and Gilmore introduced the idea in 1998 using coffee: beans, a takeaway cup, and the same cup in an atmospheric café can differ hugely in price.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), independent travelers were mainly motivated by culture and experiences, while group-tour travelers valued relaxation and convenience, showing that even within one group, the experiences people will pay for differ.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "experience-marketing", "type": "related" }]
+  },
+  "silver-economy": {
+    "term": "Longevity Economy / Silver Economy",
+    "definition": "The market for products and services that arises around the needs of older adults as populations age, covering healthcare, assistive devices, insurance and finance, travel and leisure, learning, and social life. Older people aren't only recipients of care; many have time and spending power and pursue health and self-fulfillment.\n\nExamples include home care and telemedicine, phones with larger text and simpler controls, senior tour groups, and lifelong learning courses. Taiwan has become a super-aged society, so this market will keep growing in importance.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "green-economy": {
+    "term": "Green Economy",
+    "definition": "A development model that pursues economic growth while reducing environmental damage and carbon emissions. Sustainability, decarbonization, and ESG (environmental, social, and governance), once seen as costs, are becoming sources of competitiveness: investors look at ESG ratings, major brands require their supply chains to cut emissions, and consumers are more willing to back green brands.\n\nExamples include renewable energy, electric vehicles, the circular economy (recycling, remanufacturing, resale), and companies setting net-zero targets. Watch out for 'greenwashing', exaggerating an eco-friendly image without real action.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "secondary-data-analysis": {
+    "term": "Secondary Data Analysis",
+    "definition": "Analyzing data someone else already collected for another purpose, such as government statistics, industry reports, academic studies, annual reports, news, and online reviews, instead of running a new survey. It's cheap and fast, which suits the early stage of research for understanding the situation and defining the problem.\n\nThe downside is that the data may not fit your research question exactly, and you need to check the source's credibility and how recent it is. In a marketing research course project on Busan, tourism statistics showed Taiwan was Busan's largest source of foreign visitors (about 29.1%), which became the starting point for further research.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "in-depth-interview": {
+    "term": "In-depth Interview",
+    "definition": "A longer one-on-one conversation between researcher and participant, using open-ended questions and follow-ups to dig into the reasons behind the person's thoughts, motives, and experiences. It suits 'why' questions rather than 'how many', usually with a small sample, so the conclusions can't be generalized directly to the whole population.\n\nIn a marketing research course project on why students aged 18–25 don't choose Kingstone bookstores, interviews with three participants found they mostly saw little difference between bookstores and only considered one when there was a discount; what was really missing was a reason to choose it. That's something online reviews alone didn't reveal.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+  },
+  "concept-testing": {
+    "term": "Concept Testing",
+    "definition": "Before actually developing a product, showing the concept of a new product or service (described in words, images, or a simple prototype) to target customers to gather their understanding, preferences, concerns, and purchase intent, then deciding whether to continue or how to revise it. It saves a lot compared with discovering nobody wants it after it's built.\n\nIn a marketing research course project, the team designed a wedding dress remake service that turns a wedding dress into clothes for everyday wear after the wedding; concept testing showed participants also cared about cleaning and price, so both were added to the service design.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "customer-journey-map", "type": "related" },
+      { "slug": "paper-prototype", "type": "related" }
+    ]
+  },
+  "customer-journey-map": {
+    "term": "Customer Journey Map",
+    "definition": "A chronological diagram of a customer's whole process, from first having a need through searching and comparing, buying, using, and after-sales, marking the touchpoints, actions, thoughts, and emotional highs and lows at each stage to find pain points and opportunities. It's usually paired with a persona to describe a specific group's journey.\n\nIn a marketing research course project on a wedding dress remake service, all three interviewees cared that a wedding dress is worn only once; mapping the journey showed the pain point wasn't in choosing the dress but in the dress losing its value after the wedding, so the service design focused on remaking it afterward.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "crm", "type": "related" }
+    ]
+  },
+  "cross-tabulation": {
+    "term": "Cross-tabulation Analysis",
+    "definition": "Laying out two (or more) categorical variables in a table to see how their combinations are distributed, such as 'travel style × travel motive', to compare whether different groups answer a question differently. A chi-square test is often used to judge whether the difference is statistically significant.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), cross-tabulation compared the two groups' spending, needs, and intent to travel abroad again, finding that independent travelers valued experiences and group-tour travelers valued convenience, after which a persona was written for each group.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "consumer-persona", "type": "related" }]
+  },
+  "pestel-analysis": {
+    "term": "PESTEL Analysis",
+    "definition": "A systematic scan of a business's external macro-environment across six dimensions: Political, Economic, Social, Technological, Environmental, and Legal. The aim is to spot changes the business can't control but that affect its industry, as a basis for strategy and judging trends.\n\nIn a marketing research course project on AI-powered smart travel in 2030, the work began with an environmental scan of the external factors affecting the travel industry, followed by trend analysis and scenario planning.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
+  },
+  "trend-analysis": {
+    "term": "Trend Analysis",
+    "definition": "Observing the direction and speed of change in data or a phenomenon over time to judge which changes are long-term trends and which are short-term fluctuations, and to project how things will develop. Data can come from sales figures, search volume, industry reports, or consumer surveys.\n\nIn a marketing research course project on AI-powered smart travel, the data showed about 86% of Taiwanese travelers had used AI while traveling, yet many double-checked the answers AI gave, so the project projected a move toward travel decisions made jointly by people and AI rather than handed over to AI entirely.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pestel-analysis", "type": "related" },
+      { "slug": "scenario-planning", "type": "related" },
+      { "slug": "micro-trends", "type": "related" }
+    ]
+  },
+  "scenario-planning": {
+    "term": "Scenario Planning",
+    "definition": "Facing a highly uncertain future, rather than predicting a single outcome, picking the few key factors that are most impactful and most uncertain, combining them into several possible future scenarios, and working out how to respond in each. The aim is decisions that are prepared for different futures instead of betting on one forecast.\n\nFor example, Shell used scenario planning in the 1970s to anticipate sharp swings in oil prices and responded faster than its rivals when the oil crisis hit. A marketing research course project used it to imagine how AI travel might develop by 2030, as a basis for judging market opportunities.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "trend-analysis", "type": "related" },
+      { "slug": "market-opportunity-analysis", "type": "related" }
+    ]
+  },
+  "market-opportunity-analysis": {
+    "term": "Market Opportunity Analysis",
+    "definition": "Assessing whether a market is worth entering: its size and growth, target customers' unmet needs, the competition, and whether your own capabilities and resources fit, then judging where the opportunity lies and what to prioritize. Often used alongside a SWOT analysis.\n\nA marketing research course project on market opportunities in AI-powered smart travel for 2030 concluded that the gap wasn't that AI isn't smart enough but that travelers don't trust it enough yet, so the opportunity lies in building travelers' trust in AI and moving toward decisions made jointly by people and AI.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "scenario-planning", "type": "related" }]
   }
 }

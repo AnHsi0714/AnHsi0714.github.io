@@ -472,7 +472,7 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["short-form-video-activity-sharing"],
-    "relatedNodes": []
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
   },
   "quantitative-data": {
     "term": "Quantitative Data（量化資料）",
@@ -569,7 +569,10 @@
       "3cpes-concrete-programming-environments",
       "seechart-accessible-visualization"
     ],
-    "relatedNodes": [{ "slug": "thematic-coding", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "thematic-coding", "type": "related" },
+      { "slug": "in-depth-interview", "type": "related" }
+    ]
   },
   "snowball-sampling": {
     "term": "Snowball Sampling（滾雪球抽樣）",
@@ -1607,7 +1610,7 @@
   },
   "consumer-persona": {
     "term": "Consumer Persona（消費者人物誌）",
-    "definition": "根據訪談、問卷或使用數據，把一群目標消費者的共同特徵整理成一個虛構但具體的人物，包含年齡、生活情境、需求、痛點與購買動機等。\n\n團隊在設計產品或擬定行銷策略時，用這個人物代替模糊的「所有使用者」來討論，例如問「這個功能對她有沒有用」，而不是只憑自己的喜好判斷。",
+    "definition": "根據訪談、問卷或使用數據，把一群目標消費者的共同特徵整理成一個虛構但具體的人物，包含年齡、生活情境、需求、痛點與購買動機等。\n\n團隊在設計產品或擬定行銷策略時，用這個人物代替模糊的「所有使用者」來討論，例如問「這個功能對她有沒有用」，而不是只憑自己的喜好判斷。\n\n行銷研究課比較自由行與跟團的大學生時（問卷為 AI 模擬，結論只當初步方向），依交叉分析的結果為兩群人各寫了一份人物誌：自由行重文化體驗，跟團重放鬆省心，讓後續的行銷建議能分別針對不同族群。",
     "category": "BIZ",
     "status": "published",
     "relatedProjects": [],
@@ -1615,7 +1618,8 @@
     "relatedNodes": [
       { "slug": "qualitative-data", "type": "prerequisite" },
       { "slug": "human-centered-computing", "type": "related" },
-      { "slug": "crm", "type": "related" }
+      { "slug": "crm", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
     ]
   },
   "black-swan": {
@@ -1762,7 +1766,7 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": []
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
   },
   "ship-of-theseus": {
     "term": "Ship of Theseus（忒修斯之船）",
@@ -1894,7 +1898,9 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "consumer-persona", "type": "related" },
-      { "slug": "omnichannel-marketing", "type": "related" }
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "subscription-economy", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
     ]
   },
   "hunger-marketing": {
@@ -1946,7 +1952,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "omnichannel-marketing", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "experience-economy", "type": "related" }
+    ]
   },
   "content-marketing": {
     "term": "Content Marketing（內容行銷）",
@@ -1967,7 +1976,10 @@
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "word-of-mouth-marketing", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "fan-economy", "type": "related" }
+    ]
   },
   "omnichannel-marketing": {
     "term": "Omnichannel Marketing（全通路行銷）",
@@ -1980,5 +1992,165 @@
       { "slug": "crm", "type": "related" },
       { "slug": "experience-marketing", "type": "related" }
     ]
+  },
+  "sharing-economy": {
+    "term": "Sharing Economy（共享經濟）",
+    "definition": "消費模式從「擁有」轉向「使用」：把閒置的物品、空間或時間分享給需要的人，按次或按時間付費，而不必自己買下來。通常透過平台媒合提供者與使用者，並用評價機制建立陌生人之間的信任。\n\n例如 Airbnb 讓屋主出租空房、共享機車與 YouBike 按分鐘計費。好處是提高資源利用率、降低使用門檻；但也帶來法規、保險與勞動權益等爭議。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
+  },
+  "subscription-economy": {
+    "term": "Subscription Economy（訂閱經濟）",
+    "definition": "從一次性的買賣，轉向按月或按年付費、持續提供產品或服務的模式。企業的重點從「賣出一次」變成「讓顧客一直留下來」，因此更重視長期顧客關係、續訂率與流失率。\n\n例如 Netflix、Spotify 等串流服務、軟體改成訂閱制、定期配送的生鮮或咖啡豆。對企業來說收入較穩定、也能累積顧客資料；對顧客來說門檻較低，但訂閱太多也容易產生「訂閱疲勞」。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "crm", "type": "related" }]
+  },
+  "platform-economy": {
+    "term": "Platform Economy（平台經濟）",
+    "definition": "企業不直接生產商品，而是建立平台串聯供給與需求雙方，例如買家與賣家、乘客與司機、App 開發者與使用者，並從媒合中收取費用或廣告收入。\n\n平台的核心是網路效應：使用者越多，對另一方越有吸引力，又帶來更多使用者，因此容易形成強者愈強、少數平台獨大的局面。例如電商平台、外送平台與手機的 App 商店。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "sharing-economy", "type": "related" },
+      { "slug": "matthew-effect", "type": "related" }
+    ]
+  },
+  "fan-economy": {
+    "term": "Fan Economy / Influencer Economy（粉絲／網紅經濟）",
+    "definition": "以粉絲對偶像、創作者或網紅的信任與情感為基礎的商業模式。粉絲願意為喜歡的人買周邊、門票、會員訂閱或代言商品，個人品牌和社群因此成為可以變現的商業資產。\n\n例如追星族為了看演唱會或影視拍攝地而出國旅行。行銷研究課分析釜山如何吸引 20–30 歲台灣旅客時發現，影視、電競、棒球各有自己的受眾，城市有特色不等於旅客會前往，要以這些興趣作為吸引旅客的入口。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "kol-marketing", "type": "related" }]
+  },
+  "experience-economy": {
+    "term": "Experience Economy（體驗經濟）",
+    "definition": "經濟價值從商品、服務進一步走向「體驗」：顧客願意付費的不只是產品本身，還有過程中留下的記憶與感受。Pine 與 Gilmore 在 1998 年提出這個概念，以咖啡為例，咖啡豆、一杯外帶咖啡、在有氛圍的咖啡廳裡喝同一杯咖啡，價格可以差很多。\n\n行銷研究課比較自由行與跟團的大學生時（問卷為 AI 模擬，結論只當初步方向），自由行的主要動機是文化與體驗，跟團則重視放鬆與省心，顯示即使是同一族群，願意付費的體驗也不同。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "experience-marketing", "type": "related" }]
+  },
+  "silver-economy": {
+    "term": "Longevity Economy / Silver Economy（銀髮經濟）",
+    "definition": "隨著人口高齡化，針對中高齡者需求而產生的產品與服務市場，涵蓋醫療照護、輔具、保險理財、旅遊休閒、學習與社交等。高齡者不只是需要照顧的對象，許多人有時間、有消費能力，也追求健康與自我實現。\n\n例如居家照護與遠距醫療、字體較大操作較簡單的手機、銀髮族旅遊團與樂齡學習課程。台灣已進入超高齡社會，這個市場的重要性會持續提高。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "green-economy": {
+    "term": "Green Economy（綠色經濟）",
+    "definition": "在追求經濟成長的同時，減少環境破壞與碳排放的發展模式。永續、減碳與 ESG（環境、社會、公司治理）原本被視為成本，現在逐漸成為企業的競爭力：投資人看 ESG 評分，大品牌要求供應鏈減碳，消費者也更願意支持環保的品牌。\n\n例如再生能源、電動車、循環經濟（回收再製、二手轉售），以及企業設定淨零排放目標。也要留意「漂綠」，也就是誇大環保形象卻沒有實際作為。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "secondary-data-analysis": {
+    "term": "Secondary Data Analysis（次級資料分析）",
+    "definition": "分析別人已經為其他目的蒐集好的資料，例如政府統計、產業報告、學術研究、企業年報、新聞與網路評論，而不是自己重新做調查。成本低、取得快，適合在研究初期了解現況、界定問題。\n\n缺點是資料不一定剛好符合自己的研究問題，也要留意來源可信度與資料年份。行銷研究課分析釜山時，就從觀光統計發現台灣是釜山最大的外國客源（約 29.1%），作為後續研究的起點。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "in-depth-interview": {
+    "term": "In-depth Interview（深度訪談）",
+    "definition": "研究者與受訪者一對一、較長時間的對談，透過開放式問題與追問，深入了解對方的想法、動機與經驗背後的原因。適合回答「為什麼」，而不是「有多少人」，樣本通常不多，結論也不能直接推論到整個母體。\n\n行銷研究課研究 18–25 歲學生為什麼不選金石堂買書時，訪談 3 位受訪者後發現，他們多半覺得各家書店差異不大，有優惠時才會考慮，真正缺少的是非選不可的理由；這是只看網路負評看不出來的。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+  },
+  "concept-testing": {
+    "term": "Concept Testing（概念測試）",
+    "definition": "在正式開發產品之前，先把新產品或服務的概念（用文字、圖片或簡單原型描述）拿給目標顧客看，蒐集他們的理解、喜好、疑慮與購買意願，用來決定要不要繼續、或該怎麼修改。比做完才發現沒人要省下許多成本。\n\n行銷研究課設計婚紗改造服務「再・嫁衣」，把婚紗改製成婚後也能日常穿搭的衣服；概念測試後發現受訪者還在意清潔與價格，於是把這兩點補進服務設計。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "customer-journey-map", "type": "related" },
+      { "slug": "paper-prototype", "type": "related" }
+    ]
+  },
+  "customer-journey-map": {
+    "term": "Customer Journey Map（顧客旅程圖）",
+    "definition": "把顧客從產生需求、搜尋比較、購買、使用到售後的完整過程，依時間順序畫成圖，標出每個階段的接觸點、行為、想法與情緒起伏，用來找出痛點與改善機會。通常會搭配人物誌，描繪特定族群的旅程。\n\n行銷研究課研究婚紗改造服務時，訪談的 3 位受訪者都在意婚紗只穿一次；畫出旅程後發現，痛點不在挑選婚紗的階段，而在婚禮之後婚紗失去價值，因此服務設計聚焦在婚後的改製。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "crm", "type": "related" }
+    ]
+  },
+  "cross-tabulation": {
+    "term": "Cross-tabulation Analysis（交叉分析）",
+    "definition": "把兩個（或以上）類別變項排成表格，看它們的組合分布，例如「旅遊方式 × 旅遊動機」，比較不同族群在某個問題上的回答是否不同。常搭配卡方檢定判斷差異是否具統計顯著性。\n\n行銷研究課比較自由行與跟團的大學生時（問卷為 AI 模擬，結論只當初步方向），用交叉分析比較兩群人的消費、需求與再出國意願，發現自由行重體驗、跟團重省心，接著再為兩群人各寫一份人物誌。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "consumer-persona", "type": "related" }]
+  },
+  "pestel-analysis": {
+    "term": "PESTEL Analysis（PESTEL 環境掃描）",
+    "definition": "從六個面向系統性地掃描企業所處的外部大環境：政治（Political）、經濟（Economic）、社會（Social）、科技（Technological）、環境（Environmental）、法律（Legal）。目的是找出企業無法控制、但會影響產業的變化，作為策略與趨勢判斷的基礎。\n\n行銷研究課研究 2030 年的 AI 智慧旅遊時，就從環境掃描開始，先整理影響旅遊業的外部因素，再接著做趨勢分析與情境規劃。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
+  },
+  "trend-analysis": {
+    "term": "Trend Analysis（趨勢分析）",
+    "definition": "觀察資料或現象在一段時間內的變化方向與速度，判斷哪些改變是長期趨勢、哪些只是短期波動，用來推估未來的發展。資料可以來自銷售數字、搜尋量、產業報告或消費者調查。\n\n行銷研究課研究 AI 智慧旅遊時，從資料中看到約 86% 的台灣旅客曾在旅遊中使用 AI，但也有不少人會再三確認 AI 給的答案，因此推估未來會走向由人和 AI 共同做旅遊決策，而不是完全交給 AI。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pestel-analysis", "type": "related" },
+      { "slug": "scenario-planning", "type": "related" },
+      { "slug": "micro-trends", "type": "related" }
+    ]
+  },
+  "scenario-planning": {
+    "term": "Scenario Planning（情境規劃）",
+    "definition": "面對高度不確定的未來，不只預測一種結果，而是挑出影響最大、最不確定的幾個關鍵因素，組合出數種可能的未來情境，再思考每種情境下該怎麼應對。目的是讓決策對不同的未來都有準備，而不是押寶在單一預測上。\n\n例如殼牌石油在 1970 年代用情境規劃預先設想油價劇烈波動，石油危機發生時比同業更快應變。行銷研究課則用它設想 2030 年 AI 旅遊可能的發展，作為判斷市場機會的基礎。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "trend-analysis", "type": "related" },
+      { "slug": "market-opportunity-analysis", "type": "related" }
+    ]
+  },
+  "market-opportunity-analysis": {
+    "term": "Market Opportunity Analysis（市場機會分析）",
+    "definition": "評估某個市場是否值得投入：市場規模與成長性、目標顧客尚未被滿足的需求、競爭者狀況、自身的能力與資源是否對得上，最後判斷機會在哪裡、該優先做什麼。常搭配 SWOT 分析一起使用。\n\n行銷研究課研究 2030 年 AI 智慧旅遊的市場機會時得出的結論是：缺口不在 AI 不夠聰明，而在旅客還不夠信任 AI，所以機會在於建立旅客對 AI 的信任，走向由人和 AI 共同做決策。",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "scenario-planning", "type": "related" }]
   }
 }
