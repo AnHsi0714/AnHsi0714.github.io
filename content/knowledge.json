@@ -429,7 +429,7 @@
   },
   "thematic-coding": {
     "term": "Coding & Theme（編碼與主題）",
-    "definition": "質性研究中，編碼（code）是研究者針對一段資料（訪談逐字稿、截圖等）標記出的意義單位，用來捕捉該片段中值得注意的重點；再把意義相近、可歸為同一類的多個編碼歸納整合，形成更高層次、更抽象的主題（theme）。「貼標籤」與「編碼」其實是同一個動作，不是先貼標籤、再整理出編碼這兩個先後步驟。",
+    "definition": "質性研究中，編碼（code）是研究者針對一段資料（訪談逐字稿、截圖等）標記出的意義單位，用來捕捉該片段中值得注意的重點；再把意義相近、可歸為同一類的多個編碼歸納整合，形成更高層次、更抽象的主題（theme）。\n\n「貼標籤」與「編碼」其實是同一個動作，不是先貼標籤、再整理出編碼這兩個先後步驟。",
     "application": {
       "snappi-personal-data-stickers": "SnapPI 研究由第一作者針對 21 位受試者的訪談逐字稿與回傳的 Snap 截圖進行編碼，標記出諸如「用數字量化難以言語的感受」「依朋友類型分享不同貼圖」等意義單位，團隊再透過定期討論把相近的編碼歸納，最終整合成 9 個編碼、3 個核心主題。",
       "3cpes-concrete-programming-environments": "作者將工作坊錄影內容做主題式分析，從五位教師的發言中標記出教學困難、對具象化教學的態度、對 CT Chef 可用性與可行性的看法等意義單位，再整合成幾個常見主題，作為後續改進 3CPEs 與 CT Chef 設計的依據。",
@@ -452,7 +452,7 @@
   },
   "reflexive-thematic-analysis": {
     "term": "Reflexive Thematic Analysis（反思式主題分析）",
-    "definition": "Braun & Clarke 提出的質性分析取向：編碼與主題是研究者主觀詮釋資料後建構出的意義，換一組研究者分析同一份資料也可能得出不同結果，這是主觀性的自然展現而非誤差。團隊討論的目的是深化詮釋，而不是像部分取向那樣用多位編碼者計算一致性來驗證「正確答案」。",
+    "definition": "Braun & Clarke 提出的質性分析取向：編碼與主題是研究者主觀詮釋資料後建構出的意義，換一組研究者分析同一份資料也可能得出不同結果，這是主觀性的自然展現而非誤差。\n\n團隊討論的目的是深化詮釋，而不是像部分取向那樣用多位編碼者計算一致性來驗證「正確答案」。",
     "application": "SnapPI 研究採用反思式主題分析：由第一作者先進行編碼，研究團隊再透過定期討論持續修正與整合主題。這個討論的角色是深化詮釋，而不是驗證多位編碼者之間的一致性。",
     "category": "DA",
     "status": "published",
@@ -824,7 +824,7 @@
   },
   "exhaust-map": {
     "term": "exhaustMap",
-    "definition": "RxJS 的 flattening operator：遇到新的內層 Observable 時，如果前一個內層 Observable 還沒完成，直接忽略這次新的觸發，等前一個完成後才會再接受下一次觸發。跟 switchMap 相反：switchMap 是新的蓋過舊的，exhaustMap 是舊的還在跑就不理新的。",
+    "definition": "RxJS 的 flattening operator：遇到新的內層 Observable 時，如果前一個內層 Observable 還沒完成，直接忽略這次新的觸發，等前一個完成後才會再接受下一次觸發。\n\n跟 switchMap 相反：switchMap 是新的蓋過舊的，exhaustMap 是舊的還在跑就不理新的。",
     "application": "在太陽鳥軟體實習的 Angular 專案裡，處理送出按鈕這類「執行中不該被新觸發打斷或重複觸發」的情境時，用 exhaustMap 避免使用者重複點擊造成表單被重複送出。",
     "category": "WEB",
     "status": "published",
@@ -1033,7 +1033,7 @@
   },
   "rag": {
     "term": "RAG（檢索增強生成）",
-    "definition": "Retrieval-Augmented Generation，回答前先用使用者的提問去外部資料庫（文件、知識庫、網頁）檢索出相關內容，再把檢索結果連同問題一起放進 prompt 交給語言模型生成回答。模型不需要重新訓練就能用到私有或較新的資料，也比較不容易憑空捏造，還能附上引用來源。例如問答系統先找出最相關的幾段文件，讓模型根據這些段落回答，而不是單靠記憶作答；常和 Zero-Shot 這類不重新訓練模型的提示詞做法搭配。",
+    "definition": "Retrieval-Augmented Generation，回答前先用使用者的提問去外部資料庫（文件、知識庫、網頁）檢索出相關內容，再把檢索結果連同問題一起放進 prompt 交給語言模型生成回答。模型不需要重新訓練就能用到私有或較新的資料，也比較不容易憑空捏造，還能附上引用來源。\n\n例如問答系統先找出最相關的幾段文件，讓模型根據這些段落回答，而不是單靠記憶作答；常和 Zero-Shot 這類不重新訓練模型的提示詞做法搭配。",
     "category": "NLP",
     "status": "published",
     "relatedProjects": [],
@@ -1045,7 +1045,7 @@
   },
   "metadata": {
     "term": "Metadata（後設資料）",
-    "definition": "描述資料的資料：不是資料本身的內容，而是說明這份資料「是什麼、從哪來、怎麼組成」的附加資訊，例如作者、建立時間、格式、大小、欄位意義與單位。有了 metadata，資料才方便被搜尋、整理、比較與重複使用。例如一張手機照片，影像本身是資料，EXIF 裡的拍攝時間、GPS 位置、相機型號就是它的 metadata；圖書館目錄上的書名、作者、ISBN 是書的 metadata；CSV 的欄位名稱與資料字典（每欄代表什麼、單位是什麼）則是表格資料的 metadata。",
+    "definition": "描述資料的資料：不是資料本身的內容，而是說明這份資料「是什麼、從哪來、怎麼組成」的附加資訊，例如作者、建立時間、格式、大小、欄位意義與單位。有了 metadata，資料才方便被搜尋、整理、比較與重複使用。\n\n例如一張手機照片，影像本身是資料，EXIF 裡的拍攝時間、GPS 位置、相機型號就是它的 metadata；圖書館目錄上的書名、作者、ISBN 是書的 metadata；CSV 的欄位名稱與資料字典（每欄代表什麼、單位是什麼）則是表格資料的 metadata。",
     "category": "DB",
     "status": "published",
     "relatedProjects": [],
@@ -1086,7 +1086,7 @@
     },
     "break-even-success-rate": {
       "term": "Break-even Success Rate（損益兩平成功率）",
-      "definition": "冒險行動要成功幾成才不虧本。以盜壘為例，把「盜壘成功」「盜壘失敗」「不跑」三種結果的期望得分分別記為 V成功、V失敗、V不跑，則門檻 p* = (V不跑 − V失敗) ÷ (V成功 − V失敗)，實際成功率高於 p* 才值得跑。",
+      "definition": "冒險行動要成功幾成才不虧本。\n\n以盜壘為例，把「盜壘成功」「盜壘失敗」「不跑」三種結果的期望得分分別記為 V成功、V失敗、V不跑，則門檻 p* = (V不跑 − V失敗) ÷ (V成功 − V失敗)，實際成功率高於 p* 才值得跑。",
       "application": "本專案對每位打者、每個情境都算出 p*，再和實際盜壘成功率比較。2025 球季 CPBL 的 p* 中位數是 58.5%，實際成功率 67.1%。",
       "category": "DA",
       "status": "published",
@@ -1206,7 +1206,7 @@
   },
   "cognitive-load": {
     "term": "Cognitive Load（認知負荷）",
-    "definition": "處理資訊時工作記憶所承受的負擔。Sweller 的認知負荷理論把它分成三種：內在負荷（intrinsic），來自內容本身的複雜度；外在負荷（extraneous），來自呈現方式不佳而額外付出的心力；增生負荷（germane），投入在理解與建構知識上、對學習有益的負荷。設計上通常要降低外在負荷，把有限的工作記憶留給內在與增生負荷。",
+    "definition": "處理資訊時工作記憶所承受的負擔。Sweller 的認知負荷理論把它分成三種：內在負荷（intrinsic），來自內容本身的複雜度；外在負荷（extraneous），來自呈現方式不佳而額外付出的心力；增生負荷（germane），投入在理解與建構知識上、對學習有益的負荷。\n\n設計上通常要降低外在負荷，把有限的工作記憶留給內在與增生負荷。",
     "application": "訪談中視障使用者指出，資料聲音化要靠記住音高來比較數值、太長的圖表描述要一路記在腦中，這些都是呈現方式帶來的外在負荷；SeeChart 因此讓使用者自己控制摘要長度，並能逐句暫停或跳過。",
     "category": "HCI",
     "status": "published",
@@ -1233,7 +1233,7 @@
   },
   "within-subject-design": {
     "term": "Within-subjects Design（受試者內設計）",
-    "definition": "每位受試者都經歷所有實驗條件，比較的是同一個人在不同條件下的表現。好處是能排除個體差異、所需人數較少；缺點是容易受順序效應影響，需要用平衡順序等方式處理。相對的是受試者間設計（between-subject design），每人只經歷一種條件。",
+    "definition": "每位受試者都經歷所有實驗條件，比較的是同一個人在不同條件下的表現。好處是能排除個體差異、所需人數較少；缺點是容易受順序效應影響，需要用平衡順序等方式處理。\n\n相對的是受試者間設計（between-subject design），每人只經歷一種條件。",
     "application": "SeeChart 採 2 × 2 × 2 受試者內設計（圖表類型 × 摘要類型 × 任務類型），14 位參與者在 8 種條件下各做 2 次，共 224 筆資料，讓人數不多的視障族群研究也能累積足夠的比較次數。",
     "category": "EVAL",
     "status": "published",
@@ -1359,7 +1359,7 @@
   },
   "latin-square": {
     "term": "Latin Square（拉丁方陣）",
-    "definition": "一種 n × n 的排列方式：n 個符號在每一列、每一行都恰好出現一次。用在實驗設計時，每一列代表一組受試者的條件順序，讓每個條件在每個順序位置都恰好出現一次，不必窮舉全部 n! 種順序，也能平衡順序效應。例如 A、B、C 三個條件，只需要 ABC、BCA、CAB 三種順序。",
+    "definition": "一種 n × n 的排列方式：n 個符號在每一列、每一行都恰好出現一次。用在實驗設計時，每一列代表一組受試者的條件順序，讓每個條件在每個順序位置都恰好出現一次，不必窮舉全部 n! 種順序，也能平衡順序效應。\n\n例如 A、B、C 三個條件，只需要 ABC、BCA、CAB 三種順序。",
     "category": "EVAL",
     "status": "published",
     "relatedProjects": [],
@@ -1397,7 +1397,7 @@
   },
   "germane-cognitive-load": {
     "term": "Germane Cognitive Load（增生認知負荷）",
-    "definition": "投入在理解內容、建構與整合基模（schema）上的心力，對學習有益。降低外在負荷後，空出的工作記憶可以用在這類處理上。後期的認知負荷理論中，也有人主張它不是獨立的第三種負荷，而是分配給內在負荷的工作記憶資源。",
+    "definition": "投入在理解內容、建構與整合基模（schema）上的心力，對學習有益。降低外在負荷後，空出的工作記憶可以用在這類處理上。\n\n後期的認知負荷理論中，也有人主張它不是獨立的第三種負荷，而是分配給內在負荷的工作記憶資源。",
     "category": "HCI",
     "status": "published",
     "relatedProjects": [],
@@ -1459,7 +1459,7 @@
   },
   "tf-idf": {
     "term": "TF-IDF",
-    "definition": "詞頻（Term Frequency）乘上逆文件頻率（Inverse Document Frequency）的詞權重：一個詞在這篇文件出現越多次、在整個文件集越少見，權重就越高。文件與查詢都可以表示成 TF-IDF 向量，再用 cosine similarity 排序。",
+    "definition": "詞頻（Term Frequency）乘上逆文件頻率（Inverse Document Frequency）的詞權重：一個詞在這篇文件出現越多次、在整個文件集越少見，權重就越高。\n\n文件與查詢都可以表示成 TF-IDF 向量，再用 cosine similarity 排序。",
     "application": "TF-IDF 是 HW2 的基本排序方法，也是相關回饋與結果分群使用的文件向量：Rocchio 在 TF-IDF 向量上改寫查詢，分群則把前 100 篇的 TF-IDF 向量做長度正規化後再分群。",
     "category": "NLP",
     "status": "published",
@@ -1593,7 +1593,7 @@
   },
   "selection-bias": {
     "term": "Selection Bias（選擇偏誤）",
-    "definition": "分析用的樣本不是隨機取得，而是經過某種篩選（例如由當事人自己決定要不要參與），使樣本和想推論的母體系統性地不同，結論因此偏向被選進來的那一群。例如只用自願填寫問卷的使用者來評估產品滿意度，願意花時間回覆的人往往比一般使用者更投入，結果會偏高。",
+    "definition": "分析用的樣本不是隨機取得，而是經過某種篩選（例如由當事人自己決定要不要參與），使樣本和想推論的母體系統性地不同，結論因此偏向被選進來的那一群。\n\n例如只用自願填寫問卷的使用者來評估產品滿意度，願意花時間回覆的人往往比一般使用者更投入，結果會偏高。",
     "application": "實際盜壘成功率只來自教練與跑者選擇發動的嘗試，派出去的多半是快腿、時機也較有利，所以 67–70% 只代表實際有跑的那些划算，不能推論到任何跑者、任何時機。",
     "category": "EVAL",
     "status": "published",

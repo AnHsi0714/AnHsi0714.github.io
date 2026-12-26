@@ -426,7 +426,7 @@
   },
   "thematic-coding": {
     "term": "Coding & Theme",
-    "definition": "In qualitative research, a code is a label a researcher attaches to a segment of data (an interview transcript, a screenshot) to capture something noteworthy about it; codes that share similar meaning are then grouped and abstracted into a higher-level, more abstract theme. \"Tagging\" and \"coding\" are the same act, not two sequential steps where tags get sorted into codes afterward.",
+    "definition": "In qualitative research, a code is a label a researcher attaches to a segment of data (an interview transcript, a screenshot) to capture something noteworthy about it; codes that share similar meaning are then grouped and abstracted into a higher-level, more abstract theme.\n\n\"Tagging\" and \"coding\" are the same act, not two sequential steps where tags get sorted into codes afterward.",
     "application": {
       "snappi-personal-data-stickers": "In the SnapPI study, the first author coded 21 participants' interview transcripts and returned Snap screenshots, tagging meaning units such as \"quantifying feelings that are hard to put into words\" or \"sharing different stickers depending on friend type\"; the team then met regularly to group related codes, converging on 9 codes and 3 core themes.",
       "3cpes-concrete-programming-environments": "The authors did a thematic analysis of the workshop recordings, tagging meaning units from the five teachers' comments, teaching difficulties, attitudes toward concretizing abstract concepts, views on CT Chef's usability and feasibility, then grouping them into recurring themes that informed further design changes to 3CPEs and CT Chef.",
@@ -449,7 +449,7 @@
   },
   "reflexive-thematic-analysis": {
     "term": "Reflexive Thematic Analysis",
-    "definition": "A qualitative analysis approach from Braun & Clarke: codes and themes are meaning the researcher subjectively constructs through interpretation, so a different team analyzing the same data may reach different results. That's a natural expression of subjectivity, not an error. Team discussion aims to deepen interpretation, not to compute inter-rater reliability across independent coders the way some other approaches do.",
+    "definition": "A qualitative analysis approach from Braun & Clarke: codes and themes are meaning the researcher subjectively constructs through interpretation, so a different team analyzing the same data may reach different results. That's a natural expression of subjectivity, not an error.\n\nTeam discussion aims to deepen interpretation, not to compute inter-rater reliability across independent coders the way some other approaches do.",
     "application": "The SnapPI study used reflexive thematic analysis: the first author did the initial coding, and the research team met regularly to revise and consolidate themes, a discussion aimed at deepening interpretation, not at verifying agreement between multiple coders.",
     "category": "DA",
     "status": "published",
@@ -809,7 +809,7 @@
   },
   "exhaust-map": {
     "term": "exhaustMap",
-    "definition": "An RxJS flattening operator: when a new inner Observable arrives, if the previous inner Observable hasn't completed yet, the new trigger is dropped outright, and only the next trigger after the current one finishes gets accepted. It's the mirror of switchMap: switchMap lets the new one override the old, exhaustMap lets whatever's already running finish and ignores the new one.",
+    "definition": "An RxJS flattening operator: when a new inner Observable arrives, if the previous inner Observable hasn't completed yet, the new trigger is dropped outright, and only the next trigger after the current one finishes gets accepted.\n\nIt's the mirror of switchMap: switchMap lets the new one override the old, exhaustMap lets whatever's already running finish and ignores the new one.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, exhaustMap was used for submit buttons and similar cases where an in-flight operation shouldn't be interrupted or duplicated, preventing a form from being submitted twice if a user clicked again before the first request came back.",
     "category": "WEB",
     "status": "published",
@@ -1018,7 +1018,7 @@
   },
   "rag": {
     "term": "RAG (Retrieval-Augmented Generation)",
-    "definition": "Before answering, the system uses the user's question to retrieve relevant content from an external source (documents, a knowledge base, the web), then puts the retrieved text together with the question into the prompt for a language model to generate the answer. The model can use private or newer data without retraining, is less likely to make things up, and can cite its sources. For example, a Q&A system first finds the few most relevant passages and has the model answer from them instead of from memory alone; it is often combined with prompt-only approaches like Zero-Shot.",
+    "definition": "Before answering, the system uses the user's question to retrieve relevant content from an external source (documents, a knowledge base, the web), then puts the retrieved text together with the question into the prompt for a language model to generate the answer. The model can use private or newer data without retraining, is less likely to make things up, and can cite its sources.\n\nFor example, a Q&A system first finds the few most relevant passages and has the model answer from them instead of from memory alone; it is often combined with prompt-only approaches like Zero-Shot.",
     "category": "NLP",
     "status": "published",
     "relatedProjects": [],
@@ -1030,7 +1030,7 @@
   },
   "metadata": {
     "term": "Metadata",
-    "definition": "Data about data: not the content itself, but additional information describing what the data is, where it came from, and how it is structured, such as author, creation time, format, size, or what each field means and its unit. With metadata, data becomes easier to search, organize, compare, and reuse. For example, in a phone photo the image is the data, while the capture time, GPS location, and camera model in its EXIF are metadata; the title, author, and ISBN in a library catalog are metadata about a book; and a CSV's column names plus a data dictionary (what each column means and its unit) are metadata about the table.",
+    "definition": "Data about data: not the content itself, but additional information describing what the data is, where it came from, and how it is structured, such as author, creation time, format, size, or what each field means and its unit. With metadata, data becomes easier to search, organize, compare, and reuse.\n\nFor example, in a phone photo the image is the data, while the capture time, GPS location, and camera model in its EXIF are metadata; the title, author, and ISBN in a library catalog are metadata about a book; and a CSV's column names plus a data dictionary (what each column means and its unit) are metadata about the table.",
     "category": "DB",
     "status": "published",
     "relatedProjects": [],
@@ -1071,7 +1071,7 @@
     },
     "break-even-success-rate": {
       "term": "Break-even Success Rate",
-      "definition": "The success rate a risky action needs in order to not lose value. For stealing, let V_success, V_fail, and V_no-steal be the expected runs of the three outcomes; the threshold is p* = (V_no-steal − V_fail) ÷ (V_success − V_fail), and a steal is worth attempting only if the real success rate is above p*.",
+      "definition": "The success rate a risky action needs in order to not lose value.\n\nFor stealing, let V_success, V_fail, and V_no-steal be the expected runs of the three outcomes; the threshold is p* = (V_no-steal − V_fail) ÷ (V_success − V_fail), and a steal is worth attempting only if the real success rate is above p*.",
       "application": "The project computes p* for each batter and situation and compares it with the actual steal success rate. For CPBL 2025 the median p* is 58.5% against an actual success rate of 67.1%.",
       "category": "DA",
       "status": "published",
@@ -1191,7 +1191,7 @@
   },
   "cognitive-load": {
     "term": "Cognitive Load",
-    "definition": "The burden placed on working memory while processing information. Sweller's cognitive load theory splits it into three kinds: intrinsic load, from the complexity of the content itself; extraneous load, extra effort caused by poor presentation; and germane load, effort invested in understanding and building knowledge, which benefits learning. Design usually aims to cut extraneous load so limited working memory is left for intrinsic and germane load.",
+    "definition": "The burden placed on working memory while processing information. Sweller's cognitive load theory splits it into three kinds: intrinsic load, from the complexity of the content itself; extraneous load, extra effort caused by poor presentation; and germane load, effort invested in understanding and building knowledge, which benefits learning.\n\nDesign usually aims to cut extraneous load so limited working memory is left for intrinsic and germane load.",
     "application": "Visually impaired interviewees pointed out that sonification forces them to remember pitches to compare values, and long chart descriptions have to be held in mind all the way through; both are extraneous load from presentation. SeeChart therefore lets users control summary length and pause or skip sentence by sentence.",
     "category": "HCI",
     "status": "published",
@@ -1218,7 +1218,7 @@
   },
   "within-subject-design": {
     "term": "Within-subjects Design",
-    "definition": "Every participant experiences all experimental conditions, so comparisons are made within the same person across conditions. It removes individual differences and needs fewer participants, but is prone to order effects, which must be handled with techniques such as counterbalancing. The contrast is a between-subject design, where each participant experiences only one condition.",
+    "definition": "Every participant experiences all experimental conditions, so comparisons are made within the same person across conditions. It removes individual differences and needs fewer participants, but is prone to order effects, which must be handled with techniques such as counterbalancing.\n\nThe contrast is a between-subject design, where each participant experiences only one condition.",
     "application": "SeeChart used a 2 × 2 × 2 within-subjects design (chart type × summary type × task type): 14 participants did each of the 8 conditions twice, for 224 trials, letting a study of a small, hard-to-recruit visually impaired population still accumulate enough comparisons.",
     "category": "EVAL",
     "status": "published",
@@ -1344,7 +1344,7 @@
   },
   "latin-square": {
     "term": "Latin Square",
-    "definition": "An n × n arrangement in which each of n symbols appears exactly once in every row and every column. In experimental design, each row is one group's condition order, so every condition appears exactly once in each position, balancing order effects without running all n! orders. For example, three conditions A, B, and C need only the orders ABC, BCA, and CAB.",
+    "definition": "An n × n arrangement in which each of n symbols appears exactly once in every row and every column. In experimental design, each row is one group's condition order, so every condition appears exactly once in each position, balancing order effects without running all n! orders.\n\nFor example, three conditions A, B, and C need only the orders ABC, BCA, and CAB.",
     "category": "EVAL",
     "status": "published",
     "relatedProjects": [],
@@ -1382,7 +1382,7 @@
   },
   "germane-cognitive-load": {
     "term": "Germane Cognitive Load",
-    "definition": "Effort invested in understanding content and building and integrating schemas, which benefits learning. Cutting extraneous load frees working memory for this kind of processing. In later versions of cognitive load theory, some argue it is not a separate third load but the working-memory resources devoted to intrinsic load.",
+    "definition": "Effort invested in understanding content and building and integrating schemas, which benefits learning. Cutting extraneous load frees working memory for this kind of processing.\n\nIn later versions of cognitive load theory, some argue it is not a separate third load but the working-memory resources devoted to intrinsic load.",
     "category": "HCI",
     "status": "published",
     "relatedProjects": [],
@@ -1444,7 +1444,7 @@
   },
   "tf-idf": {
     "term": "TF-IDF",
-    "definition": "A term weight made of term frequency times inverse document frequency: the more often a word appears in a document, and the rarer it is across the collection, the higher its weight. Documents and queries can both be represented as TF-IDF vectors and ranked by cosine similarity.",
+    "definition": "A term weight made of term frequency times inverse document frequency: the more often a word appears in a document, and the rarer it is across the collection, the higher its weight.\n\nDocuments and queries can both be represented as TF-IDF vectors and ranked by cosine similarity.",
     "application": "TF-IDF was HW2's basic ranking method and is also the document vector used by relevance feedback and clustering: Rocchio rewrites the query on TF-IDF vectors, and clustering length-normalizes the top 100 results' TF-IDF vectors before grouping them.",
     "category": "NLP",
     "status": "published",
@@ -1578,7 +1578,7 @@
   },
   "selection-bias": {
     "term": "Selection Bias",
-    "definition": "The sample being analyzed is not drawn at random but filtered in some way (for example, people decide for themselves whether to take part), so it differs systematically from the population you want to draw conclusions about, and the results lean toward the group that got selected. For example, judging product satisfaction only from users who chose to fill in a survey tends to overstate it, because people willing to spend time replying are usually more engaged than typical users.",
+    "definition": "The sample being analyzed is not drawn at random but filtered in some way (for example, people decide for themselves whether to take part), so it differs systematically from the population you want to draw conclusions about, and the results lean toward the group that got selected.\n\nFor example, judging product satisfaction only from users who chose to fill in a survey tends to overstate it, because people willing to spend time replying are usually more engaged than typical users.",
     "application": "Actual steal success rates come only from the attempts coaches and runners chose to make, mostly by fast runners at favorable moments, so 67-70% only says the steals that were attempted paid off; it cannot be extended to any runner at any time.",
     "category": "EVAL",
     "status": "published",
