@@ -1601,7 +1601,210 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "snowball-sampling", "type": "related" },
-      { "slug": "response-shift-bias", "type": "related" }
+      { "slug": "response-shift-bias", "type": "related" },
+      { "slug": "survivorship-bias", "type": "applies-to" }
+    ]
+  },
+  "consumer-persona": {
+    "term": "Consumer Persona（消費者人物誌）",
+    "definition": "根據訪談、問卷或使用數據，把一群目標消費者的共同特徵整理成一個虛構但具體的人物，包含年齡、生活情境、需求、痛點與購買動機等。\n\n團隊在設計產品或擬定行銷策略時，用這個人物代替模糊的「所有使用者」來討論，例如問「這個功能對她有沒有用」，而不是只憑自己的喜好判斷。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "qualitative-data", "type": "prerequisite" },
+      { "slug": "human-centered-computing", "type": "related" }
+    ]
+  },
+  "black-swan": {
+    "term": "Black Swan Theory（黑天鵝效應）",
+    "definition": "極難預測、發生機率很低，但一旦發生就帶來巨大衝擊的事件；而且事後人們往往會替它找理由，覺得「早該料到」。\n\n名稱來自歐洲人過去以為天鵝都是白的，直到在澳洲看見黑天鵝，一個反例就推翻了長久的認知。2008 年金融海嘯常被當作例子。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "contrasts-with" },
+      { "slug": "butterfly-effect", "type": "related" }
+    ]
+  },
+  "gray-rhino": {
+    "term": "Gray Rhino Theory（灰犀牛效應）",
+    "definition": "明明看得見、機率也高的重大風險，卻因為習慣、僥倖或不想面對而被忽略，直到它真的衝過來。\n\n跟黑天鵝相反，灰犀牛不是無法預測，而是被看見了卻沒人處理，例如長期累積的債務問題或明顯老化的設備。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "black-swan", "type": "contrasts-with" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "frog-effect": {
+    "term": "Frog Effect（青蛙效應）",
+    "definition": "又稱溫水煮青蛙：環境一點一點惡化，每次變化都小到不足以引起警覺，等察覺時已經難以脫身。\n\n比喻人對漸進式的變化反應遲鈍，例如工作技能慢慢過時、健康習慣逐步變差。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "related" },
+      { "slug": "alligator-effect", "type": "related" },
+      { "slug": "broken-windows-theory", "type": "related" }
+    ]
+  },
+  "alligator-effect": {
+    "term": "Alligator Effect（鱷魚效應）",
+    "definition": "被鱷魚咬住腳時，若用手去掙脫，連手也會被咬住，唯一的辦法是犧牲那隻腳。\n\n比喻發現決策錯誤時要果斷停損，不要因為不甘心已投入的成本而越陷越深，常用在投資與專案管理。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "butterfly-effect": {
+    "term": "Butterfly Effect（蝴蝶效應）",
+    "definition": "源自混沌理論：在複雜系統裡，初始條件的微小差異會經過層層放大，最後造成截然不同的巨大結果，例如「巴西一隻蝴蝶拍動翅膀，可能引發德州的龍捲風」。\n\n也提醒人別輕忽看似微不足道的小決定或小失誤。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "black-swan", "type": "related" }]
+  },
+  "survivorship-bias": {
+    "term": "Survivorship Bias（倖存者偏差）",
+    "definition": "只看到「存活下來」的成功案例，忽略了同樣條件下失敗、因此不被看見的大多數，結論因而過度樂觀。屬於選擇偏誤的一種。\n\n例如只聽輟學創業成功者的故事，就以為輟學有助成功。二戰時統計返航戰機的彈孔，若只補彈孔多的地方就錯了，沒返航的飛機被打中的部位才是要害。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "selection-bias", "type": "prerequisite" }]
+  },
+  "cannikin-law": {
+    "term": "Cannikin Law（木桶定律）",
+    "definition": "又稱短板理論：一個木桶能裝多少水，取決於最短的那塊木板，而不是最長的那塊。\n\n比喻組織或系統的整體表現常受限於最弱的環節，例如團隊裡最慢的流程會拖住整個專案進度，所以補強弱點往往比加強強項更能提升整體績效。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "peter-principle": {
+    "term": "Peter Principle（彼得原理）",
+    "definition": "在層級組織裡，員工因為在目前職位表現好而獲得晉升，一路升到再也無法勝任的職位才停下來；結果許多職位最後都由不適任的人擔任。\n\n例如優秀的工程師被升為主管，卻不擅長帶人。\n\n由勞倫斯．彼得（Laurence J. Peter）在 1969 年提出。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dilbert-principle", "type": "contrasts-with" }]
+  },
+  "dilbert-principle": {
+    "term": "Dilbert Principle（呆伯特法則）",
+    "definition": "出自漫畫《呆伯特》作者史考特．亞當斯（Scott Adams）的諷刺說法：公司會刻意把最沒能力的員工升到管理職，因為那裡對實際產出的傷害最小。\n\n跟彼得原理不同，彼得原理是能幹的人一路升到不能勝任，呆伯特法則則是一開始就不能勝任的人被升上去，用來嘲諷不合理的人事與升遷。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "peter-principle", "type": "contrasts-with" }]
+  },
+  "catfish-effect": {
+    "term": "Catfish Effect（鯰魚效應）",
+    "definition": "傳說漁夫運送沙丁魚時，會在魚槽裡放一條鯰魚，沙丁魚為了躲避而不停游動，反而能活著抵達港口。\n\n比喻在安逸的組織裡引進競爭者或外部刺激（例如新進人才、外部競爭對手），讓原本的成員重新動起來、提升活力。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "hedgehog-effect": {
+    "term": "Hedgehog Effect（刺蝟效應）",
+    "definition": "冬天裡兩隻刺蝟想靠在一起取暖，靠太近會被對方的刺扎到，離太遠又會冷，最後找到一個既能取暖又不會刺傷彼此的距離。\n\n比喻人際關係需要保持適當距離，太親近容易摩擦，太疏遠則失去連結，例如主管與部屬、朋友之間的相處分寸。\n\n源自叔本華的寓言，又稱刺蝟困境。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "spiral-of-silence": {
+    "term": "Spiral of Silence Theory（沉默螺旋理論）",
+    "definition": "人害怕被孤立，會先觀察身邊多數人的意見；覺得自己屬於少數時就傾向不說話，於是少數意見顯得更少、更沒人敢說，形成螺旋，最後在公開討論中逐漸消失，即使實際持這個看法的人並不少。\n\n例如會議上大家都附和主管，持反對意見的人就不敢開口。\n\n由德國學者諾爾－諾依曼（Elisabeth Noelle-Neumann）在 1974 年提出。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "blue-ocean-strategy": {
+    "term": "Blue Ocean Strategy（藍海策略）",
+    "definition": "把競爭激烈、大家搶同一群顧客的既有市場比喻為「紅海」，藍海則是還沒有人競爭的新市場。\n\n藍海策略主張不要在紅海裡跟對手比價格、比規格，而是重新思考顧客真正在乎的價值，刪減、降低某些產業慣例，同時提升或創造新的價值，開出一個讓競爭變得不重要的市場。\n\n例如太陽劇團去掉傳統馬戲團昂貴的動物表演，加入劇場的故事與藝術性，吸引原本不看馬戲的成人觀眾。\n\n由金偉燦（W. Chan Kim）與莫伯尼（Renée Mauborgne）在 2005 年提出。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "innovation-management", "type": "related" }]
+  },
+  "broken-windows-theory": {
+    "term": "Broken Windows Theory（破窗效應）",
+    "definition": "一棟建築有一扇窗戶破了卻沒人修，路過的人會覺得這裡沒人管，接著更多窗戶被打破，最後整個區域陷入失序。\n\n比喻小問題如果持續被忽略，會傳達「這裡可以這樣做」的訊號，讓更多人跟進，最後造成整體崩壞。例如程式碼裡一處將就的寫法沒有修，後來的人也跟著將就，整個專案越來越難維護。\n\n由犯罪學家威爾遜（James Q. Wilson）與凱林（George L. Kelling）在 1982 年提出。",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "matthew-effect": {
+    "term": "Matthew Effect（馬太效應）",
+    "definition": "優勢會自我累積：已經擁有資源、名聲或機會的人，更容易得到更多，差距因而越拉越大，也就是「強者愈強、弱者愈弱」，可以看成發生在優勢分配上的滾雪球效應，社會學上也稱為累積優勢（cumulative advantage）。\n\n例如知名研究者的論文更容易被引用，市占率高的平台吸引更多使用者，又因此更難被追上。\n\n名稱出自《聖經．馬太福音》「凡有的，還要加給他」，由社會學家莫頓（Robert K. Merton）在 1968 年提出。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "ship-of-theseus": {
+    "term": "Ship of Theseus（忒修斯之船）",
+    "definition": "古希臘的哲學問題：忒修斯的船在航行中，壞掉的木板一塊塊被換掉，直到所有木板都換過一輪，它還是原本那艘船嗎？討論的是事物經過持續替換之後，同一性從何而來。\n\n放在企業上就是：產品、團隊、商業模式都換過之後，這家公司還是原本那家公司嗎？例如從郵寄 DVD 出租起家、後來轉型串流平台的 Netflix。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "digital-transformation-management", "type": "related" }]
+  },
+  "innovation-management": {
+    "term": "Innovation Management（創新管理）",
+    "definition": "有系統地管理創新的整個過程：從產生與篩選創意，到開發成產品或服務，再設計商業模式並推向市場。\n\n重點在讓創新不只靠個人靈感，而是成為組織能重複執行的流程，包含投入多少資源、怎麼評估風險，以及失敗的點子何時該停。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "blue-ocean-strategy", "type": "related" },
+      { "slug": "agile-management", "type": "related" }
+    ]
+  },
+  "agile-management": {
+    "term": "Agile Management（敏捷管理）",
+    "definition": "源自軟體開發的敏捷方法：不在一開始就把需求和計畫全部定死，而是把工作切成短週期，每輪做出可用的成果、拿去給使用者驗證，再依回饋調整下一輪。\n\n核心是小步快跑、快速試錯、持續迭代，比起照計畫走更重視回應變化。常見的做法有 Scrum 與 Kanban。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "innovation-management", "type": "related" },
+      { "slug": "digital-transformation-management", "type": "related" }
+    ]
+  },
+  "digital-transformation-management": {
+    "term": "Digital Transformation Management（數位轉型管理）",
+    "definition": "數位轉型不只是導入新的系統或工具，而是運用數位科技重新設計企業的商業模式、工作流程與組織文化。\n\n例如把線下門市搬上網只是數位化，進一步用資料了解顧客、改變產品與服務的提供方式，才是轉型。\n\n管理的重點在人與組織能否跟著改變，而不只是科技本身。",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "agile-management", "type": "related" },
+      { "slug": "ship-of-theseus", "type": "related" }
     ]
   }
 }

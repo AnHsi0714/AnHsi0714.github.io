@@ -1586,7 +1586,210 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "snowball-sampling", "type": "related" },
-      { "slug": "response-shift-bias", "type": "related" }
+      { "slug": "response-shift-bias", "type": "related" },
+      { "slug": "survivorship-bias", "type": "applies-to" }
+    ]
+  },
+  "consumer-persona": {
+    "term": "Consumer Persona",
+    "definition": "A fictional but concrete character that sums up the shared traits of a group of target consumers, drawn from interviews, surveys, or usage data: age, daily context, needs, pain points, and reasons for buying.\n\nWhen designing a product or planning marketing, a team discusses this character instead of a vague 'all users', asking things like 'would this feature help her?' rather than going by their own tastes.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "qualitative-data", "type": "prerequisite" },
+      { "slug": "human-centered-computing", "type": "related" }
+    ]
+  },
+  "black-swan": {
+    "term": "Black Swan Theory",
+    "definition": "An event that is extremely hard to predict and very unlikely, yet has a massive impact when it happens; afterwards people tend to explain it away as something they 'should have seen coming'.\n\nThe name comes from Europeans long believing all swans were white until black swans were found in Australia, where a single counterexample overturned a long-held belief. The 2008 financial crisis is a common example.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "contrasts-with" },
+      { "slug": "butterfly-effect", "type": "related" }
+    ]
+  },
+  "gray-rhino": {
+    "term": "Gray Rhino Theory",
+    "definition": "A major, highly likely risk that is in plain sight but gets ignored out of habit, wishful thinking, or reluctance to face it, until it actually charges.\n\nUnlike a black swan, a gray rhino isn't unpredictable; it is seen but left unaddressed, such as mounting debt or visibly aging equipment.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "black-swan", "type": "contrasts-with" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "frog-effect": {
+    "term": "Frog Effect",
+    "definition": "Also known as the boiling frog: conditions worsen bit by bit, each change too small to raise alarm, until it is too late to get out.\n\nIt describes how slow to react people are to gradual change, such as job skills slowly becoming outdated or health habits steadily slipping.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "related" },
+      { "slug": "alligator-effect", "type": "related" },
+      { "slug": "broken-windows-theory", "type": "related" }
+    ]
+  },
+  "alligator-effect": {
+    "term": "Alligator Effect",
+    "definition": "If an alligator bites your foot and you use your hand to pry it free, it gets your hand too; the only way out is to sacrifice the foot.\n\nIt means cutting your losses decisively once a decision proves wrong, instead of sinking deeper because you can't let go of what you've already invested. Often applied to investing and project management.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "butterfly-effect": {
+    "term": "Butterfly Effect",
+    "definition": "From chaos theory: in a complex system, tiny differences in initial conditions get amplified step by step into vastly different outcomes, as in 'a butterfly flapping its wings in Brazil could set off a tornado in Texas'.\n\nIt is also a reminder not to dismiss seemingly trivial decisions or mistakes.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "black-swan", "type": "related" }]
+  },
+  "survivorship-bias": {
+    "term": "Survivorship Bias",
+    "definition": "Looking only at the successes that 'survived' while overlooking the many that failed under the same conditions and so became invisible, which makes conclusions overly optimistic. It is a form of selection bias.\n\nFor example, hearing only from dropouts who built successful companies and concluding that dropping out helps. In WWII, reinforcing returning planes where they had the most bullet holes would have been wrong: the spots where downed planes were hit were the real weak points.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "selection-bias", "type": "prerequisite" }]
+  },
+  "cannikin-law": {
+    "term": "Cannikin Law",
+    "definition": "Also called the short-plank theory: how much water a barrel holds depends on its shortest stave, not its longest.\n\nIt means an organization's or system's overall performance is often capped by its weakest link, such as the slowest process in a team holding back the whole project, so shoring up weak spots often raises overall performance more than strengthening what's already strong.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "peter-principle": {
+    "term": "Peter Principle",
+    "definition": "In a hierarchy, people get promoted for doing well in their current role and keep rising until they reach a role they can no longer handle, where they stay; as a result, many positions end up held by people who aren't suited to them.\n\nFor example, a strong engineer is promoted to manager but isn't good at leading people.\n\nProposed by Laurence J. Peter in 1969.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dilbert-principle", "type": "contrasts-with" }]
+  },
+  "dilbert-principle": {
+    "term": "Dilbert Principle",
+    "definition": "A satirical idea from Scott Adams, creator of the Dilbert comic: companies deliberately promote their least competent employees into management, where they do the least damage to actual output.\n\nUnlike the Peter Principle, where capable people rise until they're no longer competent, here people who were never competent get promoted; it's used to mock irrational staffing and promotion decisions.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "peter-principle", "type": "contrasts-with" }]
+  },
+  "catfish-effect": {
+    "term": "Catfish Effect",
+    "definition": "As the story goes, fishermen transporting sardines put a catfish in the tank; the sardines kept swimming to avoid it and so arrived at port alive.\n\nIt means bringing a competitor or outside stimulus into a complacent organization, such as new hires or an external rival, to get existing members moving and re-energized.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "hedgehog-effect": {
+    "term": "Hedgehog Effect",
+    "definition": "Two hedgehogs want to huddle for warmth in winter: too close and their spines prick each other, too far and they get cold, so they settle on a distance that keeps them warm without hurting each other.\n\nIt means relationships need an appropriate distance: too close invites friction, too far loses the connection, as between a manager and their team or between friends.\n\nFrom Schopenhauer's parable, also known as the hedgehog's dilemma.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "spiral-of-silence": {
+    "term": "Spiral of Silence Theory",
+    "definition": "Afraid of being isolated, people first gauge what most of those around them think; if they sense they're in the minority, they tend to stay quiet, which makes the minority view seem even rarer and harder to voice, forming a spiral until it fades from public discussion, even if many people actually hold it.\n\nFor example, when everyone in a meeting agrees with the manager, those who disagree don't dare speak up.\n\nProposed by German scholar Elisabeth Noelle-Neumann in 1974.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "blue-ocean-strategy": {
+    "term": "Blue Ocean Strategy",
+    "definition": "Existing markets where everyone fights over the same customers are 'red oceans'; a blue ocean is a new market with no competition yet.\n\nBlue Ocean Strategy argues against competing on price or specs in a red ocean, and instead rethinking what customers truly value: eliminating or reducing some industry conventions while raising or creating new value, opening a market where competition becomes irrelevant.\n\nFor example, Cirque du Soleil dropped the costly animal acts of traditional circuses and added theatrical storytelling and artistry, attracting adults who never went to the circus.\n\nProposed by W. Chan Kim and Renée Mauborgne in 2005.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "innovation-management", "type": "related" }]
+  },
+  "broken-windows-theory": {
+    "term": "Broken Windows Theory",
+    "definition": "If one broken window in a building goes unrepaired, passers-by sense that no one cares, more windows get broken, and eventually the whole area slides into disorder.\n\nIt means small problems left unaddressed send a signal that 'this is acceptable here', so more people follow suit until the whole thing breaks down. For example, one hacky piece of code left unfixed leads later contributors to cut corners too, and the project grows harder and harder to maintain.\n\nProposed by criminologists James Q. Wilson and George L. Kelling in 1982.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "matthew-effect": {
+    "term": "Matthew Effect",
+    "definition": "Advantage compounds: those who already have resources, reputation, or opportunities find it easier to gain more, so the gap keeps widening, as in 'the rich get richer'. It can be seen as a snowball effect in how advantage is distributed, and sociologists also call it cumulative advantage.\n\nFor example, well-known researchers' papers get cited more easily, and a platform with high market share draws more users, making it even harder to catch.\n\nThe name comes from the Gospel of Matthew: 'for whoever has, to him more will be given'. Proposed by sociologist Robert K. Merton in 1968.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "ship-of-theseus": {
+    "term": "Ship of Theseus",
+    "definition": "An ancient Greek philosophical puzzle: as Theseus's ship sails on, its broken planks are replaced one by one until every plank has been swapped out; is it still the same ship? It asks where identity comes from once something has been continuously replaced.\n\nApplied to a business: once its products, team, and business model have all changed, is it still the same company? For example, Netflix, which started by renting DVDs by mail and later turned into a streaming platform.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "digital-transformation-management", "type": "related" }]
+  },
+  "innovation-management": {
+    "term": "Innovation Management",
+    "definition": "Systematically managing the whole innovation process: from generating and screening ideas, to developing them into products or services, to designing a business model and bringing it to market.\n\nThe point is to make innovation a repeatable organizational process rather than something that depends on individual inspiration, including how much to invest, how to assess risk, and when to stop a failing idea.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "blue-ocean-strategy", "type": "related" },
+      { "slug": "agile-management", "type": "related" }
+    ]
+  },
+  "agile-management": {
+    "term": "Agile Management",
+    "definition": "From agile methods in software development: instead of locking down all requirements and plans up front, work is split into short cycles, each producing something usable that is validated with users, and the next cycle is adjusted based on feedback.\n\nIts core is small steps, fast trial and error, and continuous iteration, valuing responding to change over following a plan. Common practices include Scrum and Kanban.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "innovation-management", "type": "related" },
+      { "slug": "digital-transformation-management", "type": "related" }
+    ]
+  },
+  "digital-transformation-management": {
+    "term": "Digital Transformation Management",
+    "definition": "Digital transformation isn't just adopting new systems or tools; it means using digital technology to redesign a company's business model, workflows, and culture.\n\nFor example, putting a physical store online is digitization, while using data to understand customers and change how products and services are delivered is transformation.\n\nManaging it is mainly about whether people and the organization change along with it, not the technology itself.",
+    "category": "BIZ",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "agile-management", "type": "related" },
+      { "slug": "ship-of-theseus", "type": "related" }
     ]
   }
 }

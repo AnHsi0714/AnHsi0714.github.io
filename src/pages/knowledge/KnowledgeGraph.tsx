@@ -36,6 +36,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   DA: "#06b6d4",
   HCI: "#a855f7",
   PSY: "#eab308",
+  BIZ: "#be123c",
 };
 const FALLBACK_COLOR = "#9ca3af";
 
