@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import { useTranslation } from "../i18n/useTranslation";
 
 export default function NavBar() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const navRef = useRef<HTMLElement>(null);
 
   // NavBar 用 flex-wrap，實際高度會隨語言、視窗寬度換行而變（手機甚至會
@@ -32,8 +33,11 @@ export default function NavBar() {
     { to: "/experience", label: t.nav.experience },
     { to: "/projects", label: t.nav.projects },
     { to: "/articles", label: t.nav.articles },
-    { to: "/playground", label: t.nav.playground },
+    // 畫廊、夢想、元件預覽是從 Playground 進去的，但網址不在 /playground 底下，要另外列出來才會標成目前所在
+    { to: "/playground", label: t.nav.playground, alsoActiveOn: ["/gallery", "/dreams", "/dev/components"] },
   ];
+
+  const isUnder = (path: string) => pathname === path || pathname.startsWith(`${path}/`);
 
   return (
     <nav
@@ -51,8 +55,12 @@ export default function NavBar() {
           end={link.to === "/"}
           viewTransition
           className={({ isActive }) =>
-            isActive
-              ? "font-semibold text-[var(--color-text)]"
+            // 白天模式下粗體深色跟一般灰字差異太小，區塊連結另外加主色底線；
+            // 最左邊的名字是回首頁的 logo，在首頁時只加粗、不畫底線
+            isActive || (link.alsoActiveOn?.some(isUnder) ?? false)
+              ? link.to === "/"
+                ? "font-semibold text-[var(--color-text)]"
+                : "font-semibold text-[var(--color-text)] underline decoration-[var(--color-primary)] decoration-2 underline-offset-8"
               : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
           }
         >
