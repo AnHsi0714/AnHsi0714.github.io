@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 373 272" width="373" height="272" role="img" aria-label="TEACH violates BCNF through Instructor → Course and its decomposition">
+<rect x="0.5" y="0.5" width="372" height="271" rx="10" fill="#ffffff" stroke="#d4d4d4"/>
+<g transform="translate(24,24)">
+<text x="0" y="21" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">TEACH</text>
+<rect x="61" y="0" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="102.1" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Student</text>
+<line x1="71" y1="25" x2="133.2" y2="25" stroke="#171717" stroke-width="1.2"/>
+<rect x="143.2" y="0" width="73.6" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="180" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Course</text>
+<line x1="153.2" y1="25" x2="206.79999999999998" y2="25" stroke="#171717" stroke-width="1.2"/>
+<rect x="216.79999999999998" y="0" width="108" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="270.79999999999995" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Instructor</text>
+<line x1="97.1" y1="48" x2="265.79999999999995" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="97.1" y1="32" x2="97.1" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="175" y1="32" x2="175" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="265.79999999999995" y1="48" x2="265.79999999999995" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="261.29999999999995,40 270.29999999999995,40 265.79999999999995,33" fill="#6b7280"/>
+<text x="91.1" y="52" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#6b7280">FD1</text>
+<line x1="185" y1="64" x2="275.79999999999995" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="275.79999999999995" y1="32" x2="275.79999999999995" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="185" y1="64" x2="185" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="180.5,40 189.5,40 185,33" fill="#dc2626"/>
+<text x="179" y="68" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#dc2626">FD2</text>
+<line x1="162.39999999999998" y1="94" x2="162.39999999999998" y2="122" stroke="#2f4f4f" stroke-width="2"/><polygon points="155.39999999999998,120 169.39999999999998,120 162.39999999999998,130" fill="#2f4f4f"/>
+<text x="0" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">R1</text>
+<rect x="34" y="146" width="108" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="88" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Instructor</text>
+<line x1="44" y1="171" x2="132" y2="171" stroke="#171717" stroke-width="1.2"/>
+<rect x="142" y="146" width="73.6" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="178.8" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Course</text>
+<text x="0" y="213" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">R2</text>
+<rect x="34" y="192" width="108" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="88" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Instructor</text>
+<line x1="44" y1="217" x2="132" y2="217" stroke="#171717" stroke-width="1.2"/>
+<rect x="142" y="192" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="183.1" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Student</text>
+<line x1="152" y1="217" x2="214.2" y2="217" stroke="#171717" stroke-width="1.2"/>
+</g>
+</svg>

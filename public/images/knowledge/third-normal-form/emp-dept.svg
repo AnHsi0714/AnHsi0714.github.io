@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 634 272" width="634" height="272" role="img" aria-label="EMP_DEPT transitive dependency and its 3NF decomposition">
+<rect x="0.5" y="0.5" width="633" height="271" rx="10" fill="#ffffff" stroke="#d4d4d4"/>
+<g transform="translate(24,24)">
+<text x="0" y="21" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">EMP_DEPT</text>
+<rect x="88" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="120.5" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ename</text>
+<rect x="153" y="0" width="47.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="176.9" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ssn</text>
+<line x1="163" y1="25" x2="190.8" y2="25" stroke="#171717" stroke-width="1.2"/>
+<rect x="200.8" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="233.3" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Bdate</text>
+<rect x="265.8" y="0" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="306.9" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Address</text>
+<rect x="348" y="0" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="389.1" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dnumber</text>
+<rect x="430.2" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="462.7" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dname</text>
+<rect x="495.2" y="0" width="90.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="540.6" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dmgr_ssn</text>
+<line x1="115.5" y1="48" x2="384.1" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="171.9" y1="32" x2="171.9" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="115.5" y1="48" x2="115.5" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="111,40 120,40 115.5,33" fill="#6b7280"/>
+<line x1="228.3" y1="48" x2="228.3" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="223.8,40 232.8,40 228.3,33" fill="#6b7280"/>
+<line x1="301.9" y1="48" x2="301.9" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="297.4,40 306.4,40 301.9,33" fill="#6b7280"/>
+<line x1="384.1" y1="48" x2="384.1" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="379.6,40 388.6,40 384.1,33" fill="#6b7280"/>
+<text x="109.5" y="52" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#6b7280">FD1</text>
+<line x1="394.1" y1="64" x2="545.6" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="394.1" y1="32" x2="394.1" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="467.7" y1="64" x2="467.7" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="463.2,40 472.2,40 467.7,33" fill="#dc2626"/>
+<line x1="545.6" y1="64" x2="545.6" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="541.1,40 550.1,40 545.6,33" fill="#dc2626"/>
+<text x="388.1" y="68" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#dc2626">FD2</text>
+<line x1="200" y1="94" x2="200" y2="122" stroke="#2f4f4f" stroke-width="2"/><polygon points="193,120 207,120 200,130" fill="#2f4f4f"/>
+<text x="0" y="167" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">ED1</text>
+<rect x="43" y="146" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="75.5" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ename</text>
+<rect x="108" y="146" width="47.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="131.9" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ssn</text>
+<line x1="118" y1="171" x2="145.8" y2="171" stroke="#171717" stroke-width="1.2"/>
+<rect x="155.8" y="146" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="188.3" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Bdate</text>
+<rect x="220.8" y="146" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="261.9" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Address</text>
+<rect x="303" y="146" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="344.1" y="167" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dnumber</text>
+<text x="0" y="213" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">ED2</text>
+<rect x="43" y="192" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="84.1" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dnumber</text>
+<line x1="53" y1="217" x2="115.19999999999999" y2="217" stroke="#171717" stroke-width="1.2"/>
+<rect x="125.19999999999999" y="192" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="157.7" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dname</text>
+<rect x="190.2" y="192" width="90.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="235.6" y="213" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Dmgr_ssn</text>
+</g>
+</svg>

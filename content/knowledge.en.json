@@ -168,7 +168,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "related" }
+    ]
   },
   "crud": {
     "term": "CRUD",
@@ -275,7 +278,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "update-anomaly", "type": "related" }
+    ]
   },
   "er-model": {
     "term": "ER Model (Entity-Relationship Model)",
@@ -2137,5 +2143,96 @@
     "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "scenario-planning", "type": "related" }]
+  },
+  "functional-dependency": {
+    "term": "Functional Dependency (FD)",
+    "definition": "Written X → Y: in a relation, whenever two tuples have the same values for X, they must have the same values for Y; X determines Y. For example, Ssn → Ename: knowing an employee's SSN fixes their name. FDs come from the meaning of the data and business rules, and can't be inferred just from whatever rows happen to be in the table right now.\n\nNormalization relies on a few kinds of FD: if removing any attribute from X means X no longer determines Y, it's a full FD; if part of X is enough to determine Y, it's a partial dependency, as in {Ssn, Pnumber} → Ename, since Ssn → Ename already holds; and X → Z derived from X → Y and Y → Z is a transitive dependency. 2NF deals with partial dependencies and 3NF with transitive ones.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "candidate-key", "type": "related" }]
+  },
+  "candidate-key": {
+    "term": "Superkey & Candidate Key",
+    "definition": "A superkey is a set of attributes that uniquely identifies each tuple; a candidate key is a minimal superkey, one that can no longer uniquely identify tuples if any attribute is removed. A relation can have several candidate keys, one of which is chosen as the primary key (PK). For example, in an employee table both Ssn and the employee number Emp# uniquely identify an employee, so both are candidate keys, while {Ssn, Ename} is a superkey but not a candidate key.\n\nAn attribute that belongs to any candidate key is a prime attribute; the rest are non-prime attributes. When judging 2NF, 3NF, and BCNF, all candidate keys must be taken into account, not just the chosen primary key.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pk-fk", "type": "related" },
+      { "slug": "functional-dependency", "type": "related" }
+    ]
+  },
+  "update-anomaly": {
+    "term": "Update Anomaly",
+    "definition": "Problems that arise when inserting, deleting, or modifying data while the same fact is stored repeatedly across many tuples; they are the main thing normalization sets out to fix. Both partial and transitive dependencies cause update anomalies.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "related" }]
+  },
+  "first-normal-form": {
+    "term": "First Normal Form (1NF)",
+    "definition": "Every attribute value must be a single, indivisible atomic value: composite attributes, multivalued attributes, and nested relations are not allowed. Most relational database management systems only let you define relations that are already in 1NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "prerequisite" }]
+  },
+  "second-normal-form": {
+    "term": "Second Normal Form (2NF)",
+    "definition": "On top of 1NF, every non-prime attribute must be fully functionally dependent on the primary key, not on just part of it (a partial dependency). The general definition requires full dependence on every candidate key. So a relation whose primary key is a single attribute is automatically in 2NF; 2NF only looks at FDs whose left-hand side is part of the primary key.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "first-normal-form", "type": "prerequisite" },
+      { "slug": "functional-dependency", "type": "prerequisite" }
+    ]
+  },
+  "third-normal-form": {
+    "term": "Third Normal Form (3NF)",
+    "definition": "On top of 2NF, no non-prime attribute may be transitively dependent on the primary key: if key X → Y and Y → Z where Y is not a candidate key (a nonkey attribute), then X → Z is a problematic transitive dependency. If Y is itself a candidate key there's no problem; for example, in EMP(Ssn, Emp#, Salary), Ssn → Emp# → Salary, and since Emp# is a candidate key the relation is still in 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "second-normal-form", "type": "prerequisite" }]
+  },
+  "bcnf": {
+    "term": "Boyce-Codd Normal Form (BCNF)",
+    "definition": "A stricter normal form than 3NF: whenever a nontrivial FD X → A holds in the relation, X must be a superkey. 3NF allows an exception when A is a prime attribute; BCNF removes that exception, so some relations are in 3NF but not in BCNF. The design goal is to get every relation into BCNF, or at least 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "third-normal-form", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "prerequisite" },
+      { "slug": "dependency-preservation", "type": "related" }
+    ]
+  },
+  "lossless-join-decomposition": {
+    "term": "Lossless Join Decomposition",
+    "definition": "After a relation is decomposed into smaller ones, joining them back with a natural join must give exactly the original relation, no more and no less. Extra tuples that weren't there originally are called spurious tuples, and they mean the decomposition distorts the data. The property is also called the non-additive join property, and it's a condition normalization decompositions must always satisfy.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dependency-preservation", "type": "related" }]
+  },
+  "dependency-preservation": {
+    "term": "Dependency Preservation",
+    "definition": "After decomposition, every original FD can still be checked within some single smaller relation (or derived from the FDs of the pieces), without joining the relations back together to see whether the data breaks a rule. Once an FD is lost, it can only be enforced through join queries or checks in the application.\n\nA lossless join is mandatory, while dependency preservation is preserved where possible. A 3NF decomposition that is both lossless and dependency-preserving can always be found; a BCNF one can't always, as in TEACH, where all three ways of splitting it lose {Student, Course} → Instructor. That's the trade-off when deciding between BCNF and stopping at 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "lossless-join-decomposition", "type": "related" }]
   }
 }

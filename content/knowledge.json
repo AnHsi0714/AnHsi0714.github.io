@@ -168,7 +168,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "related" }
+    ]
   },
   "crud": {
     "term": "CRUD",
@@ -275,7 +278,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "update-anomaly", "type": "related" }
+    ]
   },
   "er-model": {
     "term": "ER Model（實體關聯模型）",
@@ -2152,5 +2158,96 @@
     "relatedProjects": [],
     "relatedArticles": [],
     "relatedNodes": [{ "slug": "scenario-planning", "type": "related" }]
+  },
+  "functional-dependency": {
+    "term": "Functional Dependency（函數相依，FD）",
+    "definition": "記作 X → Y：在一張關聯表裡，只要兩筆資料的 X 屬性值相同，它們的 Y 屬性值就一定相同，也就是 X 決定 Y。例如 Ssn → Ename，知道員工的身分證號就能確定姓名。FD 來自資料本身的意義與商業規則，不能只看目前表格裡剛好的資料來推論。\n\n正規化會用到幾種 FD：如果 X 拿掉任何一個屬性後就不再決定 Y，叫完全相依（full FD）；X 的一部分就足以決定 Y，叫部分相依（partial dependency），例如 {Ssn, Pnumber} → Ename，因為 Ssn → Ename 就成立；X → Y、Y → Z 推得的 X → Z 叫遞移相依（transitive dependency）。2NF 處理部分相依，3NF 處理遞移相依。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "candidate-key", "type": "related" }]
+  },
+  "candidate-key": {
+    "term": "Superkey & Candidate Key（超鍵與候選鍵）",
+    "definition": "超鍵（superkey）是能唯一識別每一筆資料的屬性集合；候選鍵（candidate key）是最精簡的超鍵，拿掉任何一個屬性就無法再唯一識別。一張表可以有多個候選鍵，從中選一個當主鍵（PK）。例如員工表裡 Ssn 和員工編號 Emp# 都能唯一識別員工，兩者都是候選鍵，{Ssn, Ename} 則是超鍵但不是候選鍵。\n\n屬於任何一個候選鍵的屬性叫主要屬性（prime attribute），其餘的叫非主要屬性（non-prime attribute）。判斷 2NF、3NF、BCNF 時，要把所有候選鍵都納入考慮，不能只看選定的主鍵。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pk-fk", "type": "related" },
+      { "slug": "functional-dependency", "type": "related" }
+    ]
+  },
+  "update-anomaly": {
+    "term": "Update Anomaly（更新異常）",
+    "definition": "同一份事實被重複存在很多筆資料裡時，新增、刪除、修改資料會出現的問題，是正規化要解決的主要對象。部分相依和遞移相依都會造成更新異常。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "related" }]
+  },
+  "first-normal-form": {
+    "term": "First Normal Form（第一正規化，1NF）",
+    "definition": "每個屬性的值都必須是單一、不可再分割的原子值（atomic value），不允許複合屬性（composite attribute）、多值屬性（multivalued attribute），也不允許巢狀關聯（nested relation）。大多數關聯式資料庫管理系統本來就只能定義符合 1NF 的表格。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "prerequisite" }]
+  },
+  "second-normal-form": {
+    "term": "Second Normal Form（第二正規化，2NF）",
+    "definition": "在符合 1NF 的前提下，每個非主要屬性都必須完全相依於主鍵，不能只相依於主鍵的一部分（部分相依，partial dependency）。更一般的定義是要完全相依於每一個候選鍵。所以主鍵只有單一屬性時，這張表自動符合 2NF；2NF 只看「左邊是主鍵的一部分」的 FD。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "first-normal-form", "type": "prerequisite" },
+      { "slug": "functional-dependency", "type": "prerequisite" }
+    ]
+  },
+  "third-normal-form": {
+    "term": "Third Normal Form（第三正規化，3NF）",
+    "definition": "在符合 2NF 的前提下，非主要屬性不能遞移相依（transitive dependency）於主鍵：如果主鍵 X → Y、Y → Z，而 Y 不是候選鍵（是非鍵屬性），X → Z 就是有問題的遞移相依。如果 Y 本身是候選鍵就沒有問題，例如 EMP(Ssn, Emp#, Salary) 裡 Ssn → Emp# → Salary，Emp# 是候選鍵，仍符合 3NF。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "second-normal-form", "type": "prerequisite" }]
+  },
+  "bcnf": {
+    "term": "Boyce-Codd Normal Form（BCNF）",
+    "definition": "比 3NF 更嚴格的正規化：只要表裡成立一個非平凡的 FD X → A，X 就必須是超鍵。3NF 允許「A 是主要屬性」這個例外，BCNF 拿掉了這個例外，所以有些表符合 3NF 卻不符合 BCNF。設計目標是讓每張表都達到 BCNF，至少也要 3NF。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "third-normal-form", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "prerequisite" },
+      { "slug": "dependency-preservation", "type": "related" }
+    ]
+  },
+  "lossless-join-decomposition": {
+    "term": "Lossless Join Decomposition（無損合併分解）",
+    "definition": "把一張表分解成幾張小表後，再用自然合併（natural join）組回來，結果要剛好等於原本的表，不多也不少。如果合併後多出原本不存在的資料，叫假資料（spurious tuples），代表這個分解會讓資料失真。這個性質也叫 non-additive join property，是正規化分解一定要守住的條件。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dependency-preservation", "type": "related" }]
+  },
+  "dependency-preservation": {
+    "term": "Dependency Preservation（相依保留）",
+    "definition": "分解之後，原本的每一個 FD 都還能在某張小表裡（或由各表的 FD 推導出來）檢查，不需要把表合併回來才能確認資料有沒有違反規則。失去某個 FD，就只能靠合併查詢或應用程式另外把關。\n\n無損合併是一定要有的，相依保留則是盡量保留。分解到 3NF 時，一定找得到同時無損合併又保留所有相依的分解；分解到 BCNF 則不一定，例如 TEACH 的三種拆法都會失去 {Student, Course} → Instructor，這是選擇 BCNF 還是停在 3NF 時要權衡的地方。",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "lossless-join-decomposition", "type": "related" }]
   }
 }
