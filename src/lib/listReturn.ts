@@ -6,8 +6,18 @@
 const LIST_PATHS = new Set(["/articles", "/projects", "/knowledge", "/gallery"]);
 const lastSearchByListPath = new Map<string, string>();
 
+// 知識點有列表和圖譜兩個入口，知識點頁的返回連結要回到最後看的那一個，
+// 否則從圖譜點進來、按返回卻被帶到列表
+export const KNOWLEDGE_GRAPH_PATH = "/knowledge/graph";
+let lastKnowledgeIndex = "/knowledge";
+
 export function rememberListSearch(pathname: string, search: string) {
   if (LIST_PATHS.has(pathname)) lastSearchByListPath.set(pathname, search);
+  if (pathname === "/knowledge" || pathname === KNOWLEDGE_GRAPH_PATH) lastKnowledgeIndex = pathname;
+}
+
+export function knowledgeIndexPath() {
+  return lastKnowledgeIndex;
 }
 
 export function listReturnPath(to: string) {

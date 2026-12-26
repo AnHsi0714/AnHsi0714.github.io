@@ -259,6 +259,7 @@ export interface Strings {
     notFoundTitle: string;
     notFoundDesc: string;
     backToList: string;
+    backToGraph: string;
     relatedProjects: string;
     relatedArticles: string;
     relatedNodes: string;
@@ -598,6 +599,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       notFoundTitle: "找不到這個知識點",
       notFoundDesc: "可能已經被移除或網址有誤。",
       backToList: "← 回知識列表",
+      backToGraph: "← 回知識圖譜",
       relatedProjects: "相關專案",
       relatedArticles: "相關文章",
       relatedNodes: "相關知識點",
@@ -961,6 +963,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       notFoundTitle: "Knowledge node not found",
       notFoundDesc: "It may have been removed, or the link is incorrect.",
       backToList: "← Back to knowledge",
+      backToGraph: "← Back to knowledge graph",
       relatedProjects: "Related Projects",
       relatedArticles: "Related Articles",
       relatedNodes: "Related Nodes",

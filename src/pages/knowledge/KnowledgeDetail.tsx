@@ -12,6 +12,7 @@ import Trail from "../../components/Trail";
 import { useKnowledgeNode, useKnowledgeMap, resolveApplicationEntries } from "../../lib/knowledge";
 import { useKnowledgeBodies } from "../../lib/knowledgeBodies";
 import TextLink from "../../components/TextLink";
+import { KNOWLEDGE_GRAPH_PATH, knowledgeIndexPath } from "../../lib/listReturn";
 import { usePublishedArticles } from "../../lib/articles";
 import { useLocalized } from "../../lib/localized";
 import { useTranslation } from "../../i18n/useTranslation";
@@ -50,11 +51,15 @@ export default function KnowledgeDetail() {
     }
   }, [isPublished, slug, pushTrailEntry]);
 
+  const backTo = knowledgeIndexPath();
+  const backLabel =
+    backTo === KNOWLEDGE_GRAPH_PATH ? t.knowledge.backToGraph : t.knowledge.backToList;
+
   if (!node || node.status !== "published") {
     return (
       <section>
-        <TextLink to="/knowledge" restoreScroll className="mb-4 inline-block text-sm font-medium">
-          {t.knowledge.backToList}
+        <TextLink to={backTo} restoreScroll className="mb-4 inline-block text-sm font-medium">
+          {backLabel}
         </TextLink>
         <EmptyState
           title={t.knowledge.notFoundTitle}
@@ -122,7 +127,7 @@ export default function KnowledgeDetail() {
       <TableOfContents
         title={t.knowledge.tableOfContents}
         sections={headings}
-        backLink={{ to: "/knowledge", label: t.knowledge.backToList }}
+        backLink={{ to: backTo, label: backLabel }}
       />
       <section>
         <Trail />
