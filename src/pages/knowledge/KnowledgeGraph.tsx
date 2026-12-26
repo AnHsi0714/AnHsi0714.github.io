@@ -25,6 +25,11 @@ const SPRING_STRENGTH = 0.02;
 const ANCHOR_PULL = 0.01;
 const DAMPING = 0.85;
 const JITTER = 2.2;
+// 子領域錨點離分類錨點的距離：大分類（BIZ、WEB）展開後，同一個子領域的節點被拉向
+// 分類錨點旁邊的子領域點，聚成幾個小叢，不會整個分類擠成一團
+const SUB_ANCHOR_OFFSET = 2.6;
+// 子領域節點的錨點拉力比一般節點強，只靠原本的拉力，同叢節點會被互斥力推散，看不出叢
+const SUB_ANCHOR_PULL = 0.03;
 
 const CATEGORY_COLORS: Record<string, string> = {
   ALGO: "#6366f1",
@@ -75,6 +80,7 @@ interface VisualNode {
   category: string;
   kind: "category" | "knowledge";
   slug?: string;
+  subcategory?: string;
 }
 
 interface GraphEdge {
@@ -129,10 +135,29 @@ function computeLayout3D(
     };
   });
 
+  const subAnchor: Record<string, Point3> = {};
+  categories.forEach((cat) => {
+    const subs = Array.from(
+      new Set(nodes.filter((n) => n.category === cat && n.subcategory).map((n) => n.subcategory)),
+    ).sort();
+    subs.forEach((sub, i) => {
+      const dir = fibonacciSpherePoint(i, subs.length);
+      const base = categoryAnchor[cat];
+      subAnchor[`${cat}/${sub}`] = {
+        x: base.x + dir.x * SUB_ANCHOR_OFFSET,
+        y: base.y + dir.y * SUB_ANCHOR_OFFSET,
+        z: base.z + dir.z * SUB_ANCHOR_OFFSET,
+      };
+    });
+  });
+  const subAnchorOf = (n: VisualNode): Point3 | undefined =>
+    n.subcategory ? subAnchor[`${n.category}/${n.subcategory}`] : undefined;
+  const anchorOf = (n: VisualNode): Point3 => subAnchorOf(n) ?? categoryAnchor[n.category];
+
   const pos: Record<string, Point3> = {};
   const vel: Record<string, Point3> = {};
   nodes.forEach((n) => {
-    const anchor = categoryAnchor[n.category];
+    const anchor = anchorOf(n);
     pos[n.id] = seed[n.id]
       ? { ...seed[n.id] }
       : {
@@ -190,10 +215,11 @@ function computeLayout3D(
     });
 
     nodes.forEach((n) => {
-      const anchor = categoryAnchor[n.category];
-      force[n.id].x += (anchor.x - pos[n.id].x) * ANCHOR_PULL;
-      force[n.id].y += (anchor.y - pos[n.id].y) * ANCHOR_PULL;
-      force[n.id].z += (anchor.z - pos[n.id].z) * ANCHOR_PULL;
+      const anchor = anchorOf(n);
+      const pull = subAnchorOf(n) ? SUB_ANCHOR_PULL : ANCHOR_PULL;
+      force[n.id].x += (anchor.x - pos[n.id].x) * pull;
+      force[n.id].y += (anchor.y - pos[n.id].y) * pull;
+      force[n.id].z += (anchor.z - pos[n.id].z) * pull;
     });
 
     nodes.forEach((n) => {
@@ -481,7 +507,14 @@ export default function KnowledgeGraph() {
     byCategory.forEach((members, category) => {
       if (expandedCategories.has(category)) {
         members.forEach((m) =>
-          result.push({ id: m.slug, label: m.term, category, kind: "knowledge", slug: m.slug }),
+          result.push({
+            id: m.slug,
+            label: m.term,
+            category,
+            kind: "knowledge",
+            slug: m.slug,
+            subcategory: m.subcategory,
+          }),
         );
       } else {
         result.push({
