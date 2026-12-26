@@ -567,6 +567,54 @@ export default function KnowledgeGraph() {
     savedView.layout = { key: layoutKey, positions };
   }, [positions]);
 
+  // 全螢幕：圖譜區塊改成蓋滿視窗的 fixed 疊層，瀏覽器支援時再把整頁（html）切成全螢幕。
+  // 不對圖譜元素本身 requestFullscreen，是因為分類 chip 的 Tooltip 是 portal 到 body，
+  // 元素全螢幕時 body 底下的東西都看不到；iPhone Safari 沒有 Fullscreen API，也還有疊層可用。
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const enterFullscreen = () => {
+    setIsFullscreen(true);
+    if (!document.fullscreenEnabled) return;
+    document.documentElement.requestFullscreen().catch((error: unknown) => {
+      console.error("Knowledge graph: browser fullscreen failed, keeping the overlay only", error);
+    });
+  };
+
+  const exitFullscreen = () => {
+    setIsFullscreen(false);
+    if (!document.fullscreenElement) return;
+    document.exitFullscreen().catch((error: unknown) => {
+      console.error("Knowledge graph: failed to exit browser fullscreen", error);
+    });
+  };
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    // 瀏覽器全螢幕被 Esc 或系統手勢關掉時，疊層也跟著收起
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    // 沒有 Fullscreen API（只有疊層）時，Esc 由這裡處理
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") exitFullscreen();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("keydown", onKeyDown);
+      // 全螢幕中點節點跳到詳細頁時元件會卸載，瀏覽器全螢幕要一起結束
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch((error: unknown) => {
+          console.error("Knowledge graph: failed to exit browser fullscreen", error);
+        });
+      }
+    };
+  }, [isFullscreen]);
+
   const neighborIds = useMemo(() => {
     if (!activeId) return null;
     const set = new Set<string>([activeId]);
@@ -615,82 +663,114 @@ export default function KnowledgeGraph() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {categoriesWithCount.map(({ category, count }) => (
-          <CategoryTooltip key={category} category={category}>
-            <Chip
-              clickable
-              selected={expandedCategories.has(category)}
-              onClick={() => toggleCategory(category)}
-              className="inline-flex items-center gap-1.5"
+      <div className={isFullscreen ? styles.stageFullscreen : undefined}>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {categoriesWithCount.map(({ category, count }) => (
+            <CategoryTooltip key={category} category={category}>
+              <Chip
+                clickable
+                selected={expandedCategories.has(category)}
+                onClick={() => toggleCategory(category)}
+                className="inline-flex items-center gap-1.5"
+              >
+                <span
+                  className={styles.legendDot}
+                  style={{ "--node-color": CATEGORY_COLORS[category] ?? FALLBACK_COLOR } as NodeColorStyle}
+                />
+                {category} ({count})
+              </Chip>
+            </CategoryTooltip>
+          ))}
+        </div>
+
+        <div className={styles.canvas}>
+          <button
+            type="button"
+            className={styles.fullscreenButton}
+            onClick={isFullscreen ? exitFullscreen : enterFullscreen}
+            aria-label={isFullscreen ? t.knowledge.graphExitFullscreen : t.knowledge.graphFullscreen}
+            title={isFullscreen ? t.knowledge.graphExitFullscreen : t.knowledge.graphFullscreen}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <span
-                className={styles.legendDot}
-                style={{ "--node-color": CATEGORY_COLORS[category] ?? FALLBACK_COLOR } as NodeColorStyle}
-              />
-              {category} ({count})
-            </Chip>
-          </CategoryTooltip>
-        ))}
-      </div>
+              {isFullscreen ? (
+                // 四角往內收
+                <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+              ) : (
+                // 四角往外張
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              )}
+            </svg>
+          </button>
+          <Canvas
+            camera={{ position: initialCamera.position, fov: 50 }}
+            gl={{ alpha: true }}
+            // drei 的 <Html> 標籤自帶超大 z-index，不隔離的話會蓋住右上角的全螢幕按鈕
+            style={{ isolation: "isolate" }}
+          >
+            {visibleEdges.map((edge) => {
+              const isActive = activeId != null && (edge.a === activeId || edge.b === activeId);
+              const isDimmed = activeId != null && !isActive;
+              return (
+                <EdgeLine
+                  key={`${edge.a}-${edge.b}`}
+                  edge={edge}
+                  positions={positions}
+                  isActive={isActive}
+                  isDimmed={isDimmed}
+                  color={edgeColor}
+                  activeColor={activeEdgeColor}
+                />
+              );
+            })}
 
-      <div className={styles.canvas}>
-        <Canvas
-          camera={{ position: initialCamera.position, fov: 50 }}
-          gl={{ alpha: true }}
-        >
-          {visibleEdges.map((edge) => {
-            const isActive = activeId != null && (edge.a === activeId || edge.b === activeId);
-            const isDimmed = activeId != null && !isActive;
-            return (
-              <EdgeLine
-                key={`${edge.a}-${edge.b}`}
-                edge={edge}
-                positions={positions}
-                isActive={isActive}
-                isDimmed={isDimmed}
-                color={edgeColor}
-                activeColor={activeEdgeColor}
-              />
-            );
-          })}
+            {visibleNodes.map((node) => {
+              const p = positions[node.id];
+              if (!p) return null;
+              const isDimmed = neighborIds != null && !neighborIds.has(node.id);
+              const isActive = activeId === node.id;
+              return (
+                <GraphNode
+                  key={node.id}
+                  node={node}
+                  position={p}
+                  isActive={isActive}
+                  isDimmed={isDimmed}
+                  onHoverStart={() => setActiveId(node.id)}
+                  onHoverEnd={() => setActiveId(null)}
+                  onToggleCategory={toggleCategory}
+                  onNavigate={(slug) => navigate(`/knowledge/${slug}`)}
+                />
+              );
+            })}
 
-          {visibleNodes.map((node) => {
-            const p = positions[node.id];
-            if (!p) return null;
-            const isDimmed = neighborIds != null && !neighborIds.has(node.id);
-            const isActive = activeId === node.id;
-            return (
-              <GraphNode
-                key={node.id}
-                node={node}
-                position={p}
-                isActive={isActive}
-                isDimmed={isDimmed}
-                onHoverStart={() => setActiveId(node.id)}
-                onHoverEnd={() => setActiveId(null)}
-                onToggleCategory={toggleCategory}
-                onNavigate={(slug) => navigate(`/knowledge/${slug}`)}
-              />
-            );
-          })}
-
-          <OrbitControls
-            enableDamping
-            dampingFactor={0.15}
-            minDistance={ANCHOR_RADIUS * 1.1}
-            maxDistance={ANCHOR_RADIUS * 5}
-            target={initialCamera.target}
-            onChange={(event) => {
-              if (!event) return;
-              const { object, target } = event.target;
-              savedView.camera = {
-                position: [object.position.x, object.position.y, object.position.z],
-                target: [target.x, target.y, target.z],
-              };
-            }}
-          />
-        </Canvas>
+            <OrbitControls
+              enableDamping
+              dampingFactor={0.15}
+              minDistance={ANCHOR_RADIUS * 1.1}
+              // 節點越來越多，展開幾個大分類後整張圖會超出 5 倍半徑能看到的範圍
+              maxDistance={ANCHOR_RADIUS * 9}
+              target={initialCamera.target}
+              onChange={(event) => {
+                if (!event) return;
+                const { object, target } = event.target;
+                savedView.camera = {
+                  position: [object.position.x, object.position.y, object.position.z],
+                  target: [target.x, target.y, target.z],
+                };
+              }}
+            />
+          </Canvas>
+        </div>
       </div>
     </section>
   );

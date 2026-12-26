@@ -17,6 +17,54 @@
   }
 }
 
+// 全螢幕疊層：分類 chip 留在上方可以繼續展開收合，畫布吃掉剩下的高度。
+// z-index 跟 NavBar 同為 50，DOM 順序在後所以蓋得過它；Tooltip 也是 50 但 portal 在 body 最後，仍浮在疊層上
+.stageFullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 1rem;
+  background: $color-bg;
+
+  .canvas {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+
+.fullscreenButton {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid $color-border;
+  background-color: $color-surface;
+  color: $color-text-muted;
+  cursor: pointer;
+  transition:
+    border-color $transition-fast,
+    color $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-text;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
 // .node 同時用在 <Link>（單一知識點）跟 <button>（分類 hub，點擊展開/收合），
 // button 的預設瀏覽器樣式（背景、邊框、字型）在這裡統一重置掉。
 // 位置本身交給 drei 的 <Html position={...} center>，這裡只管外觀。

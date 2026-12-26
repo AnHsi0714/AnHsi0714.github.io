@@ -278,6 +278,8 @@ export interface Strings {
     graphViewTitle: string;
     graphViewSubtitle: string;
     graphViewMobileNotice: string;
+    graphFullscreen: string;
+    graphExitFullscreen: string;
   };
   creator: {
     inviteCode: string;
@@ -633,6 +635,8 @@ export const strings: Record<"zh" | "en", Strings> = {
       graphViewSubtitle:
         "依先備知識、應用、對比等關係連起來的知識點，點一個節點進到該詞條頁面。",
       graphViewMobileNotice: "手指拖曳可以旋轉視角，雙指縮放。",
+      graphFullscreen: "全螢幕",
+      graphExitFullscreen: "結束全螢幕",
     },
     creator: {
       inviteCode: "邀請碼",
@@ -1010,6 +1014,8 @@ export const strings: Record<"zh" | "en", Strings> = {
         "Knowledge nodes connected by prerequisite, application, and contrast relationships. Click a node to open its page.",
       graphViewMobileNotice:
         "Drag with a finger to rotate the view, pinch to zoom.",
+      graphFullscreen: "Full screen",
+      graphExitFullscreen: "Exit full screen",
     },
     creator: {
       inviteCode: "Invite Code",
