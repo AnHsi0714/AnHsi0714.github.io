@@ -15,10 +15,10 @@
   {
     "slug": "super-mario",
     "name": "Super Mario",
-    "desc": "A recreation of the original 1985 Super Mario, built in C++ using OOP techniques.",
+    "desc": "A C++ remake of levels 1-1 to 1-3 of Super Mario Bros. (1985), built as the final project for an object-oriented programming course.",
     "date": "2025-06",
     "status": "done",
-    "tags": ["GAME", "OOP"],
+    "tags": ["GAME"],
     "teamSize": 2,
     "period": "2025/03 ~ 2025/06",
     "screenshotUrl": "/images/projects/super-mario/gameimg (2).png",
@@ -28,10 +28,10 @@
   {
     "slug": "silkroad",
     "name": "SilkRoad: Beverage E-Commerce Platform",
-    "desc": "A full-stack CRUD database project.",
+    "desc": "A B2C drink e-commerce platform covering the full flow from listing and selling to delivery for customers, shops and admins, built as the final project for a database systems course.",
     "date": "2026-01",
     "status": "done",
-    "tags": ["WEB", "DB"],
+    "tags": ["WEB"],
     "teamSize": 6,
     "period": "2025/09 ~ 2026/01",
     "screenshotUrl": "/images/projects/silkroad/buy-drink.png",
@@ -40,7 +40,7 @@
   {
     "slug": "absa-wordcloud",
     "name": "ABSA Pipeline: CodePulse User Feedback Sentiment Analysis",
-    "desc": "Extracts sentiment quadruplets from user feedback using both an Aspect-Based Sentiment Analysis pipeline and an LLM, compares their performance, and visualizes the results as word clouds.",
+    "desc": "Extracts sentiment quadruplets from user feedback using both an Aspect-Based Sentiment Analysis pipeline and an LLM, compares their performance, and visualizes the results as word clouds, built as the final project for a natural language processing course.",
     "date": "2026-06",
     "status": "done",
     "tags": ["NLP", "AI", "VIZ"],
@@ -105,7 +105,7 @@
   {
     "slug": "ir-search-system",
     "name": "Interactive Search System",
-    "desc": "An interactive web search system: mark results as relevant or not to refine the query (Rocchio relevance feedback) with suggested expansion terms, auto-cluster results by topic on a scatter plot (k-means / hierarchical clustering), and rank with a hybrid of BM25 and semantic embeddings to find pages that use different words for the same idea.",
+    "desc": "An interactive web search system: mark results as relevant or not to refine the query (Rocchio relevance feedback) with suggested expansion terms, auto-cluster results by topic on a scatter plot (k-means / hierarchical clustering), and rank with a hybrid of BM25 and semantic embeddings to find pages that use different words for the same idea, built as the final project for an information retrieval course.",
     "date": "2026-12",
     "status": "done",
     "tags": ["NLP", "AI", "WEB"],

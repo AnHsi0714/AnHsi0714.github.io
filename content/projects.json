@@ -15,10 +15,10 @@
   {
     "slug": "super-mario",
     "name": "超級瑪利歐",
-    "desc": "復刻超級瑪利歐1985，運用 C++ 實現 OOP 技巧。",
+    "desc": "用 C++ 復刻《超級瑪利歐兄弟》1985 的 1-1 到 1-3 關，物件導向程式設計課程的期末專案。",
     "date": "2025-06",
     "status": "done",
-    "tags": ["GAME", "OOP"],
+    "tags": ["GAME"],
     "teamSize": 2,
     "period": "2025/03 ~ 2025/06",
     "screenshotUrl": "/images/projects/super-mario/gameimg (2).png",
@@ -28,10 +28,10 @@
   {
     "slug": "silkroad",
     "name": "飲品電商平台 SilkRoad",
-    "desc": "前後端 CRUD 資料庫專案。",
+    "desc": "B2C 飲品電商平台，涵蓋顧客、店家、管理員三種角色從上架、銷售到配送的流程，資料庫系統課程的期末專案。",
     "date": "2026-01",
     "status": "done",
-    "tags": ["WEB", "DB"],
+    "tags": ["WEB"],
     "teamSize": 6,
     "period": "2025/09 ~ 2026/01",
     "screenshotUrl": "/images/projects/silkroad/buy-drink.png",
@@ -40,7 +40,7 @@
   {
     "slug": "absa-wordcloud",
     "name": "ABSA Pipeline：CodePulse 使用者回饋情感分析",
-    "desc": "針對使用者回饋，分別以 Aspect-Based Sentiment Analysis 和 LLM 方式抽取四元組比較成效，並將結果以 WordCloud 方式呈現。",
+    "desc": "針對使用者回饋，分別以 Aspect-Based Sentiment Analysis 和 LLM 方式抽取四元組比較成效，並將結果以 WordCloud 方式呈現，自然語言處理課程的期末專案。",
     "date": "2026-06",
     "status": "done",
     "tags": ["NLP", "AI", "VIZ"],
@@ -105,7 +105,7 @@
   {
     "slug": "ir-search-system",
     "name": "互動式搜尋系統 Interactive Search",
-    "desc": "互動式網頁搜尋系統：標記相關與不相關的結果來修正查詢（Rocchio 相關回饋）並建議擴展詞、將結果依主題自動分群並畫成散佈圖（k-means／階層式分群），以及結合 BM25 與語意向量的混合排序，找得到字面不同但意思相近的文件。",
+    "desc": "互動式網頁搜尋系統：標記相關與不相關的結果來修正查詢（Rocchio 相關回饋）並建議擴展詞、將結果依主題自動分群並畫成散佈圖（k-means／階層式分群），以及結合 BM25 與語意向量的混合排序，找得到字面不同但意思相近的文件，資訊檢索課程的期末專案。",
     "date": "2026-12",
     "status": "done",
     "tags": ["NLP", "AI", "WEB"],

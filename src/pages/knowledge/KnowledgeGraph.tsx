@@ -25,6 +25,11 @@ const SPRING_STRENGTH = 0.02;
 const ANCHOR_PULL = 0.01;
 const DAMPING = 0.85;
 const JITTER = 2.2;
+// 子領域錨點離分類錨點的距離：大分類（BIZ、WEB）展開後，同一個子領域的節點被拉向
+// 分類錨點旁邊的子領域點，聚成幾個小叢，不會整個分類擠成一團
+const SUB_ANCHOR_OFFSET = 2.6;
+// 子領域節點的錨點拉力比一般節點強，只靠原本的拉力，同叢節點會被互斥力推散，看不出叢
+const SUB_ANCHOR_PULL = 0.03;
 
 const CATEGORY_COLORS: Record<string, string> = {
   ALGO: "#6366f1",
@@ -36,6 +41,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   DA: "#06b6d4",
   HCI: "#a855f7",
   PSY: "#eab308",
+  BIZ: "#be123c",
 };
 const FALLBACK_COLOR = "#9ca3af";
 
@@ -74,6 +80,7 @@ interface VisualNode {
   category: string;
   kind: "category" | "knowledge";
   slug?: string;
+  subcategory?: string;
 }
 
 interface GraphEdge {
@@ -128,10 +135,29 @@ function computeLayout3D(
     };
   });
 
+  const subAnchor: Record<string, Point3> = {};
+  categories.forEach((cat) => {
+    const subs = Array.from(
+      new Set(nodes.filter((n) => n.category === cat && n.subcategory).map((n) => n.subcategory)),
+    ).sort();
+    subs.forEach((sub, i) => {
+      const dir = fibonacciSpherePoint(i, subs.length);
+      const base = categoryAnchor[cat];
+      subAnchor[`${cat}/${sub}`] = {
+        x: base.x + dir.x * SUB_ANCHOR_OFFSET,
+        y: base.y + dir.y * SUB_ANCHOR_OFFSET,
+        z: base.z + dir.z * SUB_ANCHOR_OFFSET,
+      };
+    });
+  });
+  const subAnchorOf = (n: VisualNode): Point3 | undefined =>
+    n.subcategory ? subAnchor[`${n.category}/${n.subcategory}`] : undefined;
+  const anchorOf = (n: VisualNode): Point3 => subAnchorOf(n) ?? categoryAnchor[n.category];
+
   const pos: Record<string, Point3> = {};
   const vel: Record<string, Point3> = {};
   nodes.forEach((n) => {
-    const anchor = categoryAnchor[n.category];
+    const anchor = anchorOf(n);
     pos[n.id] = seed[n.id]
       ? { ...seed[n.id] }
       : {
@@ -189,10 +215,11 @@ function computeLayout3D(
     });
 
     nodes.forEach((n) => {
-      const anchor = categoryAnchor[n.category];
-      force[n.id].x += (anchor.x - pos[n.id].x) * ANCHOR_PULL;
-      force[n.id].y += (anchor.y - pos[n.id].y) * ANCHOR_PULL;
-      force[n.id].z += (anchor.z - pos[n.id].z) * ANCHOR_PULL;
+      const anchor = anchorOf(n);
+      const pull = subAnchorOf(n) ? SUB_ANCHOR_PULL : ANCHOR_PULL;
+      force[n.id].x += (anchor.x - pos[n.id].x) * pull;
+      force[n.id].y += (anchor.y - pos[n.id].y) * pull;
+      force[n.id].z += (anchor.z - pos[n.id].z) * pull;
     });
 
     nodes.forEach((n) => {
@@ -396,14 +423,33 @@ function EdgeLine({ edge, positions, isActive, isDimmed, color, activeColor }: E
   );
 }
 
+type Vec3 = [number, number, number];
+
+// 從圖譜點進知識點再返回時，這個元件會重新掛載，state 全部歸零：分類收回去、
+// 物理模擬重跑成不同的版面、視角回到預設。所以把這些存在 module scope，
+// 回來時還原成離開前的樣子；跟列表的篩選記憶（lib/listReturn.ts）一樣，重新整理才重置。
+const savedView: {
+  expandedCategories: Set<string>;
+  seedPositions: Record<string, Point3>;
+  layout: { key: string; positions: Record<string, Point3> } | null;
+  camera: { position: Vec3; target: Vec3 } | null;
+} = { expandedCategories: new Set(), seedPositions: {}, layout: null, camera: null };
+
 export default function KnowledgeGraph() {
   const { t } = useTranslation();
   useDocumentTitle(`${t.knowledge.graphViewTitle} · Cheng An Hsi`, t.knowledge.graphViewSubtitle);
   const navigate = useNavigate();
   const allNodes = usePublishedKnowledgeNodes();
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
-  const positionsRef = useRef<Record<string, Point3>>({});
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
+    () => new Set(savedView.expandedCategories),
+  );
+  const positionsRef = useRef<Record<string, Point3>>(savedView.seedPositions);
+  // 只在掛載時讀一次：之後每次 render 傳同一個參照，OrbitControls 才不會在 hover 等
+  // 重新 render 時把使用者拖過的視角重設回去
+  const [initialCamera] = useState<{ position: Vec3; target: Vec3 }>(
+    () => savedView.camera ?? { position: [0, 0, ANCHOR_RADIUS * 2.6], target: [0, 0, 0] },
+  );
   const edgeColor = useCssColor("--color-border", "#cecece");
   const activeEdgeColor = useCssColor("--color-primary", "#2f4f4f");
 
@@ -412,6 +458,7 @@ export default function KnowledgeGraph() {
       const next = new Set(prev);
       if (next.has(category)) next.delete(category);
       else next.add(category);
+      savedView.expandedCategories = next;
       return next;
     });
   };
@@ -460,7 +507,14 @@ export default function KnowledgeGraph() {
     byCategory.forEach((members, category) => {
       if (expandedCategories.has(category)) {
         members.forEach((m) =>
-          result.push({ id: m.slug, label: m.term, category, kind: "knowledge", slug: m.slug }),
+          result.push({
+            id: m.slug,
+            label: m.term,
+            category,
+            kind: "knowledge",
+            slug: m.slug,
+            subcategory: m.subcategory,
+          }),
         );
       } else {
         result.push({
@@ -500,13 +554,66 @@ export default function KnowledgeGraph() {
   // visibleEdges 物件參照，避免切換語言時 usePublishedKnowledgeNodes() 換新物件參照
   // 就觸發重新跑物理模擬
   const positions = useMemo(
-    () => computeLayout3D(visibleNodes, visibleEdges, positionsRef.current),
+    () =>
+      savedView.layout?.key === layoutKey
+        ? savedView.layout.positions
+        : computeLayout3D(visibleNodes, visibleEdges, positionsRef.current),
     [layoutKey],
   );
 
   useEffect(() => {
     positionsRef.current = { ...positionsRef.current, ...positions };
+    savedView.seedPositions = positionsRef.current;
+    savedView.layout = { key: layoutKey, positions };
   }, [positions]);
+
+  // 全螢幕：圖譜區塊改成蓋滿視窗的 fixed 疊層，瀏覽器支援時再把整頁（html）切成全螢幕。
+  // 不對圖譜元素本身 requestFullscreen，是因為分類 chip 的 Tooltip 是 portal 到 body，
+  // 元素全螢幕時 body 底下的東西都看不到；iPhone Safari 沒有 Fullscreen API，也還有疊層可用。
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  const enterFullscreen = () => {
+    setIsFullscreen(true);
+    if (!document.fullscreenEnabled) return;
+    document.documentElement.requestFullscreen().catch((error: unknown) => {
+      console.error("Knowledge graph: browser fullscreen failed, keeping the overlay only", error);
+    });
+  };
+
+  const exitFullscreen = () => {
+    setIsFullscreen(false);
+    if (!document.fullscreenElement) return;
+    document.exitFullscreen().catch((error: unknown) => {
+      console.error("Knowledge graph: failed to exit browser fullscreen", error);
+    });
+  };
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    // 瀏覽器全螢幕被 Esc 或系統手勢關掉時，疊層也跟著收起
+    const onFullscreenChange = () => {
+      if (!document.fullscreenElement) setIsFullscreen(false);
+    };
+    // 沒有 Fullscreen API（只有疊層）時，Esc 由這裡處理
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") exitFullscreen();
+    };
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+      document.removeEventListener("keydown", onKeyDown);
+      // 全螢幕中點節點跳到詳細頁時元件會卸載，瀏覽器全螢幕要一起結束
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch((error: unknown) => {
+          console.error("Knowledge graph: failed to exit browser fullscreen", error);
+        });
+      }
+    };
+  }, [isFullscreen]);
 
   const neighborIds = useMemo(() => {
     if (!activeId) return null;
@@ -556,70 +663,114 @@ export default function KnowledgeGraph() {
         ))}
       </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {categoriesWithCount.map(({ category, count }) => (
-          <CategoryTooltip key={category} category={category}>
-            <Chip
-              clickable
-              selected={expandedCategories.has(category)}
-              onClick={() => toggleCategory(category)}
-              className="inline-flex items-center gap-1.5"
+      <div className={isFullscreen ? styles.stageFullscreen : undefined}>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {categoriesWithCount.map(({ category, count }) => (
+            <CategoryTooltip key={category} category={category}>
+              <Chip
+                clickable
+                selected={expandedCategories.has(category)}
+                onClick={() => toggleCategory(category)}
+                className="inline-flex items-center gap-1.5"
+              >
+                <span
+                  className={styles.legendDot}
+                  style={{ "--node-color": CATEGORY_COLORS[category] ?? FALLBACK_COLOR } as NodeColorStyle}
+                />
+                {category} ({count})
+              </Chip>
+            </CategoryTooltip>
+          ))}
+        </div>
+
+        <div className={styles.canvas}>
+          <button
+            type="button"
+            className={styles.fullscreenButton}
+            onClick={isFullscreen ? exitFullscreen : enterFullscreen}
+            aria-label={isFullscreen ? t.knowledge.graphExitFullscreen : t.knowledge.graphFullscreen}
+            title={isFullscreen ? t.knowledge.graphExitFullscreen : t.knowledge.graphFullscreen}
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <span
-                className={styles.legendDot}
-                style={{ "--node-color": CATEGORY_COLORS[category] ?? FALLBACK_COLOR } as NodeColorStyle}
-              />
-              {category} ({count})
-            </Chip>
-          </CategoryTooltip>
-        ))}
-      </div>
+              {isFullscreen ? (
+                // 四角往內收
+                <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" />
+              ) : (
+                // 四角往外張
+                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+              )}
+            </svg>
+          </button>
+          <Canvas
+            camera={{ position: initialCamera.position, fov: 50 }}
+            gl={{ alpha: true }}
+            // drei 的 <Html> 標籤自帶超大 z-index，不隔離的話會蓋住右上角的全螢幕按鈕
+            style={{ isolation: "isolate" }}
+          >
+            {visibleEdges.map((edge) => {
+              const isActive = activeId != null && (edge.a === activeId || edge.b === activeId);
+              const isDimmed = activeId != null && !isActive;
+              return (
+                <EdgeLine
+                  key={`${edge.a}-${edge.b}`}
+                  edge={edge}
+                  positions={positions}
+                  isActive={isActive}
+                  isDimmed={isDimmed}
+                  color={edgeColor}
+                  activeColor={activeEdgeColor}
+                />
+              );
+            })}
 
-      <div className={styles.canvas}>
-        <Canvas camera={{ position: [0, 0, ANCHOR_RADIUS * 2.6], fov: 50 }} gl={{ alpha: true }}>
-          {visibleEdges.map((edge) => {
-            const isActive = activeId != null && (edge.a === activeId || edge.b === activeId);
-            const isDimmed = activeId != null && !isActive;
-            return (
-              <EdgeLine
-                key={`${edge.a}-${edge.b}`}
-                edge={edge}
-                positions={positions}
-                isActive={isActive}
-                isDimmed={isDimmed}
-                color={edgeColor}
-                activeColor={activeEdgeColor}
-              />
-            );
-          })}
+            {visibleNodes.map((node) => {
+              const p = positions[node.id];
+              if (!p) return null;
+              const isDimmed = neighborIds != null && !neighborIds.has(node.id);
+              const isActive = activeId === node.id;
+              return (
+                <GraphNode
+                  key={node.id}
+                  node={node}
+                  position={p}
+                  isActive={isActive}
+                  isDimmed={isDimmed}
+                  onHoverStart={() => setActiveId(node.id)}
+                  onHoverEnd={() => setActiveId(null)}
+                  onToggleCategory={toggleCategory}
+                  onNavigate={(slug) => navigate(`/knowledge/${slug}`)}
+                />
+              );
+            })}
 
-          {visibleNodes.map((node) => {
-            const p = positions[node.id];
-            if (!p) return null;
-            const isDimmed = neighborIds != null && !neighborIds.has(node.id);
-            const isActive = activeId === node.id;
-            return (
-              <GraphNode
-                key={node.id}
-                node={node}
-                position={p}
-                isActive={isActive}
-                isDimmed={isDimmed}
-                onHoverStart={() => setActiveId(node.id)}
-                onHoverEnd={() => setActiveId(null)}
-                onToggleCategory={toggleCategory}
-                onNavigate={(slug) => navigate(`/knowledge/${slug}`)}
-              />
-            );
-          })}
-
-          <OrbitControls
-            enableDamping
-            dampingFactor={0.15}
-            minDistance={ANCHOR_RADIUS * 1.1}
-            maxDistance={ANCHOR_RADIUS * 5}
-          />
-        </Canvas>
+            <OrbitControls
+              enableDamping
+              dampingFactor={0.15}
+              minDistance={ANCHOR_RADIUS * 1.1}
+              // 節點越來越多，展開幾個大分類後整張圖會超出 5 倍半徑能看到的範圍
+              maxDistance={ANCHOR_RADIUS * 9}
+              target={initialCamera.target}
+              onChange={(event) => {
+                if (!event) return;
+                const { object, target } = event.target;
+                savedView.camera = {
+                  position: [object.position.x, object.position.y, object.position.z],
+                  target: [target.x, target.y, target.z],
+                };
+              }}
+            />
+          </Canvas>
+        </div>
       </div>
     </section>
   );

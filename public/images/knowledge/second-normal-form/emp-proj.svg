@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 561 334" width="561" height="334" role="img" aria-label="EMP_PROJ partial dependencies and its 2NF decomposition">
+<rect x="0.5" y="0.5" width="560" height="333" rx="10" fill="#ffffff" stroke="#d4d4d4"/>
+<g transform="translate(24,24)">
+<text x="0" y="21" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">EMP_PROJ</text>
+<rect x="88" y="0" width="47.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="111.9" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ssn</text>
+<line x1="98" y1="25" x2="125.80000000000001" y2="25" stroke="#171717" stroke-width="1.2"/>
+<rect x="135.8" y="0" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="176.9" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Pnumber</text>
+<line x1="145.8" y1="25" x2="208" y2="25" stroke="#171717" stroke-width="1.2"/>
+<rect x="218" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="250.5" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Hours</text>
+<rect x="283" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="315.5" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ename</text>
+<rect x="348" y="0" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="380.5" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Pname</text>
+<rect x="413" y="0" width="99.39999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="462.7" y="21" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Plocation</text>
+<line x1="101.9" y1="48" x2="240.5" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="101.9" y1="32" x2="101.9" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="166.9" y1="32" x2="166.9" y2="48" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="240.5" y1="48" x2="240.5" y2="39" stroke="#6b7280" stroke-width="1.6"/>
+<polygon points="236,40 245,40 240.5,33" fill="#6b7280"/>
+<text x="95.9" y="52" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#6b7280">FD1</text>
+<line x1="111.9" y1="64" x2="315.5" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="111.9" y1="32" x2="111.9" y2="64" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="315.5" y1="64" x2="315.5" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="311,40 320,40 315.5,33" fill="#dc2626"/>
+<text x="105.9" y="68" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#dc2626">FD2</text>
+<line x1="186.9" y1="80" x2="472.7" y2="80" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="186.9" y1="32" x2="186.9" y2="80" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="390.5" y1="80" x2="390.5" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="386,40 395,40 390.5,33" fill="#dc2626"/>
+<line x1="472.7" y1="80" x2="472.7" y2="39" stroke="#dc2626" stroke-width="1.6"/>
+<polygon points="468.2,40 477.2,40 472.7,33" fill="#dc2626"/>
+<text x="180.9" y="84" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#dc2626">FD3</text>
+<line x1="200" y1="110" x2="200" y2="138" stroke="#2f4f4f" stroke-width="2"/><polygon points="193,136 207,136 200,146" fill="#2f4f4f"/>
+<text x="0" y="183" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">EP1</text>
+<rect x="43" y="162" width="47.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="66.9" y="183" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ssn</text>
+<line x1="53" y1="187" x2="80.8" y2="187" stroke="#171717" stroke-width="1.2"/>
+<rect x="90.8" y="162" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="131.89999999999998" y="183" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Pnumber</text>
+<line x1="100.8" y1="187" x2="163" y2="187" stroke="#171717" stroke-width="1.2"/>
+<rect x="173" y="162" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="205.5" y="183" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Hours</text>
+<text x="0" y="229" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">EP2</text>
+<rect x="43" y="208" width="47.8" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="66.9" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ssn</text>
+<line x1="53" y1="233" x2="80.8" y2="233" stroke="#171717" stroke-width="1.2"/>
+<rect x="90.8" y="208" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="123.3" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Ename</text>
+<text x="0" y="275" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#171717">EP3</text>
+<rect x="43" y="254" width="82.19999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="84.1" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Pnumber</text>
+<line x1="53" y1="279" x2="115.19999999999999" y2="279" stroke="#171717" stroke-width="1.2"/>
+<rect x="125.19999999999999" y="254" width="65" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="157.7" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Pname</text>
+<rect x="190.2" y="254" width="99.39999999999999" height="32" fill="#f5f5f5" stroke="#d4d4d4"/>
+<text x="239.89999999999998" y="275" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#171717">Plocation</text>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+[
+  { "from": "bat", "to": "prism", "type": "fork" },
+  { "from": "TRI", "to": "TRII", "type": "fork" },
+  { "from": "ocean_city", "to": "ocean_city_v2", "type": "fork" },
+  { "from": "Chromatic_Cycle", "to": "Chromatic_Cycle_v2", "type": "fork" },
+  { "from": "Chromatic_Cycle_v2", "to": "Chromatic_Cycle_v3", "type": "fork" },
+  { "from": "GhostWalls", "to": "GhostTrail", "type": "concept" },
+  { "from": "InvisibleWarTime", "to": "InvisibleWarStalemate", "type": "fork" },
+  { "from": "InvisibleWarStalemate", "to": "InvisibleWarContention", "type": "fork" },
+  { "from": "InvisibleWarContention", "to": "InvisibleWarBattlefield", "type": "fork" },
+  { "from": "InvisibleWarBattlefield", "to": "InvisibleWarConflict", "type": "fork" }
+]

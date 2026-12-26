@@ -7,6 +7,7 @@ import Input from "../../components/Input";
 import EmptyState from "../../components/EmptyState";
 import Reveal from "../../components/Reveal";
 import TextLink from "../../components/TextLink";
+import KnowledgeCategoryChips from "./KnowledgeCategoryChips";
 import { usePublishedKnowledgeNodes } from "../../lib/knowledge";
 import { useTranslation } from "../../i18n/useTranslation";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
@@ -19,11 +20,21 @@ export default function Knowledge() {
 
   const query = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "";
+  const subcategory = searchParams.get("sub") ?? "";
 
   const allCategories = useMemo(
     () => Array.from(new Set(nodes.map((node) => node.category))).sort(),
     [nodes],
   );
+
+  // 只列出目前主分類底下真的有節點的子領域，順序照 strings.ts 的登記順序
+  const subcategories = useMemo(() => {
+    if (!category) return [];
+    const present = new Set(
+      nodes.filter((node) => node.category === category).map((node) => node.subcategory),
+    );
+    return Object.keys(t.knowledge.subcategoryNames).filter((sub) => present.has(sub));
+  }, [nodes, category, t]);
 
   const filteredNodes = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -36,13 +47,19 @@ export default function Knowledge() {
         ) {
           return false;
         }
-        if (category && node.category !== category) return false;
+        if (category && node.category !== category && !node.alsoIn?.includes(category)) {
+          return false;
+        }
+        // alsoIn 帶進來的節點不屬於這個分類的任何子領域，選了子領域就不顯示
+        if (subcategory && (node.category !== category || node.subcategory !== subcategory)) {
+          return false;
+        }
         return true;
       })
       .sort((a, b) => a.term.localeCompare(b.term));
-  }, [nodes, query, category]);
+  }, [nodes, query, category, subcategory]);
 
-  function updateParams(next: { q?: string; category?: string }) {
+  function updateParams(next: { q?: string; category?: string; sub?: string }) {
     const params = new URLSearchParams(searchParams);
     if (next.q !== undefined) {
       if (next.q) params.set("q", next.q);
@@ -51,8 +68,16 @@ export default function Knowledge() {
     if (next.category !== undefined) {
       if (next.category) params.set("category", next.category);
       else params.delete("category");
+      // 子領域只在原本的主分類底下有意義，換主分類就清掉
+      params.delete("sub");
     }
-    setSearchParams(params, { replace: true });
+    if (next.sub !== undefined) {
+      if (next.sub) params.set("sub", next.sub);
+      else params.delete("sub");
+    }
+    // 搜尋框的值直接讀網址參數；router 預設把網址更新包在 startTransition 裡延後 render，
+    // 輸入框會先被改回舊值，打斷注音等輸入法的組字。flushSync 讓這次更新同步完成。
+    setSearchParams(params, { replace: true, flushSync: true });
   }
 
   return (
@@ -94,6 +119,30 @@ export default function Knowledge() {
             </CategoryTooltip>
           ))}
         </div>
+
+        {subcategories.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <Chip
+              clickable
+              size="sm"
+              selected={subcategory === ""}
+              onClick={() => updateParams({ sub: "" })}
+            >
+              {t.knowledge.allSubcategories}
+            </Chip>
+            {subcategories.map((sub) => (
+              <Chip
+                key={sub}
+                clickable
+                size="sm"
+                selected={subcategory === sub}
+                onClick={() => updateParams({ sub: subcategory === sub ? "" : sub })}
+              >
+                {t.knowledge.subcategoryNames[sub]}
+              </Chip>
+            ))}
+          </div>
+        )}
       </div>
 
       {filteredNodes.length === 0 ? (
@@ -109,11 +158,9 @@ export default function Knowledge() {
             <Reveal key={node.slug} delay={Math.min(index, 5) * 60} className="h-full">
               <Link to={`/knowledge/${node.slug}`} className="block h-full">
                 <Card hoverable className="h-full">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2">
                     <p className="font-semibold">{node.term}</p>
-                    <CategoryTooltip category={node.category}>
-                      <Chip size="sm">{node.category}</Chip>
-                    </CategoryTooltip>
+                    <KnowledgeCategoryChips node={node} size="sm" className="shrink-0" />
                   </div>
                   <p className="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">
                     {node.definition}

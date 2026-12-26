@@ -48,6 +48,7 @@
       "ir-search-system": "Semantic retrieval ranks documents by the cosine similarity between the query's and each document's sentence embedding; re-ranking after relevance feedback also uses cosine similarity, on TF-IDF vectors."
     },
     "category": "ALGO",
+    "alsoIn": ["NLP"],
     "status": "published",
     "relatedProjects": ["code-pulse", "absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
@@ -142,6 +143,7 @@
       "ir-search-system": "Result clustering offers both k-means and hierarchical clustering, the latter built on scipy's linkage (average linkage) and fcluster; for mercury it finds 3 clusters (silhouette 0.29), a lower silhouette than k-means but slightly more stable (ARI) when 20% of documents are randomly removed and re-clustered."
     },
     "category": "ALGO",
+    "alsoIn": ["DA"],
     "status": "published",
     "relatedProjects": ["absa-wordcloud", "ir-search-system"],
     "relatedArticles": [],
@@ -155,6 +157,7 @@
     "definition": "Business-to-Consumer: a trading model where a business sells goods or services directly to end consumers, with no intermediary wholesaler in between.",
     "application": "SilkRoad is a textbook B2C platform: beverage shops list products on the platform, customers order directly, and the entire transaction happens online.",
     "category": "DB",
+    "alsoIn": ["BIZ"],
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
@@ -168,7 +171,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "related" }
+    ]
   },
   "crud": {
     "term": "CRUD",
@@ -188,6 +194,7 @@
     "definition": "Loading a resource before the user actually needs it, for example loading a page as soon as the user hovers over its link. Since the request might go to waste, this is generally only suitable for Safe methods that produce no side effects.",
     "application": "The HTTP Methods note uses Prefetch to explain why only Safe methods like GET can be safely prefetched by the browser: calling a non-Safe method ahead of time could trigger an unintended change, such as an accidental delete or charge.",
     "category": "WEB",
+    "subcategory": "http",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -198,6 +205,7 @@
     "definition": "An HTTP method property: calling it does not change the state of any Resource on the server. It's a pure read with no side effects beyond logging.",
     "application": "The HTTP Methods note uses Safe to determine which methods can be cached by intermediaries like a Proxy or CDN, and even prefetched by the browser: only a method guaranteed to have no side effects can safely be called before the user actually triggers it.",
     "category": "WEB",
+    "subcategory": "http",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -213,6 +221,7 @@
     "definition": "An HTTP method property: calling it once or many times leaves the Resource in the same final state. That's a separate question from side effects, e.g. a repeated call might return a different status code the second time, even though the resource's final state doesn't change.",
     "application": "The HTTP Methods note uses idempotency to decide whether a timed-out request can be safely retried: PUT and DELETE are idempotent and safe to retry, while POST usually isn't, since retrying it can create a duplicate record.",
     "category": "WEB",
+    "subcategory": "http",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -223,6 +232,7 @@
     "definition": "A server placed between the Client and the real Server that forwards and filters requests on the client's behalf, such as the gateway server that manages all outbound connections on a corporate network.",
     "application": "The HTTP Methods note points out that because Safe methods are guaranteed to have no side effects, a Proxy sitting in between can safely cache their responses instead of forwarding every request all the way to the origin server.",
     "category": "WEB",
+    "subcategory": "http",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -236,6 +246,7 @@
     "definition": "A network that copies and caches data onto nodes physically closer to end users, making reads faster and saving bandwidth, e.g. Cloudflare.",
     "application": "The HTTP Methods note uses CDN as a concrete example of caching Safe methods: because GET-type requests never change data, a CDN can safely store the response and serve it directly to users without hitting the origin server every time.",
     "category": "WEB",
+    "subcategory": "http",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -249,6 +260,7 @@
     "definition": "A full-stack web framework written in Ruby that favors \"Convention over Configuration\": as long as you follow its file structure and naming conventions, a lot of boilerplate for routing and database operations is generated automatically instead of being configured by hand in every project.",
     "application": "The HTTP Methods note uses Rails' RESTful routing as a concrete example of how Rails maps HTTP method semantics (not just CRUD) onto fixed-name controller actions.",
     "category": "WEB",
+    "subcategory": "backend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -259,6 +271,7 @@
     "definition": "With a single `resources :xxx` declaration, Rails auto-generates a standard set of routes following the HTTP-method-plus-path convention, mapping each one to a fixed controller action name (index/show/create/update/destroy), instead of requiring every route to be written by hand.",
     "application": "The HTTP Methods note uses this to show that Rails isn't simply mapping HTTP methods onto CRUD; it's leveraging HTTP's own Resource semantics (GET reads, POST creates, PUT fully sets, PATCH partially modifies, DELETE removes) to build a consistent REST API structure.",
     "category": "WEB",
+    "subcategory": "backend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["http-methods"],
@@ -275,7 +288,10 @@
     "status": "published",
     "relatedProjects": ["silkroad"],
     "relatedArticles": [],
-    "relatedNodes": [{ "slug": "er-model", "type": "prerequisite" }]
+    "relatedNodes": [
+      { "slug": "er-model", "type": "prerequisite" },
+      { "slug": "update-anomaly", "type": "related" }
+    ]
   },
   "er-model": {
     "term": "ER Model (Entity-Relationship Model)",
@@ -305,6 +321,8 @@
     "definition": "A security mechanism in databases (like PostgreSQL) that sets visibility or write conditions at the level of individual rows, below the table level: different roles querying the same table may see only the rows that match their conditions.",
     "application": "The personal website's Supabase tables use RLS so the anonymous role can only read friend creations where is_visible = true; the invite_codes table has no RLS policy open to the anonymous role at all: codes can only be redeemed indirectly through an RPC, preventing them from being queried and leaked directly.",
     "category": "WEB",
+    "subcategory": "backend",
+    "alsoIn": ["DB"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -315,6 +333,8 @@
     "definition": "A database function execution mode where the function runs with the privileges of its creator rather than its caller, letting lower-privileged callers perform operations they otherwise couldn't, but only within the logic written inside that function.",
     "application": "The personal website's invite-code redemption and re-editing flows are both written as security definer RPC functions, letting an anonymous user with no table write permissions at all complete the combined \"validate invite code + write friend creation\" action, while being restricted to only what the function allows, with no ability to write arbitrary data elsewhere.",
     "category": "WEB",
+    "subcategory": "backend",
+    "alsoIn": ["DB"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -330,6 +350,7 @@
       "rxjs-flattening-operators": "RxJS runs into the same kind of problem: when the same action fires repeatedly and sends out several async requests, not flattening them with the right operator can let an older request come back after a newer one, leaving the screen showing a stale result."
     },
     "category": "WEB",
+    "subcategory": "backend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -343,6 +364,7 @@
     "definition": "A built-in browser API for detecting whether an element has entered (or left) a given viewport, without manually computing element coordinates inside a scroll handler.",
     "application": "The 3D creature cards on the friends' creation wall use IntersectionObserver to detect whether a card has scrolled into view: only then does it mount a live-rendered Three.js scene, unmounting back to a static placeholder once it scrolls out, so too many WebGL contexts never exist at once and drag down performance.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -353,6 +375,7 @@
     "definition": "A 3D-rendering technique that merges a large number of shapes that share geometry (differing only in position or color) into a single draw call, instead of issuing one draw call per object; it dramatically cuts the rendering overhead of large numbers of repeated geometries.",
     "application": "The 3D creature-painting feature splits an entire creature into hundreds of cubes and merges them into a single instanced render using React Three Fiber's <Instances>; since limit only allocates the buffer size at mount time and doesn't react to later changes, it must be given a sufficiently large fixed upper bound while range dynamically controls how many are actually shown; otherwise, a change in cube count can exceed buffer capacity and fail to render.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -426,13 +449,14 @@
   },
   "thematic-coding": {
     "term": "Coding & Theme",
-    "definition": "In qualitative research, a code is a label a researcher attaches to a segment of data (an interview transcript, a screenshot) to capture something noteworthy about it; codes that share similar meaning are then grouped and abstracted into a higher-level, more abstract theme. \"Tagging\" and \"coding\" are the same act, not two sequential steps where tags get sorted into codes afterward.",
+    "definition": "In qualitative research, a code is a label a researcher attaches to a segment of data (an interview transcript, a screenshot) to capture something noteworthy about it; codes that share similar meaning are then grouped and abstracted into a higher-level, more abstract theme.\n\n\"Tagging\" and \"coding\" are the same act, not two sequential steps where tags get sorted into codes afterward.",
     "application": {
       "snappi-personal-data-stickers": "In the SnapPI study, the first author coded 21 participants' interview transcripts and returned Snap screenshots, tagging meaning units such as \"quantifying feelings that are hard to put into words\" or \"sharing different stickers depending on friend type\"; the team then met regularly to group related codes, converging on 9 codes and 3 core themes.",
       "3cpes-concrete-programming-environments": "The authors did a thematic analysis of the workshop recordings, tagging meaning units from the five teachers' comments, teaching difficulties, attitudes toward concretizing abstract concepts, views on CT Chef's usability and feasibility, then grouping them into recurring themes that informed further design changes to 3CPEs and CT Chef.",
       "seechart-accessible-visualization": "The SeeChart study first used open coding to tag meaning units in the interview transcripts and notes, then grouped them into themes such as uninformative alt text, the heavy load of sonification, and hard-to-track data tables, from which it derived five design principles."
     },
     "category": "DA",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [
@@ -449,9 +473,10 @@
   },
   "reflexive-thematic-analysis": {
     "term": "Reflexive Thematic Analysis",
-    "definition": "A qualitative analysis approach from Braun & Clarke: codes and themes are meaning the researcher subjectively constructs through interpretation, so a different team analyzing the same data may reach different results. That's a natural expression of subjectivity, not an error. Team discussion aims to deepen interpretation, not to compute inter-rater reliability across independent coders the way some other approaches do.",
+    "definition": "A qualitative analysis approach from Braun & Clarke: codes and themes are meaning the researcher subjectively constructs through interpretation, so a different team analyzing the same data may reach different results. That's a natural expression of subjectivity, not an error.\n\nTeam discussion aims to deepen interpretation, not to compute inter-rater reliability across independent coders the way some other approaches do.",
     "application": "The SnapPI study used reflexive thematic analysis: the first author did the initial coding, and the research team met regularly to revise and consolidate themes, a discussion aimed at deepening interpretation, not at verifying agreement between multiple coders.",
     "category": "DA",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["snappi-personal-data-stickers"],
@@ -466,10 +491,11 @@
     "definition": "A short-lived spike in a particular kind of content on a social platform, often driven by a recurring or one-off community activity (e.g., a weekly sketching challenge). If data collection happens to land during one of these spikes, the resulting sample can end up skewed toward that specific short-term phenomenon rather than reflecting the domain's typical, longer-term content.",
     "application": "When collecting TikTok videos, the team spread their 10-day collection window across five separate dates rather than pulling everything from a single day or week: this let them still capture activities people might complete within a week (like a half-marathon training cycle), while avoiding the risk of the sample being skewed by a community's recurring weekly challenge, a micro-trend inflating the sample.",
     "category": "RES",
+    "alsoIn": ["BIZ"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["short-form-video-activity-sharing"],
-    "relatedNodes": []
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
   },
   "quantitative-data": {
     "term": "Quantitative Data",
@@ -566,7 +592,10 @@
       "3cpes-concrete-programming-environments",
       "seechart-accessible-visualization"
     ],
-    "relatedNodes": [{ "slug": "thematic-coding", "type": "related" }]
+    "relatedNodes": [
+      { "slug": "thematic-coding", "type": "related" },
+      { "slug": "in-depth-interview", "type": "related" }
+    ]
   },
   "snowball-sampling": {
     "term": "Snowball Sampling",
@@ -612,6 +641,7 @@
     "definition": "Organizing concepts as nodes and the relationships between them as edges into an interconnected, queryable network of knowledge, so that knowledge isn't just a set of isolated records but something that can cross-reference itself and support reasoning and exploration.",
     "application": "This website's Knowledge section is itself a small hands-on attempt at this: each technical concept is a node, nodes are connected by prerequisite/related/applies-to/contrasts-with relationships, and each node links back to the projects and articles that reference it. It's still small in scale and manually curated (there's no automated entity/relation extraction or graph visualization yet), but it's my first hands-on implementation of this specific interest.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": ["personal-website"],
     "relatedArticles": [],
@@ -758,6 +788,7 @@
     "definition": "A reactive programming library for JavaScript built around the Observable: async events (user interactions, HTTP responses, timers) are wrapped as streams that emit values over time, and operators compose and transform those streams instead of scattering callbacks or ad hoc async/await logic.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, async events and API calls ran heavily through RxJS: user interactions and HTTP responses were both Observables, and operators like concatMap, switchMap, mergeMap, and exhaustMap decided what should happen when the same action fired again, instead of hand-rolling flags or timers to manage it.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -768,6 +799,7 @@
     "definition": "An RxJS flattening operator: when a new inner Observable arrives, it's queued, and only starts once the previous inner Observable completes, so processing order always matches trigger order.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, concatMap was used for async operations where execution order had to be guaranteed, such as a sequence of requests that had to be sent in order, to keep parallel processing from scrambling that order.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -782,6 +814,7 @@
     "definition": "An RxJS flattening operator: when a new inner Observable arrives, it immediately cancels whatever inner Observable was still in flight, keeping only the result of the most recent trigger.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, switchMap was used for search boxes and filters, situations where a user's next action supersedes their previous intent, so the screen only ever shows the result of the latest action instead of getting overwritten by a stale response.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -797,6 +830,7 @@
     "definition": "An RxJS flattening operator: when a new inner Observable arrives, it runs alongside any still-pending inner Observables in parallel, without cancelling or waiting on each other, with results coming back in whatever order they finish.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, mergeMap was used for async operations that were independent of each other with no ordering requirement, letting multiple requests run at once instead of queuing.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -809,9 +843,10 @@
   },
   "exhaust-map": {
     "term": "exhaustMap",
-    "definition": "An RxJS flattening operator: when a new inner Observable arrives, if the previous inner Observable hasn't completed yet, the new trigger is dropped outright, and only the next trigger after the current one finishes gets accepted. It's the mirror of switchMap: switchMap lets the new one override the old, exhaustMap lets whatever's already running finish and ignores the new one.",
+    "definition": "An RxJS flattening operator: when a new inner Observable arrives, if the previous inner Observable hasn't completed yet, the new trigger is dropped outright, and only the next trigger after the current one finishes gets accepted.\n\nIt's the mirror of switchMap: switchMap lets the new one override the old, exhaustMap lets whatever's already running finish and ignores the new one.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, exhaustMap was used for submit buttons and similar cases where an in-flight operation shouldn't be interrupted or duplicated, preventing a form from being submitted twice if a user clicked again before the first request came back.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -826,6 +861,7 @@
     "definition": "An RxJS operator that only lets the latest value through once a specified amount of time has passed with no new events, used to throttle events that fire rapidly in a short span (like typing). It's a different layer of problem from what concatMap, switchMap, and mergeMap deal with, how to flatten a nested Observable.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, debounceTime was paired with switchMap to handle search-box input: debounceTime filtered out the intermediate keystrokes and only let a request fire once the user paused for a moment, and switchMap then made sure only the latest request's result got used.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -838,6 +874,7 @@
       "rxjs-flattening-operators": "The article's operator cheat sheet uses `users$` as the example: `{ id: 1, name: 'Tom' }` → `map(u => u.name)` → `'Tom'`, used when API data needs converting into the shape the view needs."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -850,6 +887,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: `{ active: true }` passes `filter(u => u.active)` and `{ active: false }` is dropped, used when you only want the values in a stream that match a condition."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -862,6 +900,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: `'Tom'` → `tap(u => console.log(u))` → `'Tom'`, the value is unchanged and the console gets one extra line, used to log or debug without affecting the data."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -875,6 +914,7 @@
       "ngrx-state-management": "The article draws a parallel with how OnPush compares: both compare once and stop if nothing seems to have changed, and both default to === rather than comparing object contents. The difference is that one works in Angular change detection and the other in the data stream itself."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators", "ngrx-state-management"],
@@ -887,6 +927,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: a 500 error → `catchError(() => of([]))` → `[]`, the stream keeps going and emits a default value; the article also shows adding catchError to each forkJoin source so one failing source does not fail the whole forkJoin."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -899,6 +940,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: the first request fails → `retry(2)` → it resends automatically up to 2 times until it succeeds or gives up, used when network requests fail occasionally and you want to retry before showing an error."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -909,6 +951,7 @@
     "definition": "An RxJS combination operator that waits for every Observable passed in to complete, then emits each one's final value at once, commonly used when several API calls need to finish before continuing. The moment any one source errors, the whole thing fails immediately, and results from sources that had already succeeded get discarded too.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, several API calls were originally bundled into one forkJoin to fetch them in parallel. Code review pointed out that forkJoin fails entirely the moment any one source errors, discarding the results of the ones that had already succeeded. It was reworked so each API call caught its own error with catchError and fell back to a default, guaranteeing forkJoin would always complete successfully.",
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -921,6 +964,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: `'dark'` → `'light'` → `take(1)` only gets `'dark'` and then unsubscribes automatically, used for data you only need to subscribe to once."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -933,6 +977,7 @@
       "rxjs-flattening-operators": "In the cheat sheet: a mouse keeps emitting coordinates → `takeUntil(destroy$)` → no new values after the component is destroyed, used to cancel all subscriptions at once when a component is destroyed."
     },
     "category": "WEB",
+    "subcategory": "rxjs",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["rxjs-flattening-operators"],
@@ -943,6 +988,7 @@
     "definition": "A state-management library implementing the Redux pattern for the Angular ecosystem. The core idea is centralizing app state in a single Store: an Action declares that an event happened, a Reducer computes the new state, an Effect handles side effects (like API calls), and a Selector reads state, letting components share data without talking to each other directly.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, several components with no direct parent-child relationship needed to share and stay in sync on the same data (user info, filter state), managed centrally through NgRx's Store instead of each component keeping its own copy in a service, which is prone to falling out of sync.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["ngrx-state-management"],
@@ -956,6 +1002,7 @@
     "definition": "An Angular performance optimization: by default, any event triggers a check of the whole component tree for re-rendering; a component set to OnPush only gets re-checked in a handful of cases, most commonly when an incoming @Input is compared with === and found to be a different reference.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, OnPush was paired with NgRx: because a reducer always returns a new object instead of mutating the existing state, an OnPush component can correctly detect that the data actually changed via reference comparison, and only re-render when it needs to.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["ngrx-state-management"],
@@ -969,6 +1016,7 @@
     "definition": "Angular's built-in reactivity primitive: signal() creates a readable, writable state container, computed() creates a derived value that automatically recomputes when the signals it depends on change, and a template that reads a signal directly re-renders whenever the value changes, no Store, no subscribing to an Observable.",
     "application": "In the Angular codebase from my internship at Sun Bird Software, state that only mattered inside a single component and didn't need to be shared with components outside its parent-child chain (like whether a form section was expanded or collapsed) was handled with Signal instead of being forced into NgRx's Store for consistency, avoiding unnecessary Action/Reducer boilerplate.",
     "category": "WEB",
+    "subcategory": "frontend",
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["ngrx-state-management"],
@@ -1018,7 +1066,7 @@
   },
   "rag": {
     "term": "RAG (Retrieval-Augmented Generation)",
-    "definition": "Before answering, the system uses the user's question to retrieve relevant content from an external source (documents, a knowledge base, the web), then puts the retrieved text together with the question into the prompt for a language model to generate the answer. The model can use private or newer data without retraining, is less likely to make things up, and can cite its sources. For example, a Q&A system first finds the few most relevant passages and has the model answer from them instead of from memory alone; it is often combined with prompt-only approaches like Zero-Shot.",
+    "definition": "Before answering, the system uses the user's question to retrieve relevant content from an external source (documents, a knowledge base, the web), then puts the retrieved text together with the question into the prompt for a language model to generate the answer. The model can use private or newer data without retraining, is less likely to make things up, and can cite its sources.\n\nFor example, a Q&A system first finds the few most relevant passages and has the model answer from them instead of from memory alone; it is often combined with prompt-only approaches like Zero-Shot.",
     "category": "NLP",
     "status": "published",
     "relatedProjects": [],
@@ -1030,7 +1078,7 @@
   },
   "metadata": {
     "term": "Metadata",
-    "definition": "Data about data: not the content itself, but additional information describing what the data is, where it came from, and how it is structured, such as author, creation time, format, size, or what each field means and its unit. With metadata, data becomes easier to search, organize, compare, and reuse. For example, in a phone photo the image is the data, while the capture time, GPS location, and camera model in its EXIF are metadata; the title, author, and ISBN in a library catalog are metadata about a book; and a CSV's column names plus a data dictionary (what each column means and its unit) are metadata about the table.",
+    "definition": "Data about data: not the content itself, but additional information describing what the data is, where it came from, and how it is structured, such as author, creation time, format, size, or what each field means and its unit. With metadata, data becomes easier to search, organize, compare, and reuse.\n\nFor example, in a phone photo the image is the data, while the capture time, GPS location, and camera model in its EXIF are metadata; the title, author, and ISBN in a library catalog are metadata about a book; and a CSV's column names plus a data dictionary (what each column means and its unit) are metadata about the table.",
     "category": "DB",
     "status": "published",
     "relatedProjects": [],
@@ -1071,7 +1119,7 @@
     },
     "break-even-success-rate": {
       "term": "Break-even Success Rate",
-      "definition": "The success rate a risky action needs in order to not lose value. For stealing, let V_success, V_fail, and V_no-steal be the expected runs of the three outcomes; the threshold is p* = (V_no-steal − V_fail) ÷ (V_success − V_fail), and a steal is worth attempting only if the real success rate is above p*.",
+      "definition": "The success rate a risky action needs in order to not lose value.\n\nFor stealing, let V_success, V_fail, and V_no-steal be the expected runs of the three outcomes; the threshold is p* = (V_no-steal − V_fail) ÷ (V_success − V_fail), and a steal is worth attempting only if the real success rate is above p*.",
       "application": "The project computes p* for each batter and situation and compares it with the actual steal success rate. For CPBL 2025 the median p* is 58.5% against an actual success rate of 67.1%.",
       "category": "DA",
       "status": "published",
@@ -1180,6 +1228,7 @@
     "definition": "The first step of qualitative analysis in grounded theory: the researcher reads the data line by line without a predefined category scheme, attaching codes that describe the meaning of each segment so concepts emerge from the data itself; only afterward are similar codes grouped and integrated into higher-level themes.",
     "application": "The SeeChart study applied open coding to the interview transcripts and notes from 15 visually impaired participants, surfacing current pain points such as uninformative alt text, the cognitive load of sonification, and hard-to-track data tables, which then grounded the system's design principles.",
     "category": "DA",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["seechart-accessible-visualization"],
@@ -1191,9 +1240,10 @@
   },
   "cognitive-load": {
     "term": "Cognitive Load",
-    "definition": "The burden placed on working memory while processing information. Sweller's cognitive load theory splits it into three kinds: intrinsic load, from the complexity of the content itself; extraneous load, extra effort caused by poor presentation; and germane load, effort invested in understanding and building knowledge, which benefits learning. Design usually aims to cut extraneous load so limited working memory is left for intrinsic and germane load.",
+    "definition": "The burden placed on working memory while processing information. Sweller's cognitive load theory splits it into three kinds: intrinsic load, from the complexity of the content itself; extraneous load, extra effort caused by poor presentation; and germane load, effort invested in understanding and building knowledge, which benefits learning.\n\nDesign usually aims to cut extraneous load so limited working memory is left for intrinsic and germane load.",
     "application": "Visually impaired interviewees pointed out that sonification forces them to remember pitches to compare values, and long chart descriptions have to be held in mind all the way through; both are extraneous load from presentation. SeeChart therefore lets users control summary length and pause or skip sentence by sentence.",
     "category": "HCI",
+    "alsoIn": ["PSY"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["seechart-accessible-visualization"],
@@ -1218,9 +1268,10 @@
   },
   "within-subject-design": {
     "term": "Within-subjects Design",
-    "definition": "Every participant experiences all experimental conditions, so comparisons are made within the same person across conditions. It removes individual differences and needs fewer participants, but is prone to order effects, which must be handled with techniques such as counterbalancing. The contrast is a between-subject design, where each participant experiences only one condition.",
+    "definition": "Every participant experiences all experimental conditions, so comparisons are made within the same person across conditions. It removes individual differences and needs fewer participants, but is prone to order effects, which must be handled with techniques such as counterbalancing.\n\nThe contrast is a between-subject design, where each participant experiences only one condition.",
     "application": "SeeChart used a 2 × 2 × 2 within-subjects design (chart type × summary type × task type): 14 participants did each of the 8 conditions twice, for 224 trials, letting a study of a small, hard-to-recruit visually impaired population still accumulate enough comparisons.",
     "category": "EVAL",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["seechart-accessible-visualization"],
@@ -1231,6 +1282,7 @@
     "definition": "In a within-subjects design, the order in which conditions appear affects performance on its own, for example participants get better later on (practice effect) or more tired (fatigue effect), making it unclear whether results come from the condition or the order. The usual remedy is counterbalancing.",
     "application": "Each SeeChart participant completed 16 tasks; the authors counterbalanced the conditions so neither template nor human-written summaries happened to land late in the session and benefit from growing familiarity.",
     "category": "EVAL",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["seechart-accessible-visualization"],
@@ -1333,6 +1385,7 @@
     "definition": "A way to order conditions in a within-subjects design: different participants go through the conditions in different orders (e.g. full rotation or a Latin square), so each condition is equally likely to appear early or late, offsetting order effects such as practice and fatigue.",
     "application": "Each SeeChart participant did 2 tasks under each of 8 condition combinations; the authors counterbalanced the order so neither summary type happened to land late in the session and gain from growing familiarity.",
     "category": "EVAL",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": ["seechart-accessible-visualization"],
@@ -1344,8 +1397,9 @@
   },
   "latin-square": {
     "term": "Latin Square",
-    "definition": "An n × n arrangement in which each of n symbols appears exactly once in every row and every column. In experimental design, each row is one group's condition order, so every condition appears exactly once in each position, balancing order effects without running all n! orders. For example, three conditions A, B, and C need only the orders ABC, BCA, and CAB.",
+    "definition": "An n × n arrangement in which each of n symbols appears exactly once in every row and every column. In experimental design, each row is one group's condition order, so every condition appears exactly once in each position, balancing order effects without running all n! orders.\n\nFor example, three conditions A, B, and C need only the orders ABC, BCA, and CAB.",
     "category": "EVAL",
+    "alsoIn": ["RES"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -1358,6 +1412,7 @@
     "term": "Intrinsic Cognitive Load",
     "definition": "Load that comes from the complexity of the content itself, depending on how many elements must be processed at once, how they interact, and the learner's prior knowledge: the same content weighs more on a novice than on an expert. Better presentation can't remove it; it can only be managed by breaking content down and sequencing it gradually.",
     "category": "HCI",
+    "alsoIn": ["PSY"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -1371,6 +1426,7 @@
     "term": "Extraneous Cognitive Load",
     "definition": "Extra load caused by poor presentation or design, unrelated to the content being understood, such as having to cross-reference text and figures placed apart, or being distracted by redundant information. It is the load that interface and instructional design most aim to reduce.",
     "category": "HCI",
+    "alsoIn": ["PSY"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -1382,8 +1438,9 @@
   },
   "germane-cognitive-load": {
     "term": "Germane Cognitive Load",
-    "definition": "Effort invested in understanding content and building and integrating schemas, which benefits learning. Cutting extraneous load frees working memory for this kind of processing. In later versions of cognitive load theory, some argue it is not a separate third load but the working-memory resources devoted to intrinsic load.",
+    "definition": "Effort invested in understanding content and building and integrating schemas, which benefits learning. Cutting extraneous load frees working memory for this kind of processing.\n\nIn later versions of cognitive load theory, some argue it is not a separate third load but the working-memory resources devoted to intrinsic load.",
     "category": "HCI",
+    "alsoIn": ["PSY"],
     "status": "published",
     "relatedProjects": [],
     "relatedArticles": [],
@@ -1434,6 +1491,7 @@
     "definition": "The most basic data structure in a search engine: instead of recording which words each document contains, it records the reverse, which documents each word appears in, how often, and where. A query looks up its words directly to get candidate documents without scanning every page; boolean and phrase queries and TF-IDF/BM25 ranking are all built on it.",
     "application": "The first two assignments built an inverted index from 35,011 WARC web pages, and the final project's TF-IDF/BM25 ranking, relevance feedback, and clustering all draw term frequencies and document vectors from it.",
     "category": "ALGO",
+    "alsoIn": ["NLP"],
     "status": "published",
     "relatedProjects": ["ir-search-system"],
     "relatedArticles": [],
@@ -1444,7 +1502,7 @@
   },
   "tf-idf": {
     "term": "TF-IDF",
-    "definition": "A term weight made of term frequency times inverse document frequency: the more often a word appears in a document, and the rarer it is across the collection, the higher its weight. Documents and queries can both be represented as TF-IDF vectors and ranked by cosine similarity.",
+    "definition": "A term weight made of term frequency times inverse document frequency: the more often a word appears in a document, and the rarer it is across the collection, the higher its weight.\n\nDocuments and queries can both be represented as TF-IDF vectors and ranked by cosine similarity.",
     "application": "TF-IDF was HW2's basic ranking method and is also the document vector used by relevance feedback and clustering: Rocchio rewrites the query on TF-IDF vectors, and clustering length-normalizes the top 100 results' TF-IDF vectors before grouping them.",
     "category": "NLP",
     "status": "published",
@@ -1529,6 +1587,7 @@
     "definition": "Pick a number of clusters k and k initial centers, then repeatedly assign each point to its nearest center and move each center to the mean of its cluster, until assignments stop changing. It is fast and tends to give evenly sized clusters, but k must be chosen up front and results depend on the initial centers.",
     "application": "k-means is implemented from scratch in numpy on the top 100 results' TF-IDF vectors, picking the k from 2–6 with the highest silhouette score; for mercury it finds 6 clusters (silhouette 0.46), separating cars, the planet, and pollution.",
     "category": "ALGO",
+    "alsoIn": ["DA"],
     "status": "published",
     "relatedProjects": ["ir-search-system"],
     "relatedArticles": [],
@@ -1556,6 +1615,7 @@
     "definition": "A dimensionality reduction method: find the few directions along which the data varies most (the principal components) and project the data onto them, reducing dimensions while keeping as much of the variation as possible. It is often used to draw high-dimensional vectors as a 2D or 3D plot.",
     "application": "Document TF-IDF vectors have very many dimensions, so PCA projects them to 2D for a scatter plot: each point is a document, its color is its cluster, and clicking a point opens that document.",
     "category": "ALGO",
+    "alsoIn": ["DA"],
     "status": "published",
     "relatedProjects": ["ir-search-system"],
     "relatedArticles": [],
@@ -1578,7 +1638,7 @@
   },
   "selection-bias": {
     "term": "Selection Bias",
-    "definition": "The sample being analyzed is not drawn at random but filtered in some way (for example, people decide for themselves whether to take part), so it differs systematically from the population you want to draw conclusions about, and the results lean toward the group that got selected. For example, judging product satisfaction only from users who chose to fill in a survey tends to overstate it, because people willing to spend time replying are usually more engaged than typical users.",
+    "definition": "The sample being analyzed is not drawn at random but filtered in some way (for example, people decide for themselves whether to take part), so it differs systematically from the population you want to draw conclusions about, and the results lean toward the group that got selected.\n\nFor example, judging product satisfaction only from users who chose to fill in a survey tends to overstate it, because people willing to spend time replying are usually more engaged than typical users.",
     "application": "Actual steal success rates come only from the attempts coaches and runners chose to make, mostly by fast runners at favorable moments, so 67-70% only says the steals that were attempted paid off; it cannot be extended to any runner at any time.",
     "category": "EVAL",
     "status": "published",
@@ -1586,7 +1646,686 @@
     "relatedArticles": [],
     "relatedNodes": [
       { "slug": "snowball-sampling", "type": "related" },
-      { "slug": "response-shift-bias", "type": "related" }
+      { "slug": "response-shift-bias", "type": "related" },
+      { "slug": "survivorship-bias", "type": "applies-to" }
     ]
+  },
+  "consumer-persona": {
+    "term": "Consumer Persona",
+    "definition": "A fictional but concrete character that sums up the shared traits of a group of target consumers, drawn from interviews, surveys, or usage data: age, daily context, needs, pain points, and reasons for buying.\n\nWhen designing a product or planning marketing, a team discusses this character instead of a vague 'all users', asking things like 'would this feature help her?' rather than going by their own tastes.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), a persona was written for each group based on the cross-tabulation results: independent travelers valued cultural experiences, group-tour travelers valued relaxation and convenience, so later marketing recommendations could target each group separately.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "alsoIn": ["HCI"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "qualitative-data", "type": "prerequisite" },
+      { "slug": "human-centered-computing", "type": "related" },
+      { "slug": "crm", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
+    ]
+  },
+  "black-swan": {
+    "term": "Black Swan Theory",
+    "definition": "An event that is extremely hard to predict and very unlikely, yet has a massive impact when it happens; afterwards people tend to explain it away as something they 'should have seen coming'.\n\nThe name comes from Europeans long believing all swans were white until black swans were found in Australia, where a single counterexample overturned a long-held belief. The 2008 financial crisis is a common example.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "contrasts-with" },
+      { "slug": "butterfly-effect", "type": "related" }
+    ]
+  },
+  "gray-rhino": {
+    "term": "Gray Rhino Theory",
+    "definition": "A major, highly likely risk that is in plain sight but gets ignored out of habit, wishful thinking, or reluctance to face it, until it actually charges.\n\nUnlike a black swan, a gray rhino isn't unpredictable; it is seen but left unaddressed, such as mounting debt or visibly aging equipment.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "black-swan", "type": "contrasts-with" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "frog-effect": {
+    "term": "Frog Effect",
+    "definition": "Also known as the boiling frog: conditions worsen bit by bit, each change too small to raise alarm, until it is too late to get out.\n\nIt describes how slow to react people are to gradual change, such as job skills slowly becoming outdated or health habits steadily slipping.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "gray-rhino", "type": "related" },
+      { "slug": "alligator-effect", "type": "related" },
+      { "slug": "broken-windows-theory", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" }
+    ]
+  },
+  "alligator-effect": {
+    "term": "Alligator Effect",
+    "definition": "If an alligator bites your foot and you use your hand to pry it free, it gets your hand too; the only way out is to sacrifice the foot.\n\nIt means cutting your losses decisively once a decision proves wrong, instead of sinking deeper because you can't let go of what you've already invested. Often applied to investing and project management.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "butterfly-effect": {
+    "term": "Butterfly Effect",
+    "definition": "From chaos theory: in a complex system, tiny differences in initial conditions get amplified step by step into vastly different outcomes, as in 'a butterfly flapping its wings in Brazil could set off a tornado in Texas'.\n\nIt is also a reminder not to dismiss seemingly trivial decisions or mistakes.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "black-swan", "type": "related" }]
+  },
+  "survivorship-bias": {
+    "term": "Survivorship Bias",
+    "definition": "Looking only at the successes that 'survived' while overlooking the many that failed under the same conditions and so became invisible, which makes conclusions overly optimistic. It is a form of selection bias.\n\nFor example, hearing only from dropouts who built successful companies and concluding that dropping out helps. In WWII, reinforcing returning planes where they had the most bullet holes would have been wrong: the spots where downed planes were hit were the real weak points.",
+    "category": "PSY",
+    "alsoIn": ["EVAL"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "selection-bias", "type": "prerequisite" }]
+  },
+  "cannikin-law": {
+    "term": "Cannikin Law",
+    "definition": "Also called the short-plank theory: how much water a barrel holds depends on its shortest stave, not its longest.\n\nIt means an organization's or system's overall performance is often capped by its weakest link, such as the slowest process in a team holding back the whole project, so shoring up weak spots often raises overall performance more than strengthening what's already strong.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "peter-principle": {
+    "term": "Peter Principle",
+    "definition": "In a hierarchy, people get promoted for doing well in their current role and keep rising until they reach a role they can no longer handle, where they stay; as a result, many positions end up held by people who aren't suited to them.\n\nFor example, a strong engineer is promoted to manager but isn't good at leading people.\n\nProposed by Laurence J. Peter in 1969.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dilbert-principle", "type": "contrasts-with" }]
+  },
+  "dilbert-principle": {
+    "term": "Dilbert Principle",
+    "definition": "A satirical idea from Scott Adams, creator of the Dilbert comic: companies deliberately promote their least competent employees into management, where they do the least damage to actual output.\n\nUnlike the Peter Principle, where capable people rise until they're no longer competent, here people who were never competent get promoted; it's used to mock irrational staffing and promotion decisions.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "peter-principle", "type": "contrasts-with" }]
+  },
+  "catfish-effect": {
+    "term": "Catfish Effect",
+    "definition": "As the story goes, fishermen transporting sardines put a catfish in the tank; the sardines kept swimming to avoid it and so arrived at port alive.\n\nIt means bringing a competitor or outside stimulus into a complacent organization, such as new hires or an external rival, to get existing members moving and re-energized.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "hedgehog-effect": {
+    "term": "Hedgehog Effect",
+    "definition": "Two hedgehogs want to huddle for warmth in winter: too close and their spines prick each other, too far and they get cold, so they settle on a distance that keeps them warm without hurting each other.\n\nIt means relationships need an appropriate distance: too close invites friction, too far loses the connection, as between a manager and their team or between friends.\n\nFrom Schopenhauer's parable, also known as the hedgehog's dilemma.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "spiral-of-silence": {
+    "term": "Spiral of Silence Theory",
+    "definition": "Afraid of being isolated, people first gauge what most of those around them think; if they sense they're in the minority, they tend to stay quiet, which makes the minority view seem even rarer and harder to voice, forming a spiral until it fades from public discussion, even if many people actually hold it.\n\nFor example, when everyone in a meeting agrees with the manager, those who disagree don't dare speak up.\n\nProposed by German scholar Elisabeth Noelle-Neumann in 1974.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "blue-ocean-strategy": {
+    "term": "Blue Ocean Strategy",
+    "definition": "Existing markets where everyone fights over the same customers are 'red oceans'; a blue ocean is a new market with no competition yet.\n\nBlue Ocean Strategy argues against competing on price or specs in a red ocean, and instead rethinking what customers truly value: eliminating or reducing some industry conventions while raising or creating new value, opening a market where competition becomes irrelevant.\n\nFor example, Cirque du Soleil dropped the costly animal acts of traditional circuses and added theatrical storytelling and artistry, attracting adults who never went to the circus.\n\nProposed by W. Chan Kim and Renée Mauborgne in 2005.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "innovation-management", "type": "related" }]
+  },
+  "broken-windows-theory": {
+    "term": "Broken Windows Theory",
+    "definition": "If one broken window in a building goes unrepaired, passers-by sense that no one cares, more windows get broken, and eventually the whole area slides into disorder.\n\nIt means small problems left unaddressed send a signal that 'this is acceptable here', so more people follow suit until the whole thing breaks down. For example, one hacky piece of code left unfixed leads later contributors to cut corners too, and the project grows harder and harder to maintain.\n\nProposed by criminologists James Q. Wilson and George L. Kelling in 1982.",
+    "category": "PSY",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "frog-effect", "type": "related" }]
+  },
+  "matthew-effect": {
+    "term": "Matthew Effect",
+    "definition": "Advantage compounds: those who already have resources, reputation, or opportunities find it easier to gain more, so the gap keeps widening, as in 'the rich get richer'. It can be seen as a snowball effect in how advantage is distributed, and sociologists also call it cumulative advantage.\n\nFor example, well-known researchers' papers get cited more easily, and a platform with high market share draws more users, making it even harder to catch.\n\nThe name comes from the Gospel of Matthew: 'for whoever has, to him more will be given'. Proposed by sociologist Robert K. Merton in 1968.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
+  },
+  "ship-of-theseus": {
+    "term": "Ship of Theseus",
+    "definition": "An ancient Greek philosophical puzzle: as Theseus's ship sails on, its broken planks are replaced one by one until every plank has been swapped out; is it still the same ship? It asks where identity comes from once something has been continuously replaced.\n\nApplied to a business: once its products, team, and business model have all changed, is it still the same company? For example, Netflix, which started by renting DVDs by mail and later turned into a streaming platform.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "digital-transformation-management", "type": "related" }]
+  },
+  "innovation-management": {
+    "term": "Innovation Management",
+    "definition": "Systematically managing the whole innovation process: from generating and screening ideas, to developing them into products or services, to designing a business model and bringing it to market.\n\nThe point is to make innovation a repeatable organizational process rather than something that depends on individual inspiration, including how much to invest, how to assess risk, and when to stop a failing idea.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "blue-ocean-strategy", "type": "related" },
+      { "slug": "agile-management", "type": "related" }
+    ]
+  },
+  "agile-management": {
+    "term": "Agile Management",
+    "definition": "From agile methods in software development: instead of locking down all requirements and plans up front, work is split into short cycles, each producing something usable that is validated with users, and the next cycle is adjusted based on feedback.\n\nIts core is small steps, fast trial and error, and continuous iteration, valuing responding to change over following a plan. Common practices include Scrum and Kanban.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "innovation-management", "type": "related" },
+      { "slug": "digital-transformation-management", "type": "related" }
+    ]
+  },
+  "digital-transformation-management": {
+    "term": "Digital Transformation Management",
+    "definition": "Digital transformation isn't just adopting new systems or tools; it means using digital technology to redesign a company's business model, workflows, and culture.\n\nFor example, putting a physical store online is digitization, while using data to understand customers and change how products and services are delivered is transformation.\n\nManaging it is mainly about whether people and the organization change along with it, not the technology itself.",
+    "category": "BIZ",
+    "subcategory": "management",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "agile-management", "type": "related" },
+      { "slug": "ship-of-theseus", "type": "related" }
+    ]
+  },
+  "murphys-law": {
+    "term": "Murphy's Law",
+    "definition": "\"Anything that can go wrong will go wrong.\" It doesn't say things are doomed to fail; it's a reminder that if any part can possibly fail, given enough tries it eventually will.\n\nSo when designing a system or a plan, think through every point of failure and its fallback in advance, such as backing up important data, having a rollback plan before a release, or preparing a rain plan for an event, instead of assuming everything will go to plan. The name is usually traced to US Air Force engineer Edward A. Murphy Jr. in 1949.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "canary-indicator": {
+    "term": "Canary Indicator",
+    "definition": "Miners once took canaries down the mine: canaries are more sensitive than people to toxic gases like carbon monoxide, so if one showed distress or died, the miners knew to get out at once.\n\nA canary indicator is the signal that turns abnormal first and warns of a problem before it grows. The point is to identify such leading indicators in advance and keep watching them, such as a sudden rise in complaints, a slight uptick in system errors, or key staff starting to leave, rather than noticing only once revenue or the service has collapsed. A canary release in software deployment follows the same idea: roll the new version out to a small share of users first, and go fully live only if nothing goes wrong.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "frog-effect", "type": "related" }
+    ]
+  },
+  "fruit-of-the-poisonous-tree": {
+    "term": "Fruit of the Poisonous Tree",
+    "definition": "A rule of evidence from US criminal procedure: if the original way evidence was obtained is illegal (the poisonous tree), such as an unlawful search, then evidence derived from it (the fruit) is generally inadmissible too, even if that evidence is itself genuine.\n\nApplied to management and research, it means that when the source process is flawed, results built on it may be tainted as well. For example, user data collected without consent can't support even the most careful analysis, and a survey with a biased sample from the start can't be trusted however polished its conclusions. So the check belongs at the source, not as an after-the-fact fix.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "risk-management": {
+    "term": "Risk Management",
+    "definition": "A systematic way of dealing with uncertainty before things happen, usually in four steps: identify possible risks, analyze their likelihood and impact, decide how to control them (avoid, reduce, transfer, or accept), and keep monitoring whether the risks and responses change.\n\nA common tool is the risk matrix, which lays out likelihood against impact so high-likelihood, high-impact items are handled first. For example, project management lists risks like key people leaving or suppliers running late, and lines up backup people or alternative vendors in advance.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "murphys-law", "type": "related" },
+      { "slug": "canary-indicator", "type": "related" },
+      { "slug": "crisis-management", "type": "related" }
+    ]
+  },
+  "crisis-management": {
+    "term": "Crisis Management",
+    "definition": "How an organization responds, contains the damage, and recovers once a crisis has already hit. Unlike risk management, which focuses on prevention beforehand, crisis management deals with the moment the situation breaks and what follows.\n\nIt usually covers getting a quick grip on the situation with a clear decision-maker, communicating consistently and promptly inside and out, keeping the damage from spreading, and finally recovering and reviewing what to improve. For example, after a data breach, notifying affected users quickly and explaining what's being done usually preserves more trust than delaying or denying.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "risk-management", "type": "related" },
+      { "slug": "resilience-management", "type": "related" }
+    ]
+  },
+  "resilience-management": {
+    "term": "Resilience Management",
+    "definition": "Building an organization's or system's ability to recover, adapt, and even grow stronger after a shock. It doesn't assume every risk can be prevented in advance; it accepts that surprises will happen and focuses on how fast you get back up after being hit.\n\nPractices include keeping some backup and redundancy, spreading dependence away from any single supplier or person, giving teams the authority and practice to respond, and learning and adjusting afterward. For example, during the pandemic, companies with multiple supply sources that could switch quickly to remote work were hit less hard and recovered faster.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crisis-management", "type": "related" },
+      { "slug": "black-swan", "type": "related" }
+    ]
+  },
+  "ai-governance-management": {
+    "term": "AI Governance Management",
+    "definition": "The rules, processes, and division of responsibility an organization sets up for developing and using AI, covering ethics, transparency, risk, safety, and accountability, so that its use of AI complies with regulations and earns users' trust.\n\nIn practice this includes explaining how AI reaches decisions, checking training data and outputs for bias, assessing and tiering the risk of AI applications, protecting personal data, and spelling out who is responsible when things go wrong. The EU AI Act and the US NIST AI Risk Management Framework are commonly referenced frameworks.",
+    "category": "BIZ",
+    "subcategory": "risk",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "risk-management", "type": "related" }]
+  },
+  "crm": {
+    "term": "Customer Relationship Management (CRM)",
+    "definition": "Systematically collecting and managing customer data to understand customers and maintain long-term relationships, rather than chasing one-off sales. A CRM system typically brings together each customer's purchase history, support conversations, and marketing interactions.\n\nCommon practices include segmenting customers by behavior or value, mapping their journey from discovering the brand to buying again, and offering personalized interactions for each segment and stage, such as birthday perks for members, reminders to lapsed customers, or recommendations based on past purchases. Keeping existing customers usually costs less than winning new ones, which is the main reason CRM matters.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "subscription-economy", "type": "related" },
+      { "slug": "customer-journey-map", "type": "related" }
+    ]
+  },
+  "hunger-marketing": {
+    "term": "Hunger Marketing",
+    "definition": "Deliberately limiting supply, through limited quantities, time-limited sales, or queues, to create a sense of scarcity so consumers feel 'if I don't buy now, it'll be gone', which drives purchases and boosts buzz and brand value. It plays on people valuing scarce things more and fearing missing out.\n\nExamples include a limited first batch of a new phone, a time-limited collaboration release, or a restaurant that sells only a fixed number of servings a day. Overdone, or if it feels like deliberate teasing, it can backfire, and consumers may turn to alternatives.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "word-of-mouth-marketing": {
+    "term": "Word of Mouth Marketing",
+    "definition": "Getting customers to share and recommend a brand to friends and family on their own, spreading through trust between people. A recommendation from someone you know or a real user is more believable than the brand's own advertising.\n\nPractices include first making the product and service worth recommending, designing referral rewards, encouraging customers to leave reviews and share their experience, and responding well to negative reviews. Online, word of mouth includes not just friends telling friends but also Google reviews, social media posts, and forum discussions.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "viral-marketing", "type": "related" },
+      { "slug": "kol-marketing", "type": "related" }
+    ]
+  },
+  "viral-marketing": {
+    "term": "Viral Marketing",
+    "definition": "Designing content that resonates and makes people want to pass it on, so it spreads quickly from person to person like a virus and reaches a large audience at very low cost. The key is that the content itself gives people a reason to share, such as being funny, moving, useful, controversial, or saying something about the sharer's identity or stance.\n\nFor example, the 2014 Ice Bucket Challenge, where participants nominated friends to go next, spread rapidly across social media. Going viral is hard to guarantee in advance, though, and the buzz often fades as fast as it came.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "content-marketing", "type": "related" }
+    ]
+  },
+  "story-marketing": {
+    "term": "Story Marketing",
+    "definition": "Conveying a brand's ideas through stories rather than specs or prices, so consumers connect emotionally and remember the brand more easily. People usually remember stories more vividly than data or bullet-point features.\n\nCommon story material includes how the brand was founded, the craftspeople or origins behind a product, and customers' real experiences. A good story has characters, conflict, and a turning point, and it has to match what the brand truly stands for; a made-up or exaggerated story damages trust once it's exposed.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "content-marketing", "type": "related" }]
+  },
+  "experience-marketing": {
+    "term": "Experience Marketing",
+    "definition": "Rather than selling only the product itself, letting consumers experience the brand firsthand through interaction, settings, and participation, creating memorable experiences that build emotional connection and stick in memory. Also commonly called experiential marketing.\n\nExamples include pop-up stores, hands-on exhibition booths, shops where customers mix their own flavors, or designing a retail space around an atmosphere. The point is to turn customers from bystanders watching an ad into people actually taking part.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "omnichannel-marketing", "type": "related" },
+      { "slug": "experience-economy", "type": "related" }
+    ]
+  },
+  "content-marketing": {
+    "term": "Content Marketing",
+    "definition": "Consistently providing content that's valuable to the target audience, such as tutorials, videos, newsletters, or podcasts, to draw customers toward the brand on their own instead of interrupting them with ads. The goal is to build trust and expertise so customers naturally think of the brand when they need it.\n\nFor example, a cookware brand running a recipe channel, or a software company writing a technical blog. Content marketing usually pays off slowly and takes sustained effort, but good content can be found through search and shared, bringing in traffic over time.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "story-marketing", "type": "related" },
+      { "slug": "viral-marketing", "type": "related" }
+    ]
+  },
+  "kol-marketing": {
+    "term": "Key Opinion Leader (KOL) Marketing",
+    "definition": "Partnering with people who have influence in a particular field, such as influencers, experts, or YouTubers, to introduce products to their followers and drive attention and purchase decisions. Followers' trust in a KOL partly carries over to the brands they recommend.\n\nWhen choosing a KOL, whether their audience matches the target customers and their image fits the brand often matters more than follower count; micro-influencers with fewer followers but higher engagement sometimes work better. Sponsored content should also be clearly disclosed to avoid misleading consumers.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "word-of-mouth-marketing", "type": "related" },
+      { "slug": "fan-economy", "type": "related" }
+    ]
+  },
+  "omnichannel-marketing": {
+    "term": "Omnichannel Marketing",
+    "definition": "Integrating every channel through which a brand touches customers, such as physical stores, the website, the app, social media, and customer service, so customers get a consistent, continuous experience wherever they engage and however they switch between channels.\n\nUnlike multichannel, which simply runs many channels independently, omnichannel requires data and services to connect: ordering online and picking up in store, a cart and loyalty points that sync between app and store, and support staff who can see a customer's history from other channels.",
+    "category": "BIZ",
+    "subcategory": "marketing",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "crm", "type": "related" },
+      { "slug": "experience-marketing", "type": "related" }
+    ]
+  },
+  "sharing-economy": {
+    "term": "Sharing Economy",
+    "definition": "Consumption shifts from owning to using: idle goods, space, or time are shared with people who need them, paid for per use or per period instead of bought outright. Platforms usually match providers with users, and rating systems build trust between strangers.\n\nExamples include Airbnb letting hosts rent out spare rooms, and shared scooters or bikes billed by the minute. It raises resource utilization and lowers the barrier to access, but also brings disputes over regulation, insurance, and labor rights.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "platform-economy", "type": "related" }]
+  },
+  "subscription-economy": {
+    "term": "Subscription Economy",
+    "definition": "A shift from one-off sales to paying monthly or yearly for an ongoing product or service. The business focus moves from 'selling once' to 'keeping customers around', so long-term customer relationships, renewal rates, and churn matter more.\n\nExamples include streaming services like Netflix and Spotify, software moving to subscriptions, and regular deliveries of groceries or coffee beans. Businesses get steadier revenue and build up customer data; customers face a lower barrier to start, though too many subscriptions can lead to 'subscription fatigue'.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "crm", "type": "related" }]
+  },
+  "platform-economy": {
+    "term": "Platform Economy",
+    "definition": "Instead of producing goods directly, a business builds a platform that connects supply and demand, such as buyers and sellers, riders and drivers, or app developers and users, and earns fees or ad revenue from the matching.\n\nAt its core are network effects: the more users on one side, the more attractive the platform is to the other side, which brings in still more users, so it tends toward 'the strong get stronger' with a few dominant platforms. Examples include e-commerce marketplaces, food delivery platforms, and mobile app stores.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "sharing-economy", "type": "related" },
+      { "slug": "matthew-effect", "type": "related" }
+    ]
+  },
+  "fan-economy": {
+    "term": "Fan Economy / Influencer Economy",
+    "definition": "A business model built on fans' trust in and attachment to idols, creators, or influencers. Fans will pay for merchandise, tickets, memberships, or endorsed products from people they like, so personal brands and communities become monetizable business assets.\n\nFor example, fans travel abroad for concerts or to visit filming locations. In a marketing research course project on how Busan could attract Taiwanese travelers aged 20–30, film and TV, esports, and baseball each turned out to have their own audience: a city having attractions doesn't mean travelers will go, and these interests need to serve as the entry point.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "kol-marketing", "type": "related" }]
+  },
+  "experience-economy": {
+    "term": "Experience Economy",
+    "definition": "Economic value moves beyond goods and services to 'experiences': customers pay not only for the product but for the memories and feelings it leaves. Pine and Gilmore introduced the idea in 1998 using coffee: beans, a takeaway cup, and the same cup in an atmospheric café can differ hugely in price.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), independent travelers were mainly motivated by culture and experiences, while group-tour travelers valued relaxation and convenience, showing that even within one group, the experiences people will pay for differ.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "experience-marketing", "type": "related" }]
+  },
+  "silver-economy": {
+    "term": "Longevity Economy / Silver Economy",
+    "definition": "The market for products and services that arises around the needs of older adults as populations age, covering healthcare, assistive devices, insurance and finance, travel and leisure, learning, and social life. Older people aren't only recipients of care; many have time and spending power and pursue health and self-fulfillment.\n\nExamples include home care and telemedicine, phones with larger text and simpler controls, senior tour groups, and lifelong learning courses. Taiwan has become a super-aged society, so this market will keep growing in importance.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "green-economy": {
+    "term": "Green Economy",
+    "definition": "A development model that pursues economic growth while reducing environmental damage and carbon emissions. Sustainability, decarbonization, and ESG (environmental, social, and governance), once seen as costs, are becoming sources of competitiveness: investors look at ESG ratings, major brands require their supply chains to cut emissions, and consumers are more willing to back green brands.\n\nExamples include renewable energy, electric vehicles, the circular economy (recycling, remanufacturing, resale), and companies setting net-zero targets. Watch out for 'greenwashing', exaggerating an eco-friendly image without real action.",
+    "category": "BIZ",
+    "subcategory": "economy",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "secondary-data-analysis": {
+    "term": "Secondary Data Analysis",
+    "definition": "Analyzing data someone else already collected for another purpose, such as government statistics, industry reports, academic studies, annual reports, news, and online reviews, instead of running a new survey. It's cheap and fast, which suits the early stage of research for understanding the situation and defining the problem.\n\nThe downside is that the data may not fit your research question exactly, and you need to check the source's credibility and how recent it is. In a marketing research course project on Busan, tourism statistics showed Taiwan was Busan's largest source of foreign visitors (about 29.1%), which became the starting point for further research.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": []
+  },
+  "in-depth-interview": {
+    "term": "In-depth Interview",
+    "definition": "A longer one-on-one conversation between researcher and participant, using open-ended questions and follow-ups to dig into the reasons behind the person's thoughts, motives, and experiences. It suits 'why' questions rather than 'how many', usually with a small sample, so the conclusions can't be generalized directly to the whole population.\n\nIn a marketing research course project on why students aged 18–25 don't choose Kingstone bookstores, interviews with three participants found they mostly saw little difference between bookstores and only considered one when there was a discount; what was really missing was a reason to choose it. That's something online reviews alone didn't reveal.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "semi-structured-interview", "type": "related" }]
+  },
+  "concept-testing": {
+    "term": "Concept Testing",
+    "definition": "Before actually developing a product, showing the concept of a new product or service (described in words, images, or a simple prototype) to target customers to gather their understanding, preferences, concerns, and purchase intent, then deciding whether to continue or how to revise it. It saves a lot compared with discovering nobody wants it after it's built.\n\nIn a marketing research course project, the team designed a wedding dress remake service that turns a wedding dress into clothes for everyday wear after the wedding; concept testing showed participants also cared about cleaning and price, so both were added to the service design.",
+    "category": "RES",
+    "alsoIn": ["BIZ"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "customer-journey-map", "type": "related" },
+      { "slug": "paper-prototype", "type": "related" }
+    ]
+  },
+  "customer-journey-map": {
+    "term": "Customer Journey Map",
+    "definition": "A chronological diagram of a customer's whole process, from first having a need through searching and comparing, buying, using, and after-sales, marking the touchpoints, actions, thoughts, and emotional highs and lows at each stage to find pain points and opportunities. It's usually paired with a persona to describe a specific group's journey.\n\nIn a marketing research course project on a wedding dress remake service, all three interviewees cared that a wedding dress is worn only once; mapping the journey showed the pain point wasn't in choosing the dress but in the dress losing its value after the wedding, so the service design focused on remaking it afterward.",
+    "category": "RES",
+    "alsoIn": ["BIZ", "HCI"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "consumer-persona", "type": "related" },
+      { "slug": "crm", "type": "related" }
+    ]
+  },
+  "cross-tabulation": {
+    "term": "Cross-tabulation Analysis",
+    "definition": "Laying out two (or more) categorical variables in a table to see how their combinations are distributed, such as 'travel style × travel motive', to compare whether different groups answer a question differently. A chi-square test is often used to judge whether the difference is statistically significant.\n\nIn a marketing research course project comparing university students who travel independently with those on group tours (the survey responses were AI-simulated, so the findings are only a preliminary direction), cross-tabulation compared the two groups' spending, needs, and intent to travel abroad again, finding that independent travelers valued experiences and group-tour travelers valued convenience, after which a persona was written for each group.",
+    "category": "RES",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "consumer-persona", "type": "related" }]
+  },
+  "pestel-analysis": {
+    "term": "PESTEL Analysis",
+    "definition": "A systematic scan of a business's external macro-environment across six dimensions: Political, Economic, Social, Technological, Environmental, and Legal. The aim is to spot changes the business can't control but that affect its industry, as a basis for strategy and judging trends.\n\nIn a marketing research course project on AI-powered smart travel in 2030, the work began with an environmental scan of the external factors affecting the travel industry, followed by trend analysis and scenario planning.",
+    "category": "RES",
+    "alsoIn": ["BIZ"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "trend-analysis", "type": "related" }]
+  },
+  "trend-analysis": {
+    "term": "Trend Analysis",
+    "definition": "Observing the direction and speed of change in data or a phenomenon over time to judge which changes are long-term trends and which are short-term fluctuations, and to project how things will develop. Data can come from sales figures, search volume, industry reports, or consumer surveys.\n\nIn a marketing research course project on AI-powered smart travel, the data showed about 86% of Taiwanese travelers had used AI while traveling, yet many double-checked the answers AI gave, so the project projected a move toward travel decisions made jointly by people and AI rather than handed over to AI entirely.",
+    "category": "RES",
+    "alsoIn": ["BIZ"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pestel-analysis", "type": "related" },
+      { "slug": "scenario-planning", "type": "related" },
+      { "slug": "micro-trends", "type": "related" }
+    ]
+  },
+  "scenario-planning": {
+    "term": "Scenario Planning",
+    "definition": "Facing a highly uncertain future, rather than predicting a single outcome, picking the few key factors that are most impactful and most uncertain, combining them into several possible future scenarios, and working out how to respond in each. The aim is decisions that are prepared for different futures instead of betting on one forecast.\n\nFor example, Shell used scenario planning in the 1970s to anticipate sharp swings in oil prices and responded faster than its rivals when the oil crisis hit. A marketing research course project used it to imagine how AI travel might develop by 2030, as a basis for judging market opportunities.",
+    "category": "RES",
+    "alsoIn": ["BIZ"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "trend-analysis", "type": "related" },
+      { "slug": "market-opportunity-analysis", "type": "related" }
+    ]
+  },
+  "market-opportunity-analysis": {
+    "term": "Market Opportunity Analysis",
+    "definition": "Assessing whether a market is worth entering: its size and growth, target customers' unmet needs, the competition, and whether your own capabilities and resources fit, then judging where the opportunity lies and what to prioritize. Often used alongside a SWOT analysis.\n\nA marketing research course project on market opportunities in AI-powered smart travel for 2030 concluded that the gap wasn't that AI isn't smart enough but that travelers don't trust it enough yet, so the opportunity lies in building travelers' trust in AI and moving toward decisions made jointly by people and AI.",
+    "category": "RES",
+    "alsoIn": ["BIZ"],
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "scenario-planning", "type": "related" }]
+  },
+  "functional-dependency": {
+    "term": "Functional Dependency (FD)",
+    "definition": "Written X → Y: in a relation, whenever two tuples have the same values for X, they must have the same values for Y; X determines Y. For example, Ssn → Ename: knowing an employee's SSN fixes their name. FDs come from the meaning of the data and business rules, and can't be inferred just from whatever rows happen to be in the table right now.\n\nNormalization relies on a few kinds of FD: if removing any attribute from X means X no longer determines Y, it's a full FD; if part of X is enough to determine Y, it's a partial dependency, as in {Ssn, Pnumber} → Ename, since Ssn → Ename already holds; and X → Z derived from X → Y and Y → Z is a transitive dependency. 2NF deals with partial dependencies and 3NF with transitive ones.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "candidate-key", "type": "related" }]
+  },
+  "candidate-key": {
+    "term": "Superkey & Candidate Key",
+    "definition": "A superkey is a set of attributes that uniquely identifies each tuple; a candidate key is a minimal superkey, one that can no longer uniquely identify tuples if any attribute is removed. A relation can have several candidate keys, one of which is chosen as the primary key (PK). For example, in an employee table both Ssn and the employee number Emp# uniquely identify an employee, so both are candidate keys, while {Ssn, Ename} is a superkey but not a candidate key.\n\nAn attribute that belongs to any candidate key is a prime attribute; the rest are non-prime attributes. When judging 2NF, 3NF, and BCNF, all candidate keys must be taken into account, not just the chosen primary key.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "pk-fk", "type": "related" },
+      { "slug": "functional-dependency", "type": "related" }
+    ]
+  },
+  "update-anomaly": {
+    "term": "Update Anomaly",
+    "definition": "Problems that arise when inserting, deleting, or modifying data while the same fact is stored repeatedly across many tuples; they are the main thing normalization sets out to fix. Both partial and transitive dependencies cause update anomalies.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "related" }]
+  },
+  "first-normal-form": {
+    "term": "First Normal Form (1NF)",
+    "definition": "Every attribute value must be a single, indivisible atomic value: composite attributes, multivalued attributes, and nested relations are not allowed. Most relational database management systems only let you define relations that are already in 1NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "normalization", "type": "prerequisite" }]
+  },
+  "second-normal-form": {
+    "term": "Second Normal Form (2NF)",
+    "definition": "On top of 1NF, every non-prime attribute must be fully functionally dependent on the primary key, not on just part of it (a partial dependency). The general definition requires full dependence on every candidate key. So a relation whose primary key is a single attribute is automatically in 2NF; 2NF only looks at FDs whose left-hand side is part of the primary key.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "first-normal-form", "type": "prerequisite" },
+      { "slug": "functional-dependency", "type": "prerequisite" }
+    ]
+  },
+  "third-normal-form": {
+    "term": "Third Normal Form (3NF)",
+    "definition": "On top of 2NF, no non-prime attribute may be transitively dependent on the primary key: if key X → Y and Y → Z where Y is not a candidate key (a nonkey attribute), then X → Z is a problematic transitive dependency. If Y is itself a candidate key there's no problem; for example, in EMP(Ssn, Emp#, Salary), Ssn → Emp# → Salary, and since Emp# is a candidate key the relation is still in 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "second-normal-form", "type": "prerequisite" }]
+  },
+  "bcnf": {
+    "term": "Boyce-Codd Normal Form (BCNF)",
+    "definition": "A stricter normal form than 3NF: whenever a nontrivial FD X → A holds in the relation, X must be a superkey. 3NF allows an exception when A is a prime attribute; BCNF removes that exception, so some relations are in 3NF but not in BCNF. The design goal is to get every relation into BCNF, or at least 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [
+      { "slug": "third-normal-form", "type": "prerequisite" },
+      { "slug": "candidate-key", "type": "prerequisite" },
+      { "slug": "dependency-preservation", "type": "related" }
+    ]
+  },
+  "lossless-join-decomposition": {
+    "term": "Lossless Join Decomposition",
+    "definition": "After a relation is decomposed into smaller ones, joining them back with a natural join must give exactly the original relation, no more and no less. Extra tuples that weren't there originally are called spurious tuples, and they mean the decomposition distorts the data. The property is also called the non-additive join property, and it's a condition normalization decompositions must always satisfy.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "dependency-preservation", "type": "related" }]
+  },
+  "dependency-preservation": {
+    "term": "Dependency Preservation",
+    "definition": "After decomposition, every original FD can still be checked within some single smaller relation (or derived from the FDs of the pieces), without joining the relations back together to see whether the data breaks a rule. Once an FD is lost, it can only be enforced through join queries or checks in the application.\n\nA lossless join is mandatory, while dependency preservation is preserved where possible. A 3NF decomposition that is both lossless and dependency-preserving can always be found; a BCNF one can't always, as in TEACH, where all three ways of splitting it lose {Student, Course} → Instructor. That's the trade-off when deciding between BCNF and stopping at 3NF.",
+    "category": "DB",
+    "status": "published",
+    "relatedProjects": [],
+    "relatedArticles": [],
+    "relatedNodes": [{ "slug": "lossless-join-decomposition", "type": "related" }]
   }
 }

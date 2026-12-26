@@ -207,6 +207,18 @@ export interface Strings {
     // living 作品在作品詳細頁的操作提示裡額外加一句，跟 hints 分開放
     // （不是互動說明，是告訴觀者不用做任何事，畫面自己會變）。
     livingHint: string;
+    // 單一作品的脈絡圖（/gallery?lineage=slug）：從說明卡或作品頁進入，只畫這件所在的家族
+    lineage: {
+      title: (name: string) => string;
+      open: string;
+      backToWall: string;
+      intro: string;
+      fork: string;
+      concept: string;
+      forkedFrom: string;
+      forks: string;
+      concepts: string;
+    };
   };
   dreams: {
     title: string;
@@ -242,11 +254,14 @@ export interface Strings {
     searchPlaceholder: string;
     allCategories: string;
     categoryNames: Record<string, string>;
+    subcategoryNames: Record<string, string>;
+    allSubcategories: string;
     noMatch: string;
     tryAdjustFilter: string;
     notFoundTitle: string;
     notFoundDesc: string;
     backToList: string;
+    backToGraph: string;
     relatedProjects: string;
     relatedArticles: string;
     relatedNodes: string;
@@ -263,6 +278,8 @@ export interface Strings {
     graphViewTitle: string;
     graphViewSubtitle: string;
     graphViewMobileNotice: string;
+    graphFullscreen: string;
+    graphExitFullscreen: string;
   };
   creator: {
     inviteCode: string;
@@ -520,6 +537,18 @@ export const strings: Record<"zh" | "en", Strings> = {
         "mouse-move": "不用點擊，移動滑鼠游標就會改變畫面",
       },
       livingHint: "畫面會持續自行變化，靜靜看著就好",
+      lineage: {
+        title: (name: string) => `「${name}」的作品脈絡`,
+        open: "查看作品脈絡 →",
+        backToWall: "← 回展牆",
+        intro:
+          "實線是直接 fork 程式碼改出來的，虛線是概念上的延伸；點作品進入互動版本。",
+        fork: "fork（程式衍生）",
+        concept: "概念延伸",
+        forkedFrom: "衍生自",
+        forks: "衍生作品",
+        concepts: "概念相關",
+      },
     },
     dreams: {
       title: "夢想",
@@ -558,21 +587,35 @@ export const strings: Record<"zh" | "en", Strings> = {
       allCategories: "全部分類",
       categoryNames: {
         ALGO: "演算法",
-        DA: "數據分析",
+        DA: "資料分析",
         DB: "資料庫",
         EVAL: "評估",
         FLT: "形式語言理論",
+        BIZ: "管理與行銷",
         HCI: "人機互動",
         NLP: "自然語言處理",
         PSY: "心理學",
         RES: "研究方法",
         WEB: "網頁開發",
       },
+      // 依這裡的順序排子領域篩選
+      subcategoryNames: {
+        management: "管理",
+        risk: "風險與治理",
+        marketing: "行銷",
+        economy: "經濟",
+        http: "網路與 HTTP",
+        backend: "後端",
+        frontend: "前端",
+        rxjs: "RxJS",
+      },
+      allSubcategories: "全部子領域",
       noMatch: "沒有符合條件的知識點",
       tryAdjustFilter: "試試調整搜尋或分類篩選。",
       notFoundTitle: "找不到這個知識點",
       notFoundDesc: "可能已經被移除或網址有誤。",
       backToList: "← 回知識列表",
+      backToGraph: "← 回知識圖譜",
       relatedProjects: "相關專案",
       relatedArticles: "相關文章",
       relatedNodes: "相關知識點",
@@ -592,6 +635,8 @@ export const strings: Record<"zh" | "en", Strings> = {
       graphViewSubtitle:
         "依先備知識、應用、對比等關係連起來的知識點，點一個節點進到該詞條頁面。",
       graphViewMobileNotice: "手指拖曳可以旋轉視角，雙指縮放。",
+      graphFullscreen: "全螢幕",
+      graphExitFullscreen: "結束全螢幕",
     },
     creator: {
       inviteCode: "邀請碼",
@@ -868,6 +913,18 @@ export const strings: Record<"zh" | "en", Strings> = {
           "No clicking needed, just move the cursor to change the canvas",
       },
       livingHint: "The piece keeps changing on its own, just watch",
+      lineage: {
+        title: (name: string) => `The lineage of “${name}”`,
+        open: "View its lineage →",
+        backToWall: "← Back to the wall",
+        intro:
+          "Solid lines are direct forks of the code, dashed lines are conceptual extensions; click a work to open its interactive version.",
+        fork: "Fork (derived code)",
+        concept: "Concept",
+        forkedFrom: "Forked from",
+        forks: "Forks",
+        concepts: "Related concepts",
+      },
     },
     dreams: {
       title: "Dreams",
@@ -912,17 +969,30 @@ export const strings: Record<"zh" | "en", Strings> = {
         DB: "Databases",
         EVAL: "Evaluation",
         FLT: "Formal Language Theory",
+        BIZ: "Management & Marketing",
         HCI: "Human-Computer Interaction",
         NLP: "Natural Language Processing",
         PSY: "Psychology",
         RES: "Research Methods",
         WEB: "Web Development",
       },
+      subcategoryNames: {
+        management: "Management",
+        risk: "Risk & Governance",
+        marketing: "Marketing",
+        economy: "Economy",
+        http: "Networking & HTTP",
+        backend: "Backend",
+        frontend: "Frontend",
+        rxjs: "RxJS",
+      },
+      allSubcategories: "All subfields",
       noMatch: "No knowledge nodes match these filters",
       tryAdjustFilter: "Try adjusting the search or category filter.",
       notFoundTitle: "Knowledge node not found",
       notFoundDesc: "It may have been removed, or the link is incorrect.",
       backToList: "← Back to knowledge",
+      backToGraph: "← Back to knowledge graph",
       relatedProjects: "Related Projects",
       relatedArticles: "Related Articles",
       relatedNodes: "Related Nodes",
@@ -944,6 +1014,8 @@ export const strings: Record<"zh" | "en", Strings> = {
         "Knowledge nodes connected by prerequisite, application, and contrast relationships. Click a node to open its page.",
       graphViewMobileNotice:
         "Drag with a finger to rotate the view, pinch to zoom.",
+      graphFullscreen: "Full screen",
+      graphExitFullscreen: "Exit full screen",
     },
     creator: {
       inviteCode: "Invite Code",

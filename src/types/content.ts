@@ -15,10 +15,8 @@ export type ProjectStatus = "todo" | "in-progress" | "done";
 export type ProjectTag =
   | "NLP"
   | "AI"
-  | "OOP"
   | "GAME"
   | "WEB"
-  | "DB"
   | "VIZ"
   | "EDU"
   | "DATA";
@@ -79,6 +77,17 @@ export interface Artwork {
   description?: string;
 }
 
+// fork：直接拿另一件的程式碼改出來；concept：想法上的延伸，程式各自獨立。
+export type ArtworkRelationType = "fork" | "concept";
+
+// content/artwork-relations.json 的一筆：from 是來源（較早的那件），to 是延伸出來的那件。
+// 關係跟語言無關，所以只有一份檔案，不像 artworks.json 分中英兩份。
+export interface ArtworkRelation {
+  from: string;
+  to: string;
+  type: ArtworkRelationType;
+}
+
 export type KnowledgeStatus = "draft" | "published";
 
 export type KnowledgeRelationType =
@@ -101,6 +110,12 @@ export interface KnowledgeNode {
   application?: string | Record<string, string>;
   // 分類代碼沿用 ProjectTag 的簡短風格（ALGO/NLP/DB/WEB/EVAL...），不強制列舉，允許之後自由擴充
   category: string;
+  // 主分類底下的子領域，只在節點多到需要再分一層的分類（BIZ、WEB）才填；
+  // 名稱登記在 strings.ts 的 subcategoryNames，列表選了該主分類時才出現子領域篩選
+  subcategory?: string;
+  // 同時屬於的其他主分類：列表篩選那些分類時也會出現，卡片上以次要樣式標示；
+  // 圖譜只依 category 分群上色，不看這欄，避免同一個節點出現在兩群
+  alsoIn?: string[];
   status: KnowledgeStatus;
   relatedProjects?: string[];
   relatedArticles?: string[];

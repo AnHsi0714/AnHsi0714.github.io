@@ -66,6 +66,16 @@ export function useWallAutoScroll(artworks: Artwork[], rowCount: number) {
   const dragStartDistancesRef = useRef<number[]>([]);
   const draggedRef = useRef(false);
 
+  // 進出作品脈絡時 .wall 會卸載再重新掛載成新元素，原生 wheel 監聽器要跟著
+  // 換綁，所以除了 ref 也把元素存進 state 讓 effect 重跑。卸載時 mouseleave
+  // 不會觸發，順手清掉 hover 狀態，免得回來後自動橫移一直停著。
+  const [wallEl, setWallEl] = useState<HTMLDivElement | null>(null);
+  const setWallRef = useCallback((el: HTMLDivElement | null) => {
+    wallRef.current = el;
+    setWallEl(el);
+    if (!el) isHoveringRef.current = false;
+  }, []);
+
   const [rows, setRows] = useState<WallSlot[][]>(() =>
     distributeInitialRows(artworks, rowCount),
   );
@@ -299,7 +309,7 @@ export function useWallAutoScroll(artworks: Artwork[], rowCount: number) {
   // 滾輪映射成橫向移動；React 的合成 wheel 監聽器預設是 passive，
   // preventDefault 不會生效，改用原生監聽器手動掛 { passive: false }。
   useEffect(() => {
-    const wall = wallRef.current;
+    const wall = wallEl;
     if (!wall) return;
     const handleWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -319,7 +329,7 @@ export function useWallAutoScroll(artworks: Artwork[], rowCount: number) {
     };
     wall.addEventListener("wheel", handleWheel, { passive: false });
     return () => wall.removeEventListener("wheel", handleWheel);
-  }, [pause, scheduleResume, applyTransforms, recycleIfNeeded]);
+  }, [wallEl, pause, scheduleResume, applyTransforms, recycleIfNeeded]);
 
   // 拖曳：監聽器掛在 window（不是 .wall），也不呼叫 setPointerCapture——
   // 曾經掛在 .wall 上呼叫過，結果放開滑鼠那下的 click 被整個重新導向到
@@ -369,7 +379,7 @@ export function useWallAutoScroll(artworks: Artwork[], rowCount: number) {
   };
 
   return {
-    wallRef,
+    wallRef: setWallRef,
     setRowRef,
     rows,
     scrollToSlug,

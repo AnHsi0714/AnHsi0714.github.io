@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import projectsDataZh from "../../../content/projects.json";
 import projectsDataEn from "../../../content/projects.en.json";
-import CategoryTooltip from "../../components/CategoryTooltip";
+import KnowledgeCategoryChips from "./KnowledgeCategoryChips";
 import Chip from "../../components/Chip";
 import GroupedCarousel from "../../components/GroupedCarousel";
 import EmptyState from "../../components/EmptyState";
@@ -12,6 +12,7 @@ import Trail from "../../components/Trail";
 import { useKnowledgeNode, useKnowledgeMap, resolveApplicationEntries } from "../../lib/knowledge";
 import { useKnowledgeBodies } from "../../lib/knowledgeBodies";
 import TextLink from "../../components/TextLink";
+import { KNOWLEDGE_GRAPH_PATH, knowledgeIndexPath } from "../../lib/listReturn";
 import { usePublishedArticles } from "../../lib/articles";
 import { useLocalized } from "../../lib/localized";
 import { useTranslation } from "../../i18n/useTranslation";
@@ -50,11 +51,15 @@ export default function KnowledgeDetail() {
     }
   }, [isPublished, slug, pushTrailEntry]);
 
+  const backTo = knowledgeIndexPath();
+  const backLabel =
+    backTo === KNOWLEDGE_GRAPH_PATH ? t.knowledge.backToGraph : t.knowledge.backToList;
+
   if (!node || node.status !== "published") {
     return (
       <section>
-        <TextLink to="/knowledge" restoreScroll className="mb-4 inline-block text-sm font-medium">
-          {t.knowledge.backToList}
+        <TextLink to={backTo} restoreScroll className="mb-4 inline-block text-sm font-medium">
+          {backLabel}
         </TextLink>
         <EmptyState
           title={t.knowledge.notFoundTitle}
@@ -122,16 +127,14 @@ export default function KnowledgeDetail() {
       <TableOfContents
         title={t.knowledge.tableOfContents}
         sections={headings}
-        backLink={{ to: "/knowledge", label: t.knowledge.backToList }}
+        backLink={{ to: backTo, label: backLabel }}
       />
       <section>
         <Trail />
 
         <div className="mt-4 flex items-start justify-between gap-2">
           <h1 className="text-2xl font-bold">{node.term}</h1>
-          <CategoryTooltip category={node.category}>
-            <Chip className="shrink-0">{node.category}</Chip>
-          </CategoryTooltip>
+          <KnowledgeCategoryChips node={node} className="shrink-0" />
         </div>
 
         <MarkdownContent className="mt-4">{node.definition}</MarkdownContent>

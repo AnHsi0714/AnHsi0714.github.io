@@ -433,5 +433,78 @@
     ],
     "openProcessingUrl": "https://openprocessing.org/@u455151/3027363",
     "description": "一條鬼走過的路。"
+  },
+  {
+    "slug": "InvisibleWarTime",
+    "title": "無形之戰：時間",
+    "date": "261206",
+    "images": [
+      "/images/gallery/InvisibleWarTime0.webp",
+      "/images/gallery/InvisibleWarTime1.webp",
+      "/images/gallery/InvisibleWarTime2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3078130",
+    "description": "每枚棋子揣著自己的鐘，隨著倒數計時移動。沒有誰下令，也沒有誰在下這盤棋，可每一次落定，敵意就重新牽起一條線：單向的凝視是一縷細絲，彼此的對峙則黑白交錯。戰爭從不現身，只在棋子與棋子之間，留下它的形狀。"
+  },
+  {
+    "slug": "InvisibleWarStalemate",
+    "title": "無形之戰：牽制",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarStalemate0.webp",
+      "/images/gallery/InvisibleWarStalemate1.webp",
+      "/images/gallery/InvisibleWarStalemate2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079432",
+    "description": "時辰已到，被盯上的棋子們，彼此牽動，像漣漪一圈圈往外擴散。"
+  },
+  {
+    "slug": "InvisibleWarContention",
+    "title": "無形之戰：爭奪",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarContention0.webp",
+      "/images/gallery/InvisibleWarContention1.webp",
+      "/images/gallery/InvisibleWarContention2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079448",
+    "description": "不再滿足於觀察，腳下的大地才是一切。馬兒、戰車一再踏過，土地越染越深；敵人一來，那顏色一點點褪去，褪盡了易主。黑與白在灰色的棋盤上相互侵蝕、反覆拉鋸，最後留下的不是勝負，而是戰場的蹤跡。"
+  },
+  {
+    "slug": "InvisibleWarBattlefield",
+    "title": "無形之戰：戰場",
+    "date": "261208",
+    "images": [
+      "/images/gallery/InvisibleWarBattlefield0.webp",
+      "/images/gallery/InvisibleWarBattlefield1.webp",
+      "/images/gallery/InvisibleWarBattlefield2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079492",
+    "description": "生靈塗炭，休養生息。樹林與湖泊逐漸成形，把平坦的棋盤變成一片有了地貌的土地，又是戰爭的開端。去路被截斷，直線的鋒芒被樹影擋下。同樣的規則落在不同的山河裡，是一片片戰場。"
+  },
+  {
+    "slug": "InvisibleWarConflict",
+    "title": "無形之戰：衝突",
+    "date": "261211",
+    "images": [
+      "/images/gallery/InvisibleWarConflict0.webp",
+      "/images/gallery/InvisibleWarConflict1.webp",
+      "/images/gallery/InvisibleWarConflict2.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079519",
+    "description": "無止盡的戰爭，總得有人來終結。看不見的手終於換成你的手。選擇戰場，與對手進行五十回合的拚搏，穿過森林、湖泊、麥田與山隘，去奪取最終榮耀。"
+  },
+  {
+    "slug": "EchoMonster",
+    "title": "Echo Monster",
+    "date": "261213",
+    "images": [
+      "/images/gallery/EchoMonster0.webp",
+      "/images/gallery/EchoMonster1.webp",
+      "/images/gallery/EchoMonster2.webp",
+      "/images/gallery/EchoMonster3.webp"
+    ],
+    "openProcessingUrl": "https://openprocessing.org/@u455151/3079204",
+    "description": "一顆蛋，等著被聲音喚醒。持續地出聲讓牠破殼，聲音的大小決定牠吃下多少星星、長得多大，聲音的高低長出花紋與尾巴，最後一聲替牠染上顏色。每個特徵一旦決定便不再更改，每隻小怪獸，都長成了呼喚牠的那串聲音的模樣。"
   }
 ]

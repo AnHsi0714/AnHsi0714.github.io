@@ -1,10 +1,13 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import artworksDataZh from "../../../content/artworks.json";
 import artworksDataEn from "../../../content/artworks.en.json";
 import type { Artwork } from "../../types/content";
 import sketches, { type SketchInteraction } from "./sketches";
 import { useWallAutoScroll } from "./useWallAutoScroll";
+import GalleryLineage from "./GalleryLineage";
+import { hasRelations } from "../../lib/artworkRelations";
+import { toThumbSrc } from "./thumb";
 import Button from "../../components/Button";
 import Chip from "../../components/Chip";
 import Input from "../../components/Input";
@@ -95,12 +98,6 @@ function PosterImage({
   );
 }
 
-// 展牆的格子最高只有 144px，不需要載入原圖；轉檔腳本（scripts/optimize-gallery-images.mjs）
-// 會為每張 .webp 另外產生 .thumb.webp。不是 .webp 的路徑（理論上不會有）原樣回傳。
-function toThumbSrc(src: string) {
-  return src.endsWith(".webp") ? src.replace(/\.webp$/, ".thumb.webp") : src;
-}
-
 export default function GalleryGrid() {
   const { t } = useTranslation();
   useDocumentTitle(`${t.gallery.title} · Cheng An Hsi`, t.gallery.subtitle);
@@ -115,22 +112,57 @@ export default function GalleryGrid() {
   // 從作品詳細頁按「回畫廊」回來時，GalleryDetail.tsx 會透過 Link state 帶上
   // 剛剛看的那件作品 slug，讓展牆回到原本的位置，而不是每次都從頭開始。
   const location = useLocation();
+
+  // 某件作品的脈絡圖放在網址（?lineage=slug），從作品頁「回畫廊」時才能回到這張圖；
+  // slug 不存在或沒有任何關係就當作沒帶，照常顯示展牆
+  const [searchParams, setSearchParams] = useSearchParams();
+  const lineageParam = searchParams.get("lineage");
+  const lineageArtwork =
+    lineageParam && hasRelations(lineageParam)
+      ? artworks.find((a) => a.slug === lineageParam)
+      : undefined;
   const focusSlug = (location.state as { focusSlug?: string } | null)
     ?.focusSlug;
 
   // 縮圖直接連到互動作品（見下方 tile 的 <Link>）；作品名稱另外開說明卡片，
-  // 只有寫了介紹的作品名稱才可以點。
+  // 寫了介紹或有作品脈絡可看的作品名稱才可以點。
   const [introSlug, setIntroSlug] = useState<string | null>(null);
   const introArtwork = artworks.find((a) => a.slug === introSlug);
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
-  const [titleQuery, setTitleQuery] = useState("");
-  const [selectedTags, setSelectedTags] = useState<ArtworkTag[]>([]);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
+  // 篩選條件跟文章、專案列表一樣放在網址參數：縮圖直接連到互動作品，看完回來時
+  // 列表重新掛載也能從網址還原。用 replace 更新，避免每次調整都多一筆瀏覽紀錄；
+  // flushSync 讓搜尋框同步更新，不然 router 的 startTransition 會打斷注音等輸入法的組字。
+  // 用函式形式從 prev 改，才不會蓋掉同在網址上的 lineage 參數。
+  const updateParam = useCallback(
+    (key: string, value: string, defaultValue: string) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          if (value === defaultValue) params.delete(key);
+          else params.set(key, value);
+          return params;
+        },
+        { replace: true, flushSync: true },
+      );
+    },
+    [setSearchParams],
+  );
+  const titleQuery = searchParams.get("q") ?? "";
+  const tagsParam = searchParams.get("tags") ?? "";
+  // 網址可能被手動改過，只留下真的存在的標籤
+  const selectedTags = useMemo(
+    () =>
+      tagsParam
+        .split(",")
+        .filter((tag): tag is ArtworkTag => Object.hasOwn(TAG_LABELS, tag)),
+    [tagsParam, TAG_LABELS],
+  );
+  const dateFrom = searchParams.get("from") ?? "";
+  const dateTo = searchParams.get("to") ?? "";
   // 預設「最久」：維持展牆原本從最早走到最新的動線。
-  const [sortOrder, setSortOrder] = useState<SortOrder>("oldest");
+  const sortOrder: SortOrder = searchParams.get("sort") === "newest" ? "newest" : "oldest";
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -147,9 +179,17 @@ export default function GalleryGrid() {
   }, [isFilterOpen]);
 
   const toggleTag = (tag: ArtworkTag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
-    );
+    const next = selectedTags.includes(tag)
+      ? selectedTags.filter((item) => item !== tag)
+      : [...selectedTags, tag];
+    updateParam("tags", next.join(","), "");
+  };
+
+  // 開作品脈絡時保留目前的篩選，按「回展牆」只拿掉 lineage，篩選還在
+  const lineageHref = (slug: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("lineage", slug);
+    return `/gallery?${params}`;
   };
 
   const activeFilterCount =
@@ -213,90 +253,111 @@ export default function GalleryGrid() {
   return (
     <section className={styles.room}>
       <div className={styles.header}>
-        <h1>{t.gallery.title}</h1>
-        <p className={styles.tagline}>
-          {t.gallery.tagline.before}
-          <RotatingWord
-            words={t.gallery.tagline.words}
-            after={t.gallery.tagline.after}
-          />
-        </p>
-        <p>{t.gallery.subtitle}</p>
-
-        <div className="relative mt-4 inline-block" ref={filterRef}>
-          <Button
-            type="button"
-            variant="secondary"
-            size="sm"
-            onClick={() => setIsFilterOpen((prev) => !prev)}
-          >
-            {t.common.filterSort}{activeFilterCount > 0 ? `（${activeFilterCount}）` : ""}
-          </Button>
-
-          {isFilterOpen && (
-            <div className="absolute left-0 top-full z-20 mt-2 w-[min(36rem,90vw)] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-lg">
-              <div className="flex flex-wrap items-end gap-4">
-                <Input
-                  label={t.common.searchTitle}
-                  placeholder={t.common.keywordPlaceholder}
-                  value={titleQuery}
-                  onChange={(event) => setTitleQuery(event.target.value)}
-                  className="w-40"
-                />
-                <Input
-                  label={t.common.startDate}
-                  type="date"
-                  value={dateFrom}
-                  onChange={(event) => setDateFrom(event.target.value)}
-                />
-                <Input
-                  label={t.common.endDate}
-                  type="date"
-                  value={dateTo}
-                  onChange={(event) => setDateTo(event.target.value)}
-                />
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {allTags.map((tag) => (
-                  <Chip
-                    key={tag}
-                    clickable
-                    selected={selectedTags.includes(tag)}
-                    onClick={() => toggleTag(tag)}
-                  >
-                    {TAG_LABELS[tag]}
-                  </Chip>
-                ))}
-              </div>
-
-              <div className="mt-4 flex items-center gap-2">
-                <span className="text-sm font-medium text-[var(--color-text)]">
-                  {t.common.sort}
-                </span>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={sortOrder === "oldest" ? "primary" : "secondary"}
-                  onClick={() => setSortOrder("oldest")}
-                >
-                  {t.common.oldest}
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={sortOrder === "newest" ? "primary" : "secondary"}
-                  onClick={() => setSortOrder("newest")}
-                >
-                  {t.common.newest}
-                </Button>
-              </div>
+        {lineageArtwork ? (
+          <>
+            <h1>{t.gallery.lineage.title(lineageArtwork.title)}</h1>
+            <p>{t.gallery.lineage.intro}</p>
+            <div className="mt-4">
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => updateParam("lineage", "", "")}
+              >
+                {t.gallery.lineage.backToWall}
+              </Button>
             </div>
-          )}
-        </div>
+          </>
+        ) : (
+          <>
+            <h1>{t.gallery.title}</h1>
+            <p className={styles.tagline}>
+              {t.gallery.tagline.before}
+              <RotatingWord
+                words={t.gallery.tagline.words}
+                after={t.gallery.tagline.after}
+              />
+            </p>
+            <p>{t.gallery.subtitle}</p>
+
+            <div className="relative mt-4 inline-block" ref={filterRef}>
+              <Button
+                type="button"
+                variant="secondary"
+                size="sm"
+                onClick={() => setIsFilterOpen((prev) => !prev)}
+              >
+                {t.common.filterSort}{activeFilterCount > 0 ? `（${activeFilterCount}）` : ""}
+              </Button>
+
+              {isFilterOpen && (
+                <div className="absolute left-0 top-full z-20 mt-2 w-[min(36rem,90vw)] rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)] p-4 shadow-lg">
+                  <div className="flex flex-wrap items-end gap-4">
+                    <Input
+                      label={t.common.searchTitle}
+                      placeholder={t.common.keywordPlaceholder}
+                      value={titleQuery}
+                      onChange={(event) => updateParam("q", event.target.value, "")}
+                      className="w-40"
+                    />
+                    <Input
+                      label={t.common.startDate}
+                      type="date"
+                      value={dateFrom}
+                      onChange={(event) => updateParam("from", event.target.value, "")}
+                    />
+                    <Input
+                      label={t.common.endDate}
+                      type="date"
+                      value={dateTo}
+                      onChange={(event) => updateParam("to", event.target.value, "")}
+                    />
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {allTags.map((tag) => (
+                      <Chip
+                        key={tag}
+                        clickable
+                        selected={selectedTags.includes(tag)}
+                        onClick={() => toggleTag(tag)}
+                      >
+                        {TAG_LABELS[tag]}
+                      </Chip>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 flex items-center gap-2">
+                    <span className="text-sm font-medium text-[var(--color-text)]">
+                      {t.common.sort}
+                    </span>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={sortOrder === "oldest" ? "primary" : "secondary"}
+                      onClick={() => updateParam("sort", "oldest", "oldest")}
+                    >
+                      {t.common.oldest}
+                    </Button>
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={sortOrder === "newest" ? "primary" : "secondary"}
+                      onClick={() => updateParam("sort", "newest", "oldest")}
+                    >
+                      {t.common.newest}
+                    </Button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
 
-      {visibleArtworks.length === 0 ? (
+      {lineageArtwork ? (
+        <GalleryLineage artworks={artworks} focusSlug={lineageArtwork.slug} />
+      ) : visibleArtworks.length === 0 ? (
         <div className="flex flex-1 items-center justify-center p-8">
           <EmptyState
             title={t.gallery.noMatch}
@@ -333,7 +394,7 @@ export default function GalleryGrid() {
                       aspect={getAspect(slot.artwork)}
                     />
                   </Link>
-                  {slot.artwork.description ? (
+                  {slot.artwork.description || hasRelations(slot.artwork.slug) ? (
                     <button
                       type="button"
                       className={`${styles.tileName} ${styles.tileNameClickable}`}
@@ -365,10 +426,23 @@ export default function GalleryGrid() {
             <p className="mt-0.5 text-xs tracking-widest text-[var(--color-text-muted)]">
               {introArtwork.date} · p5.js
             </p>
-            <hr className="my-3 border-[var(--color-border)]" />
-            <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
-              {introArtwork.description}
-            </p>
+            {introArtwork.description && (
+              <>
+                <hr className="my-3 border-[var(--color-border)]" />
+                <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
+                  {introArtwork.description}
+                </p>
+              </>
+            )}
+            {hasRelations(introArtwork.slug) && (
+              <Link
+                to={lineageHref(introArtwork.slug)}
+                onClick={() => setIntroSlug(null)}
+                className="mt-4 inline-block text-sm font-medium text-[var(--color-primary)] underline decoration-dotted underline-offset-4 hover:decoration-solid"
+              >
+                {t.gallery.lineage.open}
+              </Link>
+            )}
           </div>
         </Modal>
       )}

@@ -255,6 +255,7 @@ values ('party-2026', now() + interval '7 days');
 
 **實作現況備註：**
 
+- **作品脈絡圖**（`/gallery?lineage=<slug>`，`GalleryLineage.tsx`）：從展牆說明卡或作品詳細頁的「查看作品脈絡」進入，只畫那件作品所在的家族，並框出那一件；沒有任何關係的作品不會出現這個連結。關係資料在 `content/artwork-relations.json`，每筆 `{ from, to, type }`，`type` 是 `fork`（直接改程式碼）或 `concept`（想法延伸）。關係跟語言無關，所以刻意只放一份檔案，不像 `artworks.json` 分中英兩份，避免兩份對不齊。`lib/artworkRelations.ts` 的 `buildLineage()` 把有關係的作品分成家族（連通分量），每件挑一條關係當主幹（fork 優先）排成由上往下的樹，主幹畫直角折線、其餘關係畫曲線；slug 打錯或指向自己的關係會被略過並 `console.error`。作品詳細頁另外列出「衍生自／衍生作品／概念相關」。脈絡圖和展牆的篩選條件（`q`、`tags`、`from`、`to`、`sort`）都放在網址參數，`/gallery` 加進 `listReturn.ts` 的列表路徑，從脈絡圖或篩選過的展牆點進作品、再按回畫廊會回到同一張圖或同樣的篩選；開脈絡圖（展牆說明卡或作品詳細頁的連結都會帶上目前的篩選）和按「回展牆」只增減 `lineage`，篩選條件不受影響。
 - 列表頁最後做成「橫向展場房間」（`GalleryGrid.tsx`）而非 grid：每件作品是一張隨機挑選的靜態截圖掛在畫框裡（呼應生成式作品每次執行都不同），滾輪垂直捲動轉橫向、scroll-snap 置中、聚光燈點亮中央那件；第 2 點的 hover 影片預覽**未實作**（靜態截圖＋燈光氛圍已足夠，先不做）。房間高度鎖一個視窗高（無頁面垂直捲軸）、畫框中心對齊視窗正中、橫向捲軸貼齊視窗底邊。
 - `SketchEntry` 除了 `factory`/`aspect` 還宣告 `interactions`（`click-regenerate`／`drag-draw`／`keyboard-game`／`button-game`／`drag-physics`）與 `saveKey`（存檔鍵覆寫，預設 S），詳細頁據此組出操作提示文字；互動類型同時是列表頁篩選器的分類來源。
 - 「金屬碰撞」引入 matter-js（npm 依賴，非 CDN 注入）做剛體物理；物理引擎只靠 draw() 裡的 `Engine.update()` 驅動、不跑 Runner，p5 instance `remove()` 後整個物理世界跟著被 GC，不需要額外清理。
@@ -331,6 +332,7 @@ values ('party-2026', now() + interval '7 days');
 │   ├── dreams.json
 │   ├── projects.json          # 含 tags/collaborators/period/advisor/date 欄位
 │   ├── artworks.json
+│   ├── artwork-relations.json # 作品間的 fork／概念延伸關係，只有一份（跟語言無關），見下方畫廊段落的作品脈絡圖
 │   └── glossary.json          # 名詞解釋，見 §3-A；articles/projects 長文用 <span data-term="id"> 標記引用
 ├── docs/
 │   ├── ARCHITECTURE.md
@@ -351,6 +353,7 @@ values ('party-2026', now() + interval '7 days');
 │   │   ├── gallery/
 │   │   │   ├── GalleryGrid.tsx
 │   │   │   ├── GalleryDetail.tsx
+│   │   │   ├── GalleryLineage.tsx  # 單件作品的脈絡圖（/gallery?lineage=slug）
 │   │   │   └── sketches/        # 搬遷後的 p5.js instance-mode 模組
 │   │   ├── articles/
 │   │   │   ├── Articles.tsx
