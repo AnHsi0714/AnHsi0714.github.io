@@ -124,7 +124,9 @@ export default function Articles() {
           else params.set(key, value);
           return params;
         },
-        { replace: true },
+        // 搜尋框的值直接讀網址參數；router 預設把網址更新包在 startTransition 裡延後 render，
+        // 輸入框會先被改回舊值，打斷注音等輸入法的組字。flushSync 讓這次更新同步完成。
+        { replace: true, flushSync: true },
       );
     },
     [setSearchParams],
