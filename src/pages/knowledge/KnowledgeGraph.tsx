@@ -397,14 +397,33 @@ function EdgeLine({ edge, positions, isActive, isDimmed, color, activeColor }: E
   );
 }
 
+type Vec3 = [number, number, number];
+
+// 從圖譜點進知識點再返回時，這個元件會重新掛載，state 全部歸零：分類收回去、
+// 物理模擬重跑成不同的版面、視角回到預設。所以把這些存在 module scope，
+// 回來時還原成離開前的樣子；跟列表的篩選記憶（lib/listReturn.ts）一樣，重新整理才重置。
+const savedView: {
+  expandedCategories: Set<string>;
+  seedPositions: Record<string, Point3>;
+  layout: { key: string; positions: Record<string, Point3> } | null;
+  camera: { position: Vec3; target: Vec3 } | null;
+} = { expandedCategories: new Set(), seedPositions: {}, layout: null, camera: null };
+
 export default function KnowledgeGraph() {
   const { t } = useTranslation();
   useDocumentTitle(`${t.knowledge.graphViewTitle} · Cheng An Hsi`, t.knowledge.graphViewSubtitle);
   const navigate = useNavigate();
   const allNodes = usePublishedKnowledgeNodes();
   const [activeId, setActiveId] = useState<string | null>(null);
-  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
-  const positionsRef = useRef<Record<string, Point3>>({});
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(
+    () => new Set(savedView.expandedCategories),
+  );
+  const positionsRef = useRef<Record<string, Point3>>(savedView.seedPositions);
+  // 只在掛載時讀一次：之後每次 render 傳同一個參照，OrbitControls 才不會在 hover 等
+  // 重新 render 時把使用者拖過的視角重設回去
+  const [initialCamera] = useState<{ position: Vec3; target: Vec3 }>(
+    () => savedView.camera ?? { position: [0, 0, ANCHOR_RADIUS * 2.6], target: [0, 0, 0] },
+  );
   const edgeColor = useCssColor("--color-border", "#cecece");
   const activeEdgeColor = useCssColor("--color-primary", "#2f4f4f");
 
@@ -413,6 +432,7 @@ export default function KnowledgeGraph() {
       const next = new Set(prev);
       if (next.has(category)) next.delete(category);
       else next.add(category);
+      savedView.expandedCategories = next;
       return next;
     });
   };
@@ -501,12 +521,17 @@ export default function KnowledgeGraph() {
   // visibleEdges 物件參照，避免切換語言時 usePublishedKnowledgeNodes() 換新物件參照
   // 就觸發重新跑物理模擬
   const positions = useMemo(
-    () => computeLayout3D(visibleNodes, visibleEdges, positionsRef.current),
+    () =>
+      savedView.layout?.key === layoutKey
+        ? savedView.layout.positions
+        : computeLayout3D(visibleNodes, visibleEdges, positionsRef.current),
     [layoutKey],
   );
 
   useEffect(() => {
     positionsRef.current = { ...positionsRef.current, ...positions };
+    savedView.seedPositions = positionsRef.current;
+    savedView.layout = { key: layoutKey, positions };
   }, [positions]);
 
   const neighborIds = useMemo(() => {
@@ -577,7 +602,10 @@ export default function KnowledgeGraph() {
       </div>
 
       <div className={styles.canvas}>
-        <Canvas camera={{ position: [0, 0, ANCHOR_RADIUS * 2.6], fov: 50 }} gl={{ alpha: true }}>
+        <Canvas
+          camera={{ position: initialCamera.position, fov: 50 }}
+          gl={{ alpha: true }}
+        >
           {visibleEdges.map((edge) => {
             const isActive = activeId != null && (edge.a === activeId || edge.b === activeId);
             const isDimmed = activeId != null && !isActive;
@@ -619,6 +647,15 @@ export default function KnowledgeGraph() {
             dampingFactor={0.15}
             minDistance={ANCHOR_RADIUS * 1.1}
             maxDistance={ANCHOR_RADIUS * 5}
+            target={initialCamera.target}
+            onChange={(event) => {
+              if (!event) return;
+              const { object, target } = event.target;
+              savedView.camera = {
+                position: [object.position.x, object.position.y, object.position.z],
+                target: [target.x, target.y, target.z],
+              };
+            }}
           />
         </Canvas>
       </div>
