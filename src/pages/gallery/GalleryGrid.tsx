@@ -15,6 +15,7 @@ import EmptyState from "../../components/EmptyState";
 import Modal from "../../components/Modal";
 import Skeleton from "../../components/Skeleton";
 import RotatingWord from "../../components/RotatingWord";
+import TableOfContents from "../../components/TableOfContents";
 import styles from "./GalleryGrid.module.scss";
 import { useLocalized } from "../../lib/localized";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
@@ -252,6 +253,16 @@ export default function GalleryGrid() {
 
   return (
     <section className={styles.room}>
+      {/* 脈絡圖有自己的「回展牆」，只在展牆顯示回 Playground；展場有自己的底色，
+          按鈕改透明、線條用展場標題色 */}
+      {!lineageArtwork && (
+        <TableOfContents
+          title=""
+          sections={[]}
+          backLink={{ to: "/playground", label: t.playground.miniWorks.backToPlayground }}
+          tint="var(--room-header-title)"
+        />
+      )}
       <div className={styles.header}>
         {lineageArtwork ? (
           <>

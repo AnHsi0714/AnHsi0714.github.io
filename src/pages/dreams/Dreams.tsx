@@ -4,6 +4,7 @@ import Card from '../../components/Card'
 import EmptyState from '../../components/EmptyState'
 import ProgressBar from '../../components/ProgressBar'
 import Reveal from '../../components/Reveal'
+import TableOfContents from '../../components/TableOfContents'
 import type { Dream } from '../../types/content'
 import { useLocalized } from '../../lib/localized'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -23,6 +24,12 @@ export default function Dreams() {
 
   return (
     <section>
+      <TableOfContents
+        title=""
+        sections={[]}
+        backLink={{ to: '/playground', label: t.playground.miniWorks.backToPlayground }}
+      />
+
       <Reveal>
         <h1 className="text-2xl font-bold">{t.dreams.title}</h1>
         <p className="mt-2 text-[var(--color-text-muted)]">{t.dreams.subtitle}</p>
