@@ -207,6 +207,18 @@ export interface Strings {
     // living 作品在作品詳細頁的操作提示裡額外加一句，跟 hints 分開放
     // （不是互動說明，是告訴觀者不用做任何事，畫面自己會變）。
     livingHint: string;
+    // 單一作品的脈絡圖（/gallery?lineage=slug）：從說明卡或作品頁進入，只畫這件所在的家族
+    lineage: {
+      title: (name: string) => string;
+      open: string;
+      backToWall: string;
+      intro: string;
+      fork: string;
+      concept: string;
+      forkedFrom: string;
+      forks: string;
+      concepts: string;
+    };
   };
   dreams: {
     title: string;
@@ -520,6 +532,18 @@ export const strings: Record<"zh" | "en", Strings> = {
         "mouse-move": "不用點擊，移動滑鼠游標就會改變畫面",
       },
       livingHint: "畫面會持續自行變化，靜靜看著就好",
+      lineage: {
+        title: (name: string) => `「${name}」的作品脈絡`,
+        open: "查看作品脈絡 →",
+        backToWall: "← 回展牆",
+        intro:
+          "實線是直接 fork 程式碼改出來的，虛線是概念上的延伸；點作品進入互動版本。",
+        fork: "fork（程式衍生）",
+        concept: "概念延伸",
+        forkedFrom: "衍生自",
+        forks: "衍生作品",
+        concepts: "概念相關",
+      },
     },
     dreams: {
       title: "夢想",
@@ -868,6 +892,18 @@ export const strings: Record<"zh" | "en", Strings> = {
           "No clicking needed, just move the cursor to change the canvas",
       },
       livingHint: "The piece keeps changing on its own, just watch",
+      lineage: {
+        title: (name: string) => `The lineage of “${name}”`,
+        open: "View its lineage →",
+        backToWall: "← Back to the wall",
+        intro:
+          "Solid lines are direct forks of the code, dashed lines are conceptual extensions; click a work to open its interactive version.",
+        fork: "Fork (derived code)",
+        concept: "Concept",
+        forkedFrom: "Forked from",
+        forks: "Forks",
+        concepts: "Related concepts",
+      },
     },
     dreams: {
       title: "Dreams",

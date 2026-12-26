@@ -77,6 +77,17 @@ export interface Artwork {
   description?: string;
 }
 
+// fork：直接拿另一件的程式碼改出來；concept：想法上的延伸，程式各自獨立。
+export type ArtworkRelationType = "fork" | "concept";
+
+// content/artwork-relations.json 的一筆：from 是來源（較早的那件），to 是延伸出來的那件。
+// 關係跟語言無關，所以只有一份檔案，不像 artworks.json 分中英兩份。
+export interface ArtworkRelation {
+  from: string;
+  to: string;
+  type: ArtworkRelationType;
+}
+
 export type KnowledgeStatus = "draft" | "published";
 
 export type KnowledgeRelationType =

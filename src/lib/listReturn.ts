@@ -3,7 +3,7 @@
 // 直接導過去會丟掉列表的篩選；改用 listReturnPath() 補回離開時的參數，
 // 捲動位置的還原（App.tsx 以 pathname+search 為鍵）也會因此對得上。
 // 放在 module scope：App 只掛載一次，需要跨路由切換存活；重新整理就重置，和捲動記錄一致。
-const LIST_PATHS = new Set(["/articles", "/projects", "/knowledge"]);
+const LIST_PATHS = new Set(["/articles", "/projects", "/knowledge", "/gallery"]);
 const lastSearchByListPath = new Map<string, string>();
 
 export function rememberListSearch(pathname: string, search: string) {

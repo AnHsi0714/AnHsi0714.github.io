@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ### Bilingual content: two different mechanisms, not one
 
 - JSON content (`projects.json`, `dreams.json`, `artworks.json`, `knowledge.json`, `experience.json`, `namecard.json`) ships as **paired files**: `foo.json` (zh) and `foo.en.json` (en), same shape, matched by **array index**, not by slug — editing one language's array without mirroring the same-index edit in the other desyncs them.
+- Exception: `content/artwork-relations.json` (fork / concept links between gallery artworks, keyed by slug) is deliberately a **single** file with no `.en.json` pair, because the relations are language-independent. Unknown slugs are skipped with a `console.error` at load (`src/lib/artworkRelations.ts`).
 - Markdown content (`content/articles/`, `content/projects/`, `content/knowledge/`) is **folder-split**: `zh/<category>/<slug>.md` and `en/<category>/<slug>.md` as separate files sharing the same slug (not a `.en.md` suffix). `src/lib/markdown.ts` has the shared frontmatter parser used by `lib/articles.ts` and `lib/projects.ts`.
 - Which language renders is `useLocalized(zh, en)` (`src/lib/localized.ts`), reading `LanguageContext`. This is unrelated to UI-string i18n: `src/i18n/strings.ts` is a single large bilingual object of interface strings (labels, buttons, filter text), consumed via `useTranslation()` — content localization and UI-string i18n are two separate systems that happen to both key off the same `LanguageContext`.
 

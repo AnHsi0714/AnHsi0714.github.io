@@ -166,3 +166,45 @@ a.openProcessing {
   z-index: 1;
   color: #a3a3a9;
 }
+
+/* 衍生自／衍生作品／概念相關：跟上面的說明文字同一套舞台灰，連結稍亮一階 */
+.relations {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #a3a3a9;
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  a {
+    color: #d4d4d8;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration-style: solid;
+    }
+  }
+}
+
+.lineageLink {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #d4d4d8;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-style: solid;
+  }
+}
