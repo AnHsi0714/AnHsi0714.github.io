@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import artworksDataZh from "../../../content/artworks.json";
 import artworksDataEn from "../../../content/artworks.en.json";
@@ -131,12 +131,38 @@ export default function GalleryGrid() {
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
-  const [titleQuery, setTitleQuery] = useState("");
-  const [selectedTags, setSelectedTags] = useState<ArtworkTag[]>([]);
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
+  // 篩選條件跟文章、專案列表一樣放在網址參數：縮圖直接連到互動作品，看完回來時
+  // 列表重新掛載也能從網址還原。用 replace 更新，避免每次調整都多一筆瀏覽紀錄；
+  // flushSync 讓搜尋框同步更新，不然 router 的 startTransition 會打斷注音等輸入法的組字。
+  // 用函式形式從 prev 改，才不會蓋掉同在網址上的 lineage 參數。
+  const updateParam = useCallback(
+    (key: string, value: string, defaultValue: string) => {
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+          if (value === defaultValue) params.delete(key);
+          else params.set(key, value);
+          return params;
+        },
+        { replace: true, flushSync: true },
+      );
+    },
+    [setSearchParams],
+  );
+  const titleQuery = searchParams.get("q") ?? "";
+  const tagsParam = searchParams.get("tags") ?? "";
+  // 網址可能被手動改過，只留下真的存在的標籤
+  const selectedTags = useMemo(
+    () =>
+      tagsParam
+        .split(",")
+        .filter((tag): tag is ArtworkTag => Object.hasOwn(TAG_LABELS, tag)),
+    [tagsParam, TAG_LABELS],
+  );
+  const dateFrom = searchParams.get("from") ?? "";
+  const dateTo = searchParams.get("to") ?? "";
   // 預設「最久」：維持展牆原本從最早走到最新的動線。
-  const [sortOrder, setSortOrder] = useState<SortOrder>("oldest");
+  const sortOrder: SortOrder = searchParams.get("sort") === "newest" ? "newest" : "oldest";
 
   useEffect(() => {
     if (!isFilterOpen) return;
@@ -153,9 +179,17 @@ export default function GalleryGrid() {
   }, [isFilterOpen]);
 
   const toggleTag = (tag: ArtworkTag) => {
-    setSelectedTags((prev) =>
-      prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag],
-    );
+    const next = selectedTags.includes(tag)
+      ? selectedTags.filter((item) => item !== tag)
+      : [...selectedTags, tag];
+    updateParam("tags", next.join(","), "");
+  };
+
+  // 開作品脈絡時保留目前的篩選，按「回展牆」只拿掉 lineage，篩選還在
+  const lineageHref = (slug: string) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("lineage", slug);
+    return `/gallery?${params}`;
   };
 
   const activeFilterCount =
@@ -228,7 +262,7 @@ export default function GalleryGrid() {
                 type="button"
                 variant="secondary"
                 size="sm"
-                onClick={() => setSearchParams({}, { replace: true })}
+                onClick={() => updateParam("lineage", "", "")}
               >
                 {t.gallery.lineage.backToWall}
               </Button>
@@ -263,20 +297,20 @@ export default function GalleryGrid() {
                       label={t.common.searchTitle}
                       placeholder={t.common.keywordPlaceholder}
                       value={titleQuery}
-                      onChange={(event) => setTitleQuery(event.target.value)}
+                      onChange={(event) => updateParam("q", event.target.value, "")}
                       className="w-40"
                     />
                     <Input
                       label={t.common.startDate}
                       type="date"
                       value={dateFrom}
-                      onChange={(event) => setDateFrom(event.target.value)}
+                      onChange={(event) => updateParam("from", event.target.value, "")}
                     />
                     <Input
                       label={t.common.endDate}
                       type="date"
                       value={dateTo}
-                      onChange={(event) => setDateTo(event.target.value)}
+                      onChange={(event) => updateParam("to", event.target.value, "")}
                     />
                   </div>
 
@@ -301,7 +335,7 @@ export default function GalleryGrid() {
                       type="button"
                       size="sm"
                       variant={sortOrder === "oldest" ? "primary" : "secondary"}
-                      onClick={() => setSortOrder("oldest")}
+                      onClick={() => updateParam("sort", "oldest", "oldest")}
                     >
                       {t.common.oldest}
                     </Button>
@@ -309,7 +343,7 @@ export default function GalleryGrid() {
                       type="button"
                       size="sm"
                       variant={sortOrder === "newest" ? "primary" : "secondary"}
-                      onClick={() => setSortOrder("newest")}
+                      onClick={() => updateParam("sort", "newest", "oldest")}
                     >
                       {t.common.newest}
                     </Button>
@@ -402,7 +436,7 @@ export default function GalleryGrid() {
             )}
             {hasRelations(introArtwork.slug) && (
               <Link
-                to={`/gallery?lineage=${introArtwork.slug}`}
+                to={lineageHref(introArtwork.slug)}
                 onClick={() => setIntroSlug(null)}
                 className="mt-4 inline-block text-sm font-medium text-[var(--color-primary)] underline decoration-dotted underline-offset-4 hover:decoration-solid"
               >

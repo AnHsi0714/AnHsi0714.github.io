@@ -56,6 +56,13 @@ export default function GalleryDetail() {
     };
   }, [sketchEntry]);
 
+  // 帶上離開展牆時的篩選再加 lineage，從脈絡圖按「回展牆」才會回到原本篩選過的展牆
+  const lineageHref = (slug: string) => {
+    const params = new URLSearchParams(listReturnPath("/gallery").split("?")[1] ?? "");
+    params.set("lineage", slug);
+    return `/gallery?${params}`;
+  };
+
   if (!artwork) {
     return (
       <section className={styles.stage}>
@@ -135,7 +142,7 @@ export default function GalleryDetail() {
                 </div>
               ))}
             </dl>
-            <Link to={`/gallery?lineage=${artwork.slug}`} className={styles.lineageLink}>
+            <Link to={lineageHref(artwork.slug)} className={styles.lineageLink}>
               {t.gallery.lineage.open}
             </Link>
           </>
