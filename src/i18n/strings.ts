@@ -254,6 +254,8 @@ export interface Strings {
     searchPlaceholder: string;
     allCategories: string;
     categoryNames: Record<string, string>;
+    subcategoryNames: Record<string, string>;
+    allSubcategories: string;
     noMatch: string;
     tryAdjustFilter: string;
     notFoundTitle: string;
@@ -583,7 +585,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       allCategories: "全部分類",
       categoryNames: {
         ALGO: "演算法",
-        DA: "數據分析",
+        DA: "資料分析",
         DB: "資料庫",
         EVAL: "評估",
         FLT: "形式語言理論",
@@ -594,6 +596,18 @@ export const strings: Record<"zh" | "en", Strings> = {
         RES: "研究方法",
         WEB: "網頁開發",
       },
+      // 依這裡的順序排子領域篩選
+      subcategoryNames: {
+        management: "管理",
+        risk: "風險與治理",
+        marketing: "行銷",
+        economy: "經濟",
+        http: "網路與 HTTP",
+        backend: "後端",
+        frontend: "前端",
+        rxjs: "RxJS",
+      },
+      allSubcategories: "全部子領域",
       noMatch: "沒有符合條件的知識點",
       tryAdjustFilter: "試試調整搜尋或分類篩選。",
       notFoundTitle: "找不到這個知識點",
@@ -958,6 +972,17 @@ export const strings: Record<"zh" | "en", Strings> = {
         RES: "Research Methods",
         WEB: "Web Development",
       },
+      subcategoryNames: {
+        management: "Management",
+        risk: "Risk & Governance",
+        marketing: "Marketing",
+        economy: "Economy",
+        http: "Networking & HTTP",
+        backend: "Backend",
+        frontend: "Frontend",
+        rxjs: "RxJS",
+      },
+      allSubcategories: "All subfields",
       noMatch: "No knowledge nodes match these filters",
       tryAdjustFilter: "Try adjusting the search or category filter.",
       notFoundTitle: "Knowledge node not found",
