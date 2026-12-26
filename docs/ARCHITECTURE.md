@@ -62,8 +62,8 @@ GitHub Actions ──► GitHub Pages
 | `/`                                    | 首頁（打字機輪播文字、精選專案與文章）                       |
 | `/about`                               | 關於、研究興趣、履歷                                         |
 | `/experience`                          | 經歷時間軸                                                   |
-| `/projects`、`/projects/:slug`         | 專案列表（搜尋、標籤、狀態、精選、日期篩選與排序）與專案頁 |
-| `/articles`、`/articles/:slug`         | 文章列表（搜尋、section、評分、精選、日期篩選與排序）與文章頁 |
+| `/projects`、`/projects/:slug`         | 專案列表與專案頁                                             |
+| `/articles`、`/articles/:slug`         | 文章列表與文章頁                                             |
 | `/knowledge`、`/knowledge/:slug`       | 知識點列表與知識點頁（§5）                                   |
 | `/knowledge/graph`                     | 3D 知識圖譜（§5）                                            |
 | `/playground`                          | Playground 入口：畫廊、夢想清單、元件預覽、小作品            |
@@ -73,7 +73,7 @@ GitHub Actions ──► GitHub Pages
 | `/friends`、`/friends/create`          | 朋友創作牆與編輯器（已停用，§8）                             |
 | `/dev/*`                               | 開發工具：元件預覽、怪獸雕刻與展示                           |
 
-NavBar 只放主要區塊（關於、經歷、專案、文章、Playground、履歷）；畫廊、夢想從 Playground 進入。
+NavBar 只放主要區塊（關於、經歷、專案、文章、Playground、履歷）。畫廊、夢想、元件預覽從 Playground 進入，網址不在 `/playground` 底下，導覽列仍把它們算在 Playground。
 
 ---
 
@@ -124,18 +124,16 @@ NavBar 只放主要區塊（關於、經歷、專案、文章、Playground、履
 **知識圖譜（`KnowledgeGraph.tsx`）**：
 
 - 每個分類一開始收合成一顆 hub，點擊展開成各知識點；邊依關係類型上色，先備知識畫箭頭。
-- 3D 力導向布局同步跑固定次數迭代：節點互斥、邊當彈簧、節點被拉向分類錨點（分佈在球面上）。有子領域的節點改拉向分類錨點旁的子領域錨點，拉力也較強，聚成小叢。
+- 3D 力導向布局：節點互斥、邊當彈簧、節點被拉向分類錨點；有子領域的節點拉向子領域錨點，聚成小叢。
 - 展開的分類、節點位置、相機位置存在 module scope，從知識點返回時還原，重新整理才重置。
-- 全螢幕是蓋滿視窗的 fixed 疊層，瀏覽器支援時再把 `<html>` 切成全螢幕。不對圖譜元素本身全螢幕，因為分類 Tooltip 是 portal 到 body。
 
 ---
 
 ## 6. 列表、導覽與狀態記憶
 
-- **篩選存在網址參數**：文章、專案、知識點、畫廊的篩選與搜尋都在 query string，可以分享，上一頁也能還原。更新時用 `setSearchParams(..., { replace: true, flushSync: true })`：React Router v7 預設把導覽包在 startTransition 裡，搜尋框會在組字中被改回舊值，打斷注音輸入。
+- **篩選存在網址參數**：文章、專案、知識點、畫廊的篩選與搜尋都在 query string，可以分享，上一頁也能還原。更新時要加 `flushSync: true`，否則 React Router v7 的 transition 會打斷注音輸入。
 - **回列表**：`lib/listReturn.ts` 在 module scope 記住各列表最後的 query，「回列表」連結帶回去；捲動位置由 `App.tsx` 依 pathname + search 記憶與還原。
 - **瀏覽軌跡**：`TrailContext` 把看過的文章、知識點、專案存在 sessionStorage，頁面上方顯示最後幾站，跳回時還原捲動位置。
-- **錨點**：帶中文 hash 的網址先解碼再找元素；lazy 頁面還沒渲染時用 MutationObserver 等待，3 秒後放棄。
 
 ---
 
@@ -143,12 +141,11 @@ NavBar 只放主要區塊（關於、經歷、專案、文章、Playground、履
 
 作品從 OpenProcessing 搬過來，改寫成 p5.js instance mode（`src/pages/gallery/sketches/`），多個 sketch 才不會互相覆蓋全域的 `setup`／`draw`。
 
-- **展牆（`GalleryGrid.tsx`）**：橫向展場房間。每件作品掛一張隨機挑選的靜態截圖（呼應生成式作品每次執行都不同），滾輪轉成橫向捲動、scroll-snap 置中、聚光燈點亮中央那件。列表不掛任何即時 canvas。原本規劃的 hover 影片預覽沒有做，靜態截圖加燈光氛圍已足夠。
-- **作品頁（`GalleryDetail.tsx`）**：進入才動態 `import()` 對應的 sketch 並掛載，離開時 `remove()`，全站任何時刻最多一個活著的 p5 canvas。背景是深色展場加聚光燈（`radial-gradient`），日間用 `#2e2e35`、夜間用 `#0a0a0d`，避免淺色 NavBar 直接撞上純黑。
+- **展牆（`GalleryGrid.tsx`）**：橫向展場房間。每件作品掛一張隨機挑選的靜態截圖（呼應生成式作品每次執行都不同），滾輪轉成橫向捲動、scroll-snap 置中、聚光燈點亮中央那件。列表不掛任何即時 canvas。
+- **作品頁（`GalleryDetail.tsx`）**：進入才動態 `import()` 對應的 sketch 並掛載，離開時 `remove()`，全站任何時刻最多一個活著的 p5 canvas。
 - **`SketchEntry`**（`sketches/index.ts`，以 artwork 的 slug 為 key）：`factory`、`aspect`（畫布寬高比，作品頁依此限制尺寸）、`interactions`（click-regenerate／drag-draw／keyboard-game／button-game／drag-physics，作品頁的操作提示與展牆篩選都由此而來）、`saveKey`。
 - **作品脈絡圖（`/gallery?lineage=<slug>`，`GalleryLineage.tsx`）**：關係記在 `artwork-relations.json`，每筆 `{ from, to, type }`，`type` 是 `fork`（直接改程式碼）或 `concept`（想法延伸）。`lib/artworkRelations.ts` 把有關係的作品分成家族，每件挑一條關係當主幹（fork 優先）排成由上往下的樹；slug 打錯或指向自己的關係會被略過並 `console.error`。作品頁另外列出衍生自、衍生作品、概念相關。
 - **展牆篩選**（`q`、`tags`、`from`、`to`、`sort`）與 `lineage` 都在網址參數；開脈絡圖、按「回展牆」只增減 `lineage`，篩選不受影響。
-- 全版背景用負 margin 抵銷 `main` 的 padding，`min-height` 扣掉 NavBar 以 `ResizeObserver` 量出的 `--nav-h`（NavBar 會換行，高度不固定）。
 
 ---
 
