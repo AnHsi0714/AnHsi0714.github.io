@@ -41,6 +41,26 @@ main:focus-visible {
   outline: none;
 }
 
+/* 開場動畫（SiteIntro）：index.html 的 inline script 在 React 載入前標上 data-intro="pending"，
+   先用底色蓋住預先產生的頁面，避免內容先閃一下才開始畫。5 秒後自動撤掉，
+   萬一 JS 沒載入成功，頁面也不會一直被蓋住。NavBar 的 logo 要等動畫飛到才出現，但位置先留著。 */
+html[data-intro="pending"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: var(--color-bg);
+  animation: intro-cover-failsafe 0s 5s forwards;
+}
+@keyframes intro-cover-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+html[data-intro] [data-nav-logo] {
+  visibility: hidden;
+}
+
 /* 換頁轉場（NavBar 的連結帶 viewTransition）：只有內容淡入淡出，導覽列用固定的
    view-transition-name 留在原地；時間壓短，避免換頁變慢。 */
 ::view-transition-old(root),

@@ -52,6 +52,7 @@ GitHub Actions ──► GitHub Pages
 
 - 沒有執行期的資料請求：內容全部在 build 時打包，頁面切換不需要等 API。
 - `npm run build` = `tsc --noEmit` + `vite build` + prerender，是唯一的驗證步驟（repo 沒有測試框架）。
+- 開場動畫（`SiteIntro`）要不要播，由 `index.html` 的 inline script 在 React 載入前決定。prerender 時靠 `navigator.webdriver` 跳過，否則動畫畫面會被存進靜態 HTML。
 
 ---
 
