@@ -1,0 +1,87 @@
+// 首頁英文名的展開動畫（Home.tsx 的 UnfoldingName）：一開始只有 logo 字形的 C、A、H 貼在一起（就是 logo），
+// 再由三個字母各自往右長出 heng、n、si，三個字錯開一點時間；首字母從頭到尾都維持 logo 的字形。
+// 預設樣式就是展開完的樣子，動畫靠 fill-mode both 在開始前停在收合狀態，
+// 所以減少動態效果時只要拿掉動畫就好。
+
+// ghost 和 layer 疊在同一格：ghost 是看不見的展開後版本，先撐出最終寬度，
+// 不然手機上英文名會先擠在中文後面，長到一半才跳到下一行
+.unfold {
+  display: inline-grid;
+}
+
+.ghost,
+.layer {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.layer {
+  justify-self: start;
+}
+
+// 高度要跟 Home.tsx 的 GLYPH_CAP_EM 一致；寬度由 Home.tsx 依各字母在 logo 裡的範圍算
+.glyph {
+  display: inline-block;
+  height: 0.7em;
+  vertical-align: baseline;
+  overflow: visible;
+  color: var(--color-primary);
+}
+
+.tailText::before {
+  content: attr(data-text);
+  white-space: pre; // 保留字尾後面的空格，收合時它也跟著收起來
+}
+
+// C 的範圍要貼著 A（收合時兩者疊在一起），不能替 C 加右邊間距；改在 heng 前面留空，收合時跟著字尾一起收掉
+.word:nth-of-type(1) .tailText::before {
+  padding-left: 0.06em;
+}
+
+// 0fr → 1fr 讓字尾從寬度 0 長到原本的寬度，不用量文字寬度
+.tail {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+  animation: tail-out 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+
+  > .tailText {
+    min-width: 0;
+    overflow: clip;
+  }
+}
+
+.word:nth-of-type(1) .tail {
+  animation-delay: 500ms;
+}
+.word:nth-of-type(2) .tail {
+  animation-delay: 650ms;
+}
+.word:nth-of-type(3) .tail {
+  animation-delay: 800ms;
+}
+
+@keyframes tail-out {
+  from {
+    grid-template-columns: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-columns: 1fr;
+    opacity: 1;
+  }
+}
+
+// 第一次進站時要等開場動畫（SiteIntro）收尾、拿掉 html[data-intro] 才開始，不然會在遮罩後面播完
+:global(html[data-intro]) .tail {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tail {
+    animation: none;
+  }
+}
