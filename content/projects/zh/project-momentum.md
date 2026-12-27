@@ -1,10 +1,15 @@
 # 律動計畫 Momentum
 
+## 相關連結
+
+網站：[momentum-ede96.web.app](https://momentum-ede96.web.app)（用 Google 帳號登入，免費）  
+目前版本：v1.2.0
+
 ## 專案簡介
 
-一個告訴自己「現在該做什麼」的個人時間表網頁。畫面最上方顯示目前的時段、還剩多少時間，以及下一個時段是什麼。每天可以勾選習慣、寫進度筆記，週末回答固定的回顧問題。
+一個告訴自己「現在該做什麼」的個人時間表網頁。畫面最上方顯示目前的時段、還剩多少時間，以及下一個時段是什麼。做完的任務自動算進每天的習慣，旁邊可以記下待辦與當天的進度，週末再回答幾個固定問題做回顧。
 
-時間表是依照自己的作息排的（上課、深度工作、英文、閱讀、運動、就寢），但時段與習慣都放在設定檔裡，換成自己的習慣也能使用。
+時間表是依照自己的作息排的（上課、深度工作、英文、閱讀、運動、就寢），但時間表、類型、習慣與回顧問題都能在「設定」頁修改，換成自己的作息就能使用。網站可以加到手機主畫面當 App 用，離線也能記，手機和電腦共用同一份紀錄。
 
 ### 起源與動機
 
@@ -26,64 +31,84 @@ Project Momentum 並非單純的待辦事項清單，而是以時間區塊為基
 
 ## 畫面展示
 
-| 畫面 | 內容                                                                                                   |
-| ---- | ------------------------------------------------------------------------------------------------------ |
-| 今天 | 目前時段、進度條與整天的時間表；任務可以開始與結束並記錄實際時間；拖曳調整當天時間表；疲累時的恢復模式 |
-| 本週 | 每個習慣本週完成的天數，以及每天各類別花費的時間                                                       |
-| 回顧 | 每週固定的回顧問題，可匯出與匯入備份                                                                   |
-| 名詞 | 各時段名稱的意思，以及時間不夠時該保留或放掉什麼                                                       |
+| 畫面 | 內容                                                                                                                 |
+| ---- | -------------------------------------------------------------------------------------------------------------------- |
+| 今天 | 目前時段、進度尺與整天的時間表；任務可以開始、暫停與結束並記錄實際時間；待辦事項與每日筆記；拖曳調整時間表；恢復模式 |
+| 本週 | 每個習慣本週做了幾天、是否達到每週目標與總時數，以及每天的安排                                                       |
+| 回顧 | 每週回顧問題、匯出與匯入 JSON 備份，以及登入的帳號                                                                   |
+| 規則 | 時段的種類、時間不夠時的取捨順序，以及開始、結束與完成的判斷方式                                                     |
+| 設定 | 每週範本、特殊日範本、類型與顏色、習慣與每週目標、回顧問題，以及一天從幾點開始                                       |
+
+每一頁右上角都有「導覽」，一步一步說明怎麼操作；第一次登入時會出現歡迎卡，可以先調整成自己的作息，或直接套用範例作息。
 
 ### 今天：現在該做什麼
 
 <figure>
-  <img src="/images/projects/project-momentum/today-now.png" width="1117" height="848" alt="今天頁上方：日期與本週日期列，進行中的「深度工作：課業或專案」卡片顯示 18:02 開始、已進行 12 分、進度條、預定 1 小時 30 分還剩 1 小時 18 分、接著 21:30 英文，以及結束按鈕與浮動事項「晚餐」" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">進行中的時段：實際開始時間、已進行與剩餘時間，以及下一個時段；晚餐這類不固定時間的事放在浮動事項</figcaption>
+  <img src="/images/projects/project-momentum/today.png" width="1100" height="2045" alt="今天頁：最上面是進行中的閱讀卡片，顯示 14:00 開始、已進行 30 分、進度尺、預定 1 小時還剩 30 分、接著 15:30 輕量活動，以及結束、暫停、切回英文與浮動事項按鈕；左下是一天的時間表，右下是今日達標、待辦事項、今日產出與進度，以及恢復模式" style="display: block; margin: 0 auto; width: 80%; height: auto;" />
+  <figcaption style="text-align: center;">「今天」頁：上方是進行中的時段與操作，左邊是以實際時間排列的時間表，右邊是今日達標、待辦事項與每日筆記</figcaption>
 </figure>
 
-<figure>
-  <img src="/images/projects/project-momentum/today-schedule.png" width="1125" height="805" alt="今天頁下方：整天的時間表標出進行中的時段與實際開始時間，右側為恢復模式開關、今日達標（固定時間起床與睡覺：達標；深度工作：進行中）與今日產出與進度筆記欄" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">整天的時間表、恢復模式、今日達標與進度筆記</figcaption>
-</figure>
+- **現在**：任務按開始、結束記下實際時間，做到一半可以暫停、切回前一個任務，之後再繼續。換了內容（例如做完單元一換單元二）會自動加上羅馬數字（閱讀 II）並多算一次。
+- **浮動事項**：吃飯、洗澡這類沒有固定時間的事，要做時再按開始，正在做的任務會先暫停。
+- **釘子**：時段的開始、結束各有一個釘子，釘住的那一頭時間到自動開始或結束，例如知道幾點開始、不知道幾點結束的會議只釘開始。
+- **補記與復原**：忘了按開始可以填實際時間補記，按錯了可以復原。
+- **待辦事項**：記下每個類別這天要做的細項，勾完會列在今日產出與進度上方，沒做完的可以移到隔天。
+- **恢復模式**：狀況不好時，自己挑當天要取消哪些時段，取消的標「取消」而不是「沒做」。
 
 ### 調整時間表
 
-在時間條上按住任務左右拖是移動，拖右邊緣是改長度，一格 5 分鐘；也可以用鍵盤調整。上課、通勤這類固定時段以虛線框標出，不能拖動。任務可以拖過或蓋過別的任務，重疊的部分會列成衝突，全部解開才能確認。
+在時間條上按住任務左右拖是移動，拖右邊緣是改長度，一格 5 分鐘；也可以用鍵盤調整。上課、通勤這類固定時段以虛線框標出，不能拖動。任務可以拖過或蓋過別的任務，重疊的部分會列成衝突，全部解開才能確認。時間記錯時也能在這裡修正，過去的日子同樣可以改；也可以直接套用另一天的時間表，或存好的特殊日範本（例如考試日）。
 
 <figure>
-  <img src="/images/projects/project-momentum/timeline-conflict.png" width="1005" height="878" alt="時間條上英文與閱讀重疊，閱讀被排到下面一排並以紅框標出；衝突區顯示 1 個衝突「英文和閱讀重疊 21:40–22:00（20 分）」，下方列表中兩個任務都標上重疊" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">任務重疊時：時間條分成上下兩排，衝突區列出重疊的時段與長度，點選項目會選到那個任務，可以直接用方向鍵移開</figcaption>
+  <img src="/images/projects/project-momentum/insert-task.png" width="1068" height="274" alt="插入表單：時段選新任務、名稱小組討論、開始 15:30、長度 60 分鐘、類型臨時行程，固定時間勾選框未勾，以及插入按鈕" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">插入臨時任務：原本的任務不會被推動，重疊的話列成衝突再自己拖開</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/projects/project-momentum/insert-task.png" width="1000" height="692" alt="插入任務表單：名稱、開始時間（24 小時制）、長度（分鐘）、類型，以及固定時間勾選框" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">插入臨時任務：原本的任務不會被推動，重疊的話列成衝突再自己拖開</figcaption>
+  <img src="/images/projects/project-momentum/timeline-conflict.png" width="1068" height="358" alt="時間條上輕量活動與新插入的小組討論重疊，小組討論被排到下面一排，兩個都以紅框標出；衝突區顯示 1 個衝突「輕量活動和小組討論重疊 15:30–16:00（30 分）」" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">任務重疊時：時間條分成上下兩排，衝突區列出重疊的時段與長度，點選項目會選到那個任務，可以直接用方向鍵移開</figcaption>
 </figure>
 
 ### 本週：習慣進度與每日安排
 
 <figure>
-  <img src="/images/projects/project-momentum/week-habits.png" width="1006" height="635" alt="本週頁的習慣進度：固定時間起床與睡覺、英文學習、閱讀、運動、深度工作、課業整理、每週回顧各一列，每列有週一到週日的格子與完成次數，例如固定時間起床與睡覺 2/7、英文學習 0/5" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">每個習慣這週完成了哪幾天，以每週目標次數為準，不必每天全部完成</figcaption>
+  <img src="/images/projects/project-momentum/week-habits.png" width="1068" height="520" alt="本週頁的習慣進度：固定時間起床與睡覺、英文學習、閱讀、運動、深度工作、每週回顧各一列，每列有週一到週日的格子、次數與總時數，以及達成天數，例如固定時間起床與睡覺 7/7 天、英文學習 6 次共 4 小時 10 分 6/5 天、閱讀 3/4 天" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">每個習慣這週做了哪幾天、幾次與多久，以每週目標天數為準，不必每天全部完成</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/projects/project-momentum/week-schedule.png" width="1026" height="934" alt="本週頁的每日安排：週一到週日各一張卡片，列出當天的主題（例如課業與自主專案日）、起床時間，以及上課、深度工作、運動、英文、閱讀的時段，每張卡片下方有查看完整時間表按鈕" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <img src="/images/projects/project-momentum/week-schedule.png" width="1068" height="977" alt="本週頁的每日安排：週一到週日各一張卡片，列出當天的主題（例如課業與自主專案日）、起床時間（浮動起床的日子另外寫目標 08:30），以及上課、深度工作、運動、英文、閱讀的時段，每張卡片下方有完整時間表連結" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
   <figcaption style="text-align: center;">一週七天的安排：每天有自己的主題，列出起床時間與各類任務的時段</figcaption>
 </figure>
 
-### 回顧：每週固定問題
+### 回顧：每週問題
 
 <figure>
-  <img src="/images/projects/project-momentum/weekly-review.png" width="754" height="940" alt="每週回顧頁：六個固定問題各有一個輸入框，例如本週自主專案完成了什麼、下週最重要的一項交付成果、哪些習慣做得到或做不到，最下方是匯出 JSON 與匯入 JSON 的備份按鈕" style="display: block; margin: 0 auto; width: 90%; height: auto;" />
-  <figcaption style="text-align: center;">六個固定的回顧問題，內容自動儲存；也可以匯出或匯入 JSON 備份</figcaption>
+  <img src="/images/projects/project-momentum/weekly-review.png" width="1068" height="1265" alt="每週回顧頁：六個問題各有一個輸入框，例如本週完成了什麼、下週最重要的一件事、哪些習慣做得到或做不到，下方註明問題可以在設定頁修改，最下方是匯出 JSON 與匯入 JSON 的備份按鈕" style="display: block; margin: 0 auto; width: 90%; height: auto;" />
+  <figcaption style="text-align: center;">每週回答的回顧問題，內容自動儲存，問題可以在設定頁修改；也可以匯出或匯入 JSON 備份</figcaption>
 </figure>
 
-### 名詞：時間不夠時先放掉什麼
+### 規則：怎樣算完成
+
+列出任何時間表都適用的規則：時段的種類、時間不夠時先保住什麼、先放掉什麼，以及開始與結束怎麼按、怎樣算完成、次數與時數怎麼算。
 
 <figure>
-  <img src="/images/projects/project-momentum/terms-priority.png" width="1120" height="741" alt="名詞頁：命名規則（「或」表示選一件做、「、」表示都要做、冒號後面是這段要做的事），以及時間不夠時的取捨順序：睡眠、上課與通勤、吃飯與洗澡、當天最重要的一項任務、其餘習慣、輕量任務、空白" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">時段名稱的命名規則，以及時間不夠時的取捨順序：越前面越要保住，空白最先被用掉</figcaption>
+  <img src="/images/projects/project-momentum/rules.png" width="1068" height="863" alt="規則頁：時間不夠時的取捨順序（睡眠、固定行程、吃飯等日常需要、當天最重要的一項任務、其他習慣、輕量任務、空白），以及時段的種類：固定、釘住開始、釘住結束、任務、浮動事項各自怎樣算完成" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">時間不夠時從最下面開始縮短或取消，以及五種時段各自怎麼開始、怎樣算完成</figcaption>
 </figure>
+
+### 設定：換成自己的作息
+
+<figure>
+  <img src="/images/projects/project-momentum/settings-template.png" width="1068" height="1050" alt="設定頁的每週範本：週一到週日的切換按鈕、週日的時間條、就寢時間 23:30，以及深度工作、英文、閱讀各一列，每列有名稱、類型、種類、開始與結束兩個釘子、開始時間與長度" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">每週範本：在時間條上拖曳，或在清單裡改每個時段的類型、釘子、開始時間與長度</figcaption>
+</figure>
+
+- **每週範本**：用時間條與清單編輯每天的時段，每天各自設定主題與就寢時間，也能複製到其他天。
+- **特殊日範本**：把考試日這類特別的一天存起來，套用到某一天，或載入成某個星期的範本。
+- **類型與習慣**：新增、改名、刪除類型，設定螢光筆底色、對應的習慣、能不能插入成任務；自訂顏色會自動調到符合對比標準。習慣可以改每週目標與順序。
+- **回顧問題**：新增、改字、刪除與排順序。
+- **一天的開始**：晚睡的人可以把一天的開始設成凌晨，就寢時間就能排過午夜。
 
 ## 設計取捨與使用心得
 
@@ -108,19 +133,17 @@ Project Momentum 是從個人實際需求出發的專案，因此部分設計並
 ## 技術架構
 
 - **前端**：Vite + TypeScript，畫面用 lit-html 渲染並拆成元件，樣式使用 Sass。
-- **設定**：時間表、習慣與每週目標、名詞解釋分別放在 `src/config/` 下的設定檔。
-- **資料**：只存在自己的電腦。以 `npm run dev` 執行時寫入專案內的 `data/momentum.json`，瀏覽器也保留一份；`data/` 不進版本控制，備份透過回顧頁匯出。
-- **無障礙**：新增畫面都要符合 WCAG AA，build 前會先跑型別檢查與對比度、字級檢查。
+- **PWA**：用 `vite-plugin-pwa` 產生可安裝的網頁，手機可以加到主畫面，離線也能打開與記錄。
+- **資料**：讀寫經過一層儲存後端介面。網站版用 Google 帳號登入，紀錄存在 Firestore，每個帳號一份設定、紀錄一個月一份；存檔只寫有變動的那幾天，另一台裝置存檔時即時同步，存不上去（離線、額度用完）的變更先留在裝置上之後補存。以 `npm run dev` 執行時不用登入，改存專案內的 `data/` 資料夾。
+- **部署**：推送版本標籤時由 GitHub Actions 建置並部署到 Firebase Hosting，同時建立同名的 Release，頁尾顯示目前版本號；平常推到 main 不會影響線上網站。
+- **無障礙**：目標 WCAG 2.2 AA，build 前會先跑型別檢查與淺色、深色模式的對比度、字級檢查。
 
 ## 目前進度
 
-四個畫面的核心功能已完成，包含任務開始與結束的時間記錄、浮動項目、自由拖曳調整時間表與衝突清單，以及從紀錄判斷習慣是否完成。
+已發布 v1.2.0，網站上線並開放用 Google 帳號登入使用。今天、本週、回顧、規則、設定五個畫面都可以使用，能安裝成 App，紀錄在手機與電腦之間即時同步。
 
 ## 未來工作
 
-- **時間表**：檢視平日與週末各時段的安排是否過滿或過鬆，決定幾段空檔的用途。
-- **自主專案**：選定主題（最多兩個並行）、分配深度工作時段、訂出階段與第一個里程碑，並在資料中加入專案紀錄。
-- **運動**：訂出各天的訓練內容與進度追蹤方式。
-- **客製化**：讓使用者能自訂任務項目類型與內容。
-- **回顧**：選定衡量進度的指標，並顯示在回顧頁。
-- **資料成長**：資料檔超過 2–3 MB 時先壓縮 JSON，再按年份封存。
+- **評估時間表的緊密程度**：由系統根據時間表與實際紀錄，自動評估每天的安排是否過滿或過鬆，例如任務之間的休息是否足夠、哪些時段經常延後或沒做完。
+- **長期對比的視覺化**：把本週的時數與完成情況，和過去幾週、幾個月等較長的時間段放在一起比較，看出作息的變化與趨勢。
+- **客製化獎勵**：讓使用者自訂獎勵，綁定在習慣或目標上，達成時就能兌換。
