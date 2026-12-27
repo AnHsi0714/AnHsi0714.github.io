@@ -1,0 +1,75 @@
+// 時間要跟 SiteIntro.tsx 的 DRAW_MS / FLY_MS 對上：最後一筆在 1.85s 畫完，停一下後 2.1s 起飛
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 畫的時候遮罩接住點擊（點了就跳過，不會穿透點到底下看不見的連結）；飛走時就放行
+.overlayFlying {
+  pointer-events: none;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  transition: opacity 700ms ease;
+}
+
+.backdropFading {
+  opacity: 0;
+}
+
+.mark {
+  position: relative;
+  width: min(48vw, 240px);
+  height: auto;
+  color: var(--color-primary);
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+// pathLength="1" 讓每一筆都用 0→1 的長度描繪；開始前 opacity 0，
+// 避免圓頭線端在長度 0 時先露出一個點
+.stroke {
+  stroke-dasharray: 1;
+  animation-name: draw;
+  animation-fill-mode: both;
+}
+
+.ca {
+  animation-duration: 900ms;
+  animation-delay: 200ms;
+  animation-timing-function: ease-in-out;
+}
+
+.bar {
+  animation-duration: 450ms;
+  animation-delay: 1150ms;
+  animation-timing-function: linear;
+}
+
+// 橫線畫到 H 的右柱時（1150 + 450 = 1600ms），柱子從橫線往上下長出來
+.stem {
+  animation-duration: 250ms;
+  animation-delay: 1600ms;
+  animation-timing-function: ease-out;
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

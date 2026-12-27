@@ -5,6 +5,7 @@ import { faEnvelope, faPalette } from "@fortawesome/free-solid-svg-icons";
 import projectsDataZh from "../../content/projects.json";
 import projectsDataEn from "../../content/projects.en.json";
 import Card from "../components/Card";
+import { CAH_GLYPHS } from "../components/CahLogo";
 import Chip from "../components/Chip";
 import Button from "../components/Button";
 import Reveal from "../components/Reveal";
@@ -16,6 +17,7 @@ import { useLocalized } from "../lib/localized";
 import { usePublishedArticles } from "../lib/articles";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useTranslation } from "../i18n/useTranslation";
+import styles from "./Home.module.scss";
 
 const researchInterestTags = [
   { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
@@ -24,8 +26,64 @@ const researchInterestTags = [
   { label: "Interactive Systems", slug: "interactive-systems" },
 ];
 
+// 跟 Home.module.scss 的 .glyph 高度一致：logo 字母高 16 單位對到 0.7em 的大寫字高
+const GLYPH_CAP_EM = 0.7;
+// 比 logo 的線寬（2.4）細一些：標題是細體字，用 logo 的粗細會太搶
+const GLYPH_STROKE_WIDTH = 1.7;
+
+// logo 拆出來的單一字母，高度對齊字體的大寫字高、底部坐在基線上
+function CahGlyph({ x0, x1, d }: (typeof CAH_GLYPHS)[number]) {
+  return (
+    <svg
+      className={styles.glyph}
+      style={{ width: `${((x1 - x0) / 16) * GLYPH_CAP_EM}em` }}
+      viewBox={`${x0} 8 ${x1 - x0} 16`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={GLYPH_STROKE_WIDTH}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={d} />
+    </svg>
+  );
+}
+
+
+// 英文名從 CAH logo 展開：首字母一直是 logo 的字形，收合時三個貼在一起就是 logo，
+// 再各自往右長出剩下的字母（C→Cheng、A→An、H→Hsi）。空格放在字尾裡一起收合。
+// 字尾用偽元素顯示，畫面上的字形和字尾都不進文字內容，完整名字另外放一份給螢幕閱讀器和抓取用
+function UnfoldingName({ name }: { name: string }) {
+  const tails = name.split(" ").map((word, index, words) =>
+    index < words.length - 1 ? `${word.slice(1)} ` : word.slice(1),
+  );
+  const letters = (animated: boolean) =>
+    CAH_GLYPHS.map((glyph, index) => (
+      <span key={glyph.d} className={styles.word}>
+        <CahGlyph {...glyph} />
+        <span className={animated ? styles.tail : undefined}>
+          <span className={styles.tailText} data-text={tails[index]} />
+        </span>
+      </span>
+    ));
+  return (
+    <span className={styles.unfold}>
+      <span className="sr-only">{name}</span>
+      {/* 看不見的展開後版本，先撐出最終寬度，換行位置從一開始就定好 */}
+      <span className={styles.ghost} aria-hidden="true">
+        {letters(false)}
+      </span>
+      <span className={styles.layer} aria-hidden="true">
+        {letters(true)}
+      </span>
+    </span>
+  );
+}
+
 export default function Home() {
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   useDocumentTitle("Cheng An Hsi", t.home.bio);
   const projects = useLocalized(projectsDataZh, projectsDataEn) as Project[];
   const featuredProjects = projects.filter((project) => project.featured);
@@ -83,8 +141,17 @@ export default function Home() {
       <Reveal as="section" className="pt-4 sm:pt-8 lg:pt-12">
         <h1 className="text-4xl font-light leading-tight text-[var(--color-text)] sm:text-5xl md:text-6xl lg:text-7xl">
           {/* 各自 inline-block：空間不夠時只會在中文與英文之間換行，不會把英文名拆成兩行 */}
-          <span className="inline-block">{t.home.titleZh}</span>{" "}
-          <span className="inline-block">{t.home.titleEn}</span>
+          {language === "zh" ? (
+            <>
+              <span className="inline-block">{t.home.titleZh}</span>{" "}
+              <UnfoldingName name={t.home.titleEn} />
+            </>
+          ) : (
+            <>
+              <UnfoldingName name={t.home.titleZh} />{" "}
+              <span className="inline-block">{t.home.titleEn}</span>
+            </>
+          )}
         </h1>
         <p className="mt-3 text-pretty text-lg font-bold text-[var(--color-primary)]">
           {t.home.tagline}

@@ -67,6 +67,12 @@
 .header {
   padding: 0 clamp(1rem, 8vw, 5rem);
 
+  // 手機上回 Playground 按鈕的底框是一整條 64px 高的橫條（見 index.css 的 .toc-bar），
+  // 展場又用負 margin 貼齊 NavBar，標題要往下讓出這條，才不會被按鈕和底線壓到
+  @media (max-width: 639px) {
+    padding-top: 3.5rem;
+  }
+
   h1 {
     font-size: 1.5rem;
     font-weight: 700;

@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef } from 'react'
 import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import Loading from './components/Loading'
 import NavBar from './components/NavBar'
+import SiteIntro from './components/SiteIntro'
 import { useTrail } from './context/TrailContext'
 import { rememberListSearch } from './lib/listReturn'
 import { scrollBehavior } from './lib/motion'
@@ -116,6 +117,7 @@ export default function App() {
         {t.nav.skipToContent}
       </a>
       <NavBar />
+      <SiteIntro />
       <main ref={mainRef} id="main-content" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-8 outline-none">
         <Suspense
           fallback={

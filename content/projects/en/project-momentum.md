@@ -1,10 +1,15 @@
 # Momentum
 
+## Related Links
+
+Website: [momentum-ede96.web.app](https://momentum-ede96.web.app) (sign in with a Google account, free; UI in Chinese)  
+Current version: v1.2.0
+
 ## Project Overview
 
-A personal timetable web app that tells me what to do right now. The top of the screen shows the current time block, how much time is left in it, and what comes next. Each day I tick off habits and write progress notes, and on weekends I answer a fixed set of review questions.
+A personal timetable web app that tells me what to do right now. The top of the screen shows the current time block, how much time is left in it, and what comes next. Finished tasks count toward each day's habits automatically, there's room for to-dos and daily progress notes alongside, and on weekends I answer a few review questions.
 
-The timetable follows my own routine (classes, deep work, English, reading, exercise, bedtime), but the blocks and habits live in config files, so anyone can swap in their own.
+The timetable follows my own routine (classes, deep work, English, reading, exercise, bedtime), but the timetable, types, habits, and review questions can all be edited on the Settings page, so anyone can swap in their own routine. The site can be added to a phone's home screen as an app, works offline, and shares one set of records between phone and computer.
 
 ### Origin and Motivation
 
@@ -26,64 +31,84 @@ Project Momentum isn't just a to-do list. It's a personal time management system
 
 ## Screens
 
-| Screen    | Contents                                                                                                                                                                   |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Today     | Current block, progress bar, and the full-day timetable; tasks can be started and ended with actual times recorded; drag to adjust the day; a recovery mode for tired days |
-| This Week | Days each habit was completed this week, and time spent per category per day                                                                                               |
-| Review    | Fixed weekly review questions, with backup export and import                                                                                                               |
-| Terms     | What each block name means, and what to keep or drop when time runs short                                                                                                  |
+| Screen    | Contents                                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Today     | Current block, progress ruler, and the full-day timetable; tasks can be started, paused, and ended with actual times recorded; to-dos and daily notes; drag to adjust the timetable; recovery mode |
+| This Week | How many days each habit was done this week, whether the weekly goal was met, total time, and each day's plan                                        |
+| Review    | Weekly review questions, JSON backup export and import, and the signed-in account                                                                    |
+| Rules     | Kinds of blocks, what to drop first when time runs short, and how starting, ending, and completion are judged                                        |
+| Settings  | Weekly template, special-day templates, types and colors, habits and weekly goals, review questions, and what time the day starts                     |
+
+Every page has a Tour button in the top-right corner that walks through how to use it, and on first sign-in a welcome card offers to either adjust the routine first or start with the sample one.
 
 ### Today: What to Do Now
 
 <figure>
-  <img src="/images/projects/project-momentum/today-now.png" width="1117" height="848" alt="Top of the Today page: the date and this week's day strip, and an in-progress card for the deep work block (coursework or project) showing a start time of 18:02, 12 minutes elapsed, a progress bar, 1 h 18 min left of 1 h 30 min, English next at 21:30, plus an End button and a floating item for dinner" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">The current block: actual start time, time elapsed and left, and what comes next; things without a fixed time, like dinner, are floating items (UI in Chinese)</figcaption>
+  <img src="/images/projects/project-momentum/today.png" width="1100" height="2045" alt="The Today page: at the top, an in-progress card for reading showing a 14:00 start, 30 minutes elapsed, a progress ruler, 30 minutes left of 1 hour, light activity next at 15:30, plus End, Pause, switch back to English, and floating item buttons; bottom left, the day's timetable; bottom right, today's goals, to-dos, today's output and progress, and recovery mode" style="display: block; margin: 0 auto; width: 80%; height: auto;" />
+  <figcaption style="text-align: center;">The Today page: the current block and its controls on top, the timetable by actual times on the left, and today's goals, to-dos, and daily notes on the right (UI in Chinese)</figcaption>
 </figure>
 
-<figure>
-  <img src="/images/projects/project-momentum/today-schedule.png" width="1125" height="805" alt="Bottom of the Today page: the full-day timetable highlighting the in-progress block and its actual start time, with a recovery mode toggle, today's goals (fixed wake and bed time: met; deep work: in progress), and a notes box for today's output and progress" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">The full-day timetable, recovery mode, today's goals, and progress notes</figcaption>
-</figure>
+- **Now**: Start and end a task to record actual times; pause halfway, switch back to the previous task, and resume later. Moving on to the next piece of content (say, from unit one to unit two) adds a Roman numeral (Reading II) and counts as another session.
+- **Floating items**: Things without a fixed time, like meals and showers, are started when I get to them, pausing whatever task is running.
+- **Pins**: Each block has a pin for its start and its end; a pinned end starts or ends on the clock, so a meeting with a known start but an open end pins only the start.
+- **Backfill and undo**: A forgotten start can be recorded with the actual time, and a mis-tap can be undone.
+- **To-dos**: Jot down each category's items for the day; checked ones are listed above the daily notes, and unfinished ones can be moved to the next day.
+- **Recovery mode**: On a bad day, pick which blocks to cancel; canceled blocks are marked canceled, not missed.
 
 ### Adjusting the Timetable
 
-On the timeline, drag a task to move it or drag its right edge to change its length, in 5-minute steps; the keyboard works too. Fixed blocks such as classes and commutes have dashed borders and can't be moved. Tasks can be dragged over each other, and overlaps are listed as conflicts that must all be resolved before confirming.
+On the timeline, drag a task to move it or drag its right edge to change its length, in 5-minute steps; the keyboard works too. Fixed blocks such as classes and commutes have dashed borders and can't be moved. Tasks can be dragged over each other, and overlaps are listed as conflicts that must all be resolved before confirming. Wrongly recorded times can be fixed here too, including on past days, and another day's timetable or a saved special-day template (such as an exam day) can be applied directly.
 
 <figure>
-  <img src="/images/projects/project-momentum/timeline-conflict.png" width="1005" height="878" alt="English and reading overlap on the timeline, with reading pushed to a second row and outlined in red; the conflicts box shows 1 conflict, English and reading overlapping 21:40–22:00 (20 min), and both tasks in the list below are marked as overlapping" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">When tasks overlap: the timeline splits into two rows, and the conflicts box lists each overlap with its time and length; selecting an item focuses that task so it can be moved off with the arrow keys</figcaption>
+  <img src="/images/projects/project-momentum/insert-task.png" width="1068" height="274" alt="Insert form: slot set to new task, name 'group discussion', start 15:30, length 60 minutes, type ad-hoc event, the fixed-time checkbox unchecked, and an Insert button" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">Inserting an ad-hoc task: existing tasks aren't pushed back; overlaps are listed as conflicts to drag apart by hand (UI in Chinese)</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/projects/project-momentum/insert-task.png" width="1000" height="692" alt="Insert task form: name, start time (24-hour), length in minutes, type, and a fixed-time checkbox" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">Inserting an ad-hoc task: existing tasks aren't pushed back; overlaps are listed as conflicts to drag apart by hand</figcaption>
+  <img src="/images/projects/project-momentum/timeline-conflict.png" width="1068" height="358" alt="On the timeline, light activity overlaps the newly inserted group discussion, which is pushed to a second row, both outlined in red; the conflicts box shows 1 conflict, light activity and group discussion overlapping 15:30–16:00 (30 min)" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">When tasks overlap: the timeline splits into two rows, and the conflicts box lists each overlap with its time and length; selecting an item focuses that task so it can be moved off with the arrow keys</figcaption>
 </figure>
 
 ### This Week: Habit Progress and Daily Plans
 
 <figure>
-  <img src="/images/projects/project-momentum/week-habits.png" width="1006" height="635" alt="Habit progress on the This Week page: one row each for fixed wake and bed time, English, reading, exercise, deep work, coursework review, and the weekly review, each with Monday-to-Sunday boxes and a completion count, such as 2/7 for fixed wake and bed time and 0/5 for English" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">Which days each habit was done this week; the goal is a weekly count, not every day</figcaption>
+  <img src="/images/projects/project-momentum/week-habits.png" width="1068" height="520" alt="Habit progress on the This Week page: one row each for fixed wake and bed time, English, reading, exercise, deep work, and the weekly review, each with Monday-to-Sunday boxes, session count and total time, and days met, such as 7/7 days for fixed wake and bed time, 6 sessions totaling 4 h 10 min and 6/5 days for English, and 3/4 days for reading" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">Which days each habit was done this week, how many times and for how long; the goal is a weekly number of days, not every day</figcaption>
 </figure>
 
 <figure>
-  <img src="/images/projects/project-momentum/week-schedule.png" width="1026" height="934" alt="Daily plans on the This Week page: one card per day from Monday to Sunday, listing the day's theme (such as coursework and side project day), wake-up time, and the blocks for classes, deep work, exercise, English, and reading, with a button to view the full timetable" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <img src="/images/projects/project-momentum/week-schedule.png" width="1068" height="977" alt="Daily plans on the This Week page: one card per day from Monday to Sunday, listing the day's theme (such as coursework and side project day), wake-up time (with a target of 08:30 on floating wake-up days), and the blocks for classes, deep work, exercise, English, and reading, with a link to the full timetable" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
   <figcaption style="text-align: center;">The week at a glance: each day has its own theme, wake-up time, and blocks for each kind of task</figcaption>
 </figure>
 
-### Review: Fixed Weekly Questions
+### Review: Weekly Questions
 
 <figure>
-  <img src="/images/projects/project-momentum/weekly-review.png" width="754" height="940" alt="Weekly review page: six fixed questions, each with a text box, such as what the side project achieved this week, the most important deliverable next week, and which habits worked or didn't; export and import JSON backup buttons at the bottom" style="display: block; margin: 0 auto; width: 90%; height: auto;" />
-  <figcaption style="text-align: center;">Six fixed review questions, saved automatically, with JSON backup export and import</figcaption>
+  <img src="/images/projects/project-momentum/weekly-review.png" width="1068" height="1265" alt="Weekly review page: six questions, each with a text box, such as what got done this week, the most important thing next week, and which habits worked or didn't, a note that questions can be edited on the Settings page, and export and import JSON backup buttons at the bottom" style="display: block; margin: 0 auto; width: 90%; height: auto;" />
+  <figcaption style="text-align: center;">Weekly review questions, saved automatically and editable on the Settings page, with JSON backup export and import</figcaption>
 </figure>
 
-### Terms: What to Drop When Time Runs Short
+### Rules: What Counts as Done
+
+Rules that work for any timetable: the kinds of blocks, what to protect and what to drop first when time runs short, how to start and end, what counts as done, and how sessions and hours are counted.
 
 <figure>
-  <img src="/images/projects/project-momentum/terms-priority.png" width="1120" height="741" alt="Terms page: naming rules (or means pick one, a list means do all, text after a colon is what the block is for), and the order to drop things when time runs short: sleep, classes and commute, meals and showers, the day's most important task, other habits, light tasks, open time" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">How block names are written, and the order for cutting back when time runs short: the higher up, the more it's protected; open time goes first</figcaption>
+  <img src="/images/projects/project-momentum/rules.png" width="1068" height="863" alt="Rules page: the order to cut back when time runs short (sleep, fixed commitments, meals and other daily needs, the day's most important task, other habits, light tasks, open time), and the kinds of blocks: fixed, pinned start, pinned end, task, and floating item, each with how it counts as done" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">When time runs short, cut back from the bottom up; and how each of the five kinds of block starts and counts as done</figcaption>
 </figure>
+
+### Settings: Swapping In Your Own Routine
+
+<figure>
+  <img src="/images/projects/project-momentum/settings-template.png" width="1068" height="1050" alt="Weekly template on the Settings page: Monday-to-Sunday buttons, Sunday's timeline, a 23:30 bedtime, and one row each for deep work, English, and reading, each with name, type, kind, start and end pins, start time, and length" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">The weekly template: drag on the timeline, or change each block's type, pins, start time, and length in the list</figcaption>
+</figure>
+
+- **Weekly template**: Edit each day's blocks on a timeline and a list, set each day's theme and bedtime, and copy a day to others.
+- **Special-day templates**: Save a day like an exam day, then apply it to a date or load it as a weekday's template.
+- **Types and habits**: Add, rename, and delete types, and set each one's highlight color, linked habit, and whether it can be inserted as a task; custom colors are adjusted automatically to meet contrast requirements. Habits have editable weekly goals and order.
+- **Review questions**: Add, reword, delete, and reorder.
+- **Day start**: Night owls can start the day in the small hours, so bedtime can fall past midnight.
 
 ## Design Trade-offs and Lessons from Use
 
@@ -108,19 +133,17 @@ Project Momentum grew out of my own needs, so some design choices aren't about c
 ## Technical Architecture
 
 - **Frontend**: Vite + TypeScript, views rendered with lit-html and split into components, styled with Sass.
-- **Configuration**: The timetable, habits and weekly goals, and term definitions each live in config files under `src/config/`.
-- **Data**: Stays on my own computer. When run with `npm run dev`, records are written to `data/momentum.json` in the project, with a copy kept in the browser; `data/` is not version-controlled, and backups are exported from the Review page.
-- **Accessibility**: Every new screen must meet WCAG AA; the build runs a type check plus a contrast and font-size check first.
+- **PWA**: `vite-plugin-pwa` makes the site installable, so it can be added to a phone's home screen and opened and used offline.
+- **Data**: Reads and writes go through a storage backend interface. The website signs in with a Google account and keeps records in Firestore, one settings document and one records document per month for each account; saves write only the days that changed, changes from another device sync in right away, and changes that can't be saved (offline, quota used up) stay on the device and are saved later. Run with `npm run dev`, it needs no sign-in and writes to the project's `data/` folder instead.
+- **Deployment**: Pushing a version tag has GitHub Actions build and deploy the site to Firebase Hosting and create a matching Release, with the version shown in the footer; ordinary pushes to main don't touch the live site.
+- **Accessibility**: Aims for WCAG 2.2 AA; the build runs a type check plus contrast and font-size checks in both light and dark mode first.
 
 ## Current Progress
 
-Core features of all four screens are done, including start/end time tracking for tasks, floating items, free-drag timetable adjustment with a conflict list, and judging habit completion from the log.
+v1.2.0 is released, and the site is live for anyone to sign in with a Google account. All five screens (Today, This Week, Review, Rules, and Settings) are in use, and it installs as an app with records synced between phone and computer in real time.
 
 ## Future Work
 
-- **Timetable**: Review whether weekday and weekend blocks are too full or too loose, and decide what a few gaps are for.
-- **Side projects**: Pick topics (at most two in parallel), assign deep-work blocks, set phases and a first milestone, and add project records to the data.
-- **Exercise**: Define each day's workout and how to track progress.
-- **Customization**: Let users define their own task types and content.
-- **Review**: Choose a metric for progress and show it on the Review page.
-- **Data growth**: Once the data file passes 2–3 MB, minify the JSON first, then archive it by year.
+- **Timetable density**: Have the system assess, from the timetable and the actual log, whether each day is packed too tight or too loose, such as whether breaks between tasks are long enough and which blocks are often pushed back or left unfinished.
+- **Long-term comparison charts**: Show this week's hours and completion alongside longer periods, such as past weeks and months, to reveal how the routine changes over time.
+- **Custom rewards**: Let users define their own rewards and tie them to habits or goals, to be claimed once those are reached.

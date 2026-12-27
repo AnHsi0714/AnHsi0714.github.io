@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cheng An Hsi</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // 開場動畫（src/components/SiteIntro.tsx）每個分頁階段只播一次。在 React 載入前先標記，
+      // 讓 index.css 先用底色蓋住預先產生的頁面，不會先閃出內容才開始畫。
+      // navigator.webdriver：prerender 用 Playwright 抓頁面時不能播，否則動畫畫面會被存進靜態 HTML
+      try {
+        if (
+          !navigator.webdriver &&
+          !sessionStorage.getItem("intro-played") &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.dataset.intro = "pending";
+        }
+      } catch (error) {
+        console.error("開場動畫：無法判斷是否要播放", error);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -92,14 +92,14 @@
   {
     "slug": "project-momentum",
     "name": "Momentum",
-    "desc": "A personal daily timetable web app that shows what to do now, time left, and what comes next, with habit tracking, daily notes, and weekly reviews.",
+    "desc": "A personal daily timetable web app that shows what to do now, time left, and what comes next, with habit tracking, to-dos and daily notes, and weekly reviews; the timetable and habits are customizable, and it installs as an app that syncs between phone and computer after Google sign-in.",
     "date": "2026-11",
-    "status": "done",
+    "status": "in-progress",
     "tags": ["WEB"],
-    "screenshotUrl": "/images/projects/project-momentum/today-now.png",
+    "screenshotUrl": "/images/projects/project-momentum/today.png",
     "screenshotPosition": { "w": 0, "h": 0 },
     "teamSize": 1,
-    "period": "2026/11",
+    "period": "2026/11 ~",
     "githubUrl": "https://github.com/AnHsi0714/projectMomentum"
   },
   {
