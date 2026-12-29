@@ -133,7 +133,9 @@ export default function WeatherBox() {
               <ForecastIconSvg icon={day.icon} />
             </div>
           ))}
-          <svg className={styles.temsvg}>
+          {/* 折線的 x 座標照 400px 寬的卡片算（20～380），給同尺寸的 viewBox，
+              卡片在手機上變窄時整張圖跟著縮，最右邊幾天才不會被裁掉 */}
+          <svg className={styles.temsvg} viewBox="0 0 400 150">
             <polyline
               points={WEEK_FORECAST.map(
                 (day, i) => `${20 + i * 60},${day.trendY}`,

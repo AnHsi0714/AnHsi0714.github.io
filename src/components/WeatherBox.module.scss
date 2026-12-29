@@ -28,7 +28,9 @@ $weatherbox-bg-night: #19283d;
 
 .daybox {
   position: relative;
-  width: 50%;
+  // 原稿是 50%，桌面寬度下本來就被 400px 上限卡住；手機上 50% 只剩 170px 左右，
+  // 裡面 75px 的溫度字與 px 定位的插畫擠成一團，所以改成撐滿、只留上限
+  width: 100%;
   max-width: 400px;
   box-shadow: 0 0 20px rgba(black, 0.3);
   border-radius: 5px;
