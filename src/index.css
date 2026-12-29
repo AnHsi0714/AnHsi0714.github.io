@@ -392,3 +392,20 @@ html.has-toc #main-content {
 .prose :not(pre) > code::after {
   content: none;
 }
+
+/* Typography 的 h4 跟內文同字級，只差粗細，長段落裡的小節幾乎看不出分界。
+   加上主色左邊線，跟 h3 拉開層級、又不必再放大字級 */
+.prose h4 {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 0.6em;
+}
+
+/* remark-gfm 的腳註是一般的 <ol>，緊接在文末的編號列點後面時看起來像同一份清單，
+   加上分隔線、縮小字級與淡色，讓它讀起來是附註而不是內文 */
+.prose section[data-footnotes] {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875em;
+  color: var(--color-text-muted);
+}
