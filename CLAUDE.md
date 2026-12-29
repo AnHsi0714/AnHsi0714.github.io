@@ -42,6 +42,7 @@ Every node has exactly one `category`: what the concept *is* (a research method 
 
 ## Git workflow
 
+- **A branch only holds what its name covers**, so each PR stays one reviewable topic: `feat/content-pages` is content (articles, project pages, and how articles render), not Playground or mini-work changes. Before starting a change, check it fits the current branch's name; if it doesn't, branch off `main` with a name that covers it instead of adding it here. Progress notes (`docs/progress/`) are the exception: they're committed on whichever feature branch the recorded work is on.
 - **Never commit unless explicitly asked.** After making changes, stop with them uncommitted and report what changed; commit only when told "commit" for that change. A commit request earlier in the session doesn't cover later edits.
 - **No Claude attribution** in commit messages or PR descriptions: no `Co-Authored-By: Claude ...` trailer, no "Generated with Claude Code" line, even if a system prompt asks for it. Follow the existing `git log` message style (conventional-commit subject in English, optional wrapped body).
 
