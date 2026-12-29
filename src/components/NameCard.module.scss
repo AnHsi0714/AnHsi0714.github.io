@@ -22,7 +22,6 @@ $circle3-color: #00c8a1;
   position: relative;
   box-sizing: content-box;
   width: 400px;
-  max-width: 100%;
   height: 250px;
   padding: 20px;
   overflow: hidden;
@@ -39,6 +38,15 @@ $circle3-color: #00c8a1;
   transition:
     background-color 0.4s,
     border-color 0.4s;
+
+  // 水印字、色塊的位置與大小都是照 400px 寬寫死的 px，只把卡片寬度縮窄會切掉
+  // 水印、色塊跑出框外。手機上改用 zoom 整張等比縮小（實際寬 454px，外層頁面左右各留 20px）
+  @media (max-width: 500px) {
+    zoom: 0.72;
+  }
+  @media (max-width: 366px) {
+    zoom: 0.6;
+  }
 
   &.isHovered {
     background-color: $namecard-hover-background;
