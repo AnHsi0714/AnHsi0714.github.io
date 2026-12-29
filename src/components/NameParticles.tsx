@@ -500,8 +500,11 @@ export default function NameParticles({
         );
       }
       // 粒子在畫面上就持續重畫（noise 晃動）；捲出畫面後停下，等捲動再喚醒。
-      // 分頁切到背景時瀏覽器會自動暫停 requestAnimationFrame
-      if (assemble < 1 || !offscreen) requestDraw();
+      // 完整的照片（頭換好、衣服還沒換成 About Me）也停下：照片的晃動不到 0.2px 看不出來，
+      // 每幀重畫幾萬顆粒子卻是最吃 CPU 的狀態，慢的裝置會掉到 10 fps 上下。
+      // 捲動、換主題、改視窗大小都會再喚醒。分頁切到背景時瀏覽器會自動暫停 requestAnimationFrame
+      const photoAtRest = toPhoto >= 1 && toAbout <= 0;
+      if (assemble < 1 || (!offscreen && !photoAtRest)) requestDraw();
     };
 
     // 把文字的取樣點打亂後分給負責的那組粒子：名字給頭，「About Me」給底座。
