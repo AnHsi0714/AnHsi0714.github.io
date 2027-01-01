@@ -23,8 +23,8 @@ Includes an introduction, research-interest tags, featured projects, featured ar
 Includes a particle-animation header, skills, education, research interests, academic work, highlighted competitions and experience, hobbies, and a résumé download.
 
 <figure>
-  <img src="/images/projects/personal-website/about.png" width="1440" height="900" alt="About page with a profile photo formed by particles on the left and research-interest tags in six groups on the right" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
-  <figcaption style="text-align: center;">About: particle profile photo and research interests</figcaption>
+  <img src="/images/projects/personal-website/about.png" width="1440" height="900" alt="About page scrolled to the bottom, with particles spelling About Me under the profile photo on the left and experience highlights, hobbies and a résumé download button on the right" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">About: particles spell About Me at the bottom of the page</figcaption>
 </figure>
 
 ### Experience `/experience`
