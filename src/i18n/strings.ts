@@ -110,7 +110,7 @@ export interface Strings {
     education: string;
     researchInterests: string;
     researchStatement: string;
-    academicAchievements: string;
+    researchOutcomes: string;
     experience: string;
     viewFullExperience: string;
     interests: string;
@@ -478,7 +478,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       education: "學歷",
       researchInterests: "研究興趣",
       researchStatement: "研究動機",
-      academicAchievements: "學術成果",
+      researchOutcomes: "研究與專題成果",
       experience: "競賽與經歷",
       viewFullExperience: "查看完整經歷 →",
       interests: "休閒興趣",
@@ -895,7 +895,7 @@ export const strings: Record<"zh" | "en", Strings> = {
       education: "Education",
       researchInterests: "Research Interests",
       researchStatement: "Research Statement",
-      academicAchievements: "Academic Achievements",
+      researchOutcomes: "Research & Project Outcomes",
       experience: "Experience",
       viewFullExperience: "View full experience →",
       interests: "Interests",
