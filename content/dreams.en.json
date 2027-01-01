@@ -18,7 +18,8 @@
   },
   {
     "title": "Finish a small game",
-    "desc": "Fulfilling a childhood dream of making something of my own."
+    "desc": "Fulfilling a childhood dream of making something of my own.",
+    "status": "in-progress"
   },
   {
     "title": "Publish an article before the end of July",
@@ -27,6 +28,33 @@
       "current": 1,
       "target": 1,
       "unit": "piece"
+    }
+  },
+  {
+    "title": "Write one reading reflection every 3 months in 2027",
+    "desc": "Building on the first one from 2026: one reflection per quarter on the books I read this year.",
+    "progress": {
+      "current": 0,
+      "target": 4,
+      "unit": "piece"
+    }
+  },
+  {
+    "title": "Finish every feature of Momentum and evaluate launching it",
+    "desc": "Polish all the features, gather user feedback, and decide whether to launch it and on which platform.",
+    "progress": {
+      "current": 0,
+      "target": 3,
+      "unit": "step"
+    }
+  },
+  {
+    "title": "Finish one book every 2 months in 2027",
+    "desc": "Keeping up the reading habit, and giving the reflections more books to choose from.",
+    "progress": {
+      "current": 0,
+      "target": 6,
+      "unit": "book"
     }
   }
 ]
