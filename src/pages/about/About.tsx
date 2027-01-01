@@ -75,11 +75,11 @@ const content = {
         ],
       },
       {
-        title: "兩出局一壘有人該不該跑：盜壘決策分析",
+        title: "兩出局一壘有人該不該跑：中職教練的跑壘決策指南",
         summary: "提出「保留效應」修正傳統 RE24 盲點",
         details: [
           "2026 台灣棒球數據分析競賽　現場戰術分析組（入圍決賽，四人團隊）",
-          "自行撰寫爬蟲取得 CPBL 逐球紀錄，建立打者決策模擬模型分析盜壘損益兩平門檻",
+          "自行蒐集 CPBL 四季逐球紀錄並延伸到 KBO、MLB，以打者決策模擬分析盜壘損益兩平門檻",
         ],
       },
     ],
@@ -159,12 +159,13 @@ const content = {
         ],
       },
       {
-        title: "Two Outs, Runner on First: A Stolen-Base Decision Analysis",
+        title:
+          "Should You Steal with Two Outs and a Runner on First? A Base-Running Decision Guide for CPBL Coaches",
         summary:
           'Proposed a "retention effect" correcting a blind spot in traditional RE24',
         details: [
           "2026 Taiwan Baseball Data Analysis Competition, On-Field Tactical Analysis Group (finalist, 4-person team)",
-          "Built a custom crawler for pitch-by-pitch CPBL data and a batter decision-simulation model to analyze stolen-base break-even thresholds",
+          "Collected four seasons of CPBL pitch-by-pitch data, extended to KBO and MLB, and used batter decision simulation to analyze stolen-base break-even thresholds",
         ],
       },
     ],
