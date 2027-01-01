@@ -51,42 +51,11 @@ const content = {
       deansList: "書卷獎 × 5",
     },
     researchInterests: [
-      {
-        layer: "核心研究方向 Core",
-        items: [
-          "Human-Centered Computing",
-          "Human-Computer Interaction",
-          "Interactive Systems",
-        ],
-      },
-      {
-        layer: "互動與資訊 Interaction & Info",
-        items: [
-          "Information Visualization",
-          "Interactive Data Exploration",
-          "UI/UX",
-        ],
-      },
-      {
-        layer: "學習與教育 Learning & Education",
-        items: [
-          "Learning Technology",
-          "Programming Education",
-          "Interactive Learning Systems",
-        ],
-      },
-      {
-        layer: "人與智慧系統 Human & Intelligent Systems",
-        items: ["Human-AI Collaboration", "Human Behavior"],
-      },
-      {
-        layer: "研究方法 Methods",
-        items: ["User Research", "Data Analysis", "Empirical Evaluation"],
-      },
-      {
-        layer: "創意與計算 Creative & Computational",
-        items: ["Creative Coding", "Creative Technology"],
-      },
+      "Human-Computer Interaction",
+      "Learning Technology",
+      "Information Visualization",
+      "Interactive Systems",
+      "Programming Education",
     ],
     researchStatement: [
       "CodePulse 是我和團隊打造的 DSA 視覺化教學平台，整合互動式視覺化與程式執行追蹤；我主要負責前端互動與動畫設計，以及使用者研究的前後測設計、執行與分析。功能做完後，我更想知道：這樣的介面設計，真的能讓使用者學得更好嗎？",
@@ -163,42 +132,11 @@ const content = {
       deansList: "Dean's List × 5",
     },
     researchInterests: [
-      {
-        layer: "Core",
-        items: [
-          "Human-Centered Computing",
-          "Human-Computer Interaction",
-          "Interactive Systems",
-        ],
-      },
-      {
-        layer: "Interaction & Info",
-        items: [
-          "Information Visualization",
-          "Interactive Data Exploration",
-          "UI/UX",
-        ],
-      },
-      {
-        layer: "Learning & Education",
-        items: [
-          "Learning Technology",
-          "Programming Education",
-          "Interactive Learning Systems",
-        ],
-      },
-      {
-        layer: "Human & Intelligent Systems",
-        items: ["Human-AI Collaboration", "Human Behavior"],
-      },
-      {
-        layer: "Methods",
-        items: ["User Research", "Data Analysis", "Empirical Evaluation"],
-      },
-      {
-        layer: "Creative & Computational",
-        items: ["Creative Coding", "Creative Technology"],
-      },
+      "Human-Computer Interaction",
+      "Learning Technology",
+      "Information Visualization",
+      "Interactive Systems",
+      "Programming Education",
     ],
     researchStatement: [
       "CodePulse is a DSA visualization learning platform I built with my team, combining interactive visualization with program execution tracing; I led the frontend interaction and animation design, plus the pre/post user study's design, execution, and analysis. Once the features worked, what I really wanted to know was: does this interface design actually help people learn better?",
@@ -329,18 +267,9 @@ export default function About() {
               <h2 className="font-semibold text-[var(--color-primary)]">
                 {t.about.researchInterests}
               </h2>
-              <div className="mt-3 flex flex-col gap-4">
-                {data.researchInterests.map(({ layer, items }) => (
-                  <div key={layer}>
-                    <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-[var(--color-text-muted)]">
-                      {layer}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {items.map((item) => (
-                        <Chip key={item}>{item}</Chip>
-                      ))}
-                    </div>
-                  </div>
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {data.researchInterests.map((item) => (
+                  <Chip key={item}>{item}</Chip>
                 ))}
               </div>
             </div>
