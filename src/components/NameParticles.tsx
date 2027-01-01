@@ -66,6 +66,11 @@ interface Particle {
 }
 
 const ASSEMBLE_MS = 1600;
+// 照片狀態的晃動幅度（取樣間距的比例）。相鄰兩顆往反方向晃時縫會被拉開到兩倍，
+// 0.12 時縫最多開到間距的 24%，比粒子本身留的縫還寬，臉又變回一塊塊的
+const PHOTO_DRIFT = 0.06;
+// 照片粒子的取樣間距（px）
+const PHOTO_GAP = 3;
 // 寬螢幕 = About 頁的兩欄版面（Tailwind lg）
 const WIDE_QUERY = "(min-width: 1024px)";
 // 照片最下面這個比例（以高度算）是衣服，也就是公仔的底座
@@ -196,8 +201,14 @@ function sampleAbout(
   return { points, gap };
 }
 
-// 照片等比例縮進給定的框裡，格狀取樣，每格的像素顏色就是那顆粒子的顏色；座標相對於照片中心。
-// 證件照是白底，接近純白的像素當背景略過，只留下人的輪廓
+// 證件照的白底：接近純白的像素當背景
+const isBackground = (r: number, g: number, b: number) =>
+  Math.min(r, g, b) > 236;
+
+// 照片等比例縮進給定的框裡，切成 gap×gap 的格子，每格一顆粒子；座標相對於照片中心。
+// 顏色取整格的平均而不是格子左上角那一點：眼睛只有幾格寬，只取一點時黑眼珠有沒有被取到
+// 全看運氣，眼睛會忽大忽小。平均時不算白底，輪廓邊緣的格子才不會被沖淡成一圈淺色；
+// 一半以上是白底的格子整格略過，只留下人的輪廓
 function samplePhoto(
   img: HTMLImageElement,
   maxWidth: number,
@@ -209,8 +220,9 @@ function samplePhoto(
   );
   const w = Math.max(1, Math.round(img.naturalWidth * scale));
   const h = Math.max(1, Math.round(img.naturalHeight * scale));
-  // 大約 140 列粒子，夠認得出臉，又不會多到捲動卡頓
-  const gap = Math.max(3, Math.round(h / 140));
+  // 格子固定 3px，不跟著照片放大：格子小到眼睛會把它混成平滑的畫面，臉才清楚；
+  // 格子跟著照片變大時（原本固定約 140 列），大螢幕上就看得出一塊塊的
+  const gap = PHOTO_GAP;
 
   const off = document.createElement("canvas");
   off.width = w;
@@ -223,18 +235,31 @@ function samplePhoto(
   const points: PhotoPoint[] = [];
   for (let y = 0; y < h; y += gap) {
     for (let x = 0; x < w; x += gap) {
-      const i = (y * w + x) * 4;
-      const r = data[i];
-      const g = data[i + 1];
-      const b = data[i + 2];
-      if (Math.min(r, g, b) > 236) continue;
-      // 只加很小的偏移：看得出是粒子而不是死板的格子，但臉仍然清楚
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let count = 0;
+      let total = 0;
+      for (let cy = y; cy < Math.min(y + gap, h); cy++) {
+        for (let cx = x; cx < Math.min(x + gap, w); cx++) {
+          const i = (cy * w + cx) * 4;
+          total++;
+          if (isBackground(data[i], data[i + 1], data[i + 2])) continue;
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+      }
+      if (count * 2 < total) continue;
+      // 只加很小的偏移：看得出是粒子而不是死板的格子，但臉仍然清楚。
+      // 粒子已經接近填滿格子，偏移太大會讓縫忽寬忽窄，所以從間距的 ±12.5% 縮到 ±6%
       points.push({
-        x: x - w / 2 + (Math.random() - 0.5) * gap * 0.25,
-        y: y - h / 2 + (Math.random() - 0.5) * gap * 0.25,
-        r,
-        g,
-        b,
+        x: x - w / 2 + (Math.random() - 0.5) * gap * 0.12,
+        y: y - h / 2 + (Math.random() - 0.5) * gap * 0.12,
+        r: Math.round(r / count),
+        g: Math.round(g / count),
+        b: Math.round(b / count),
       });
     }
   }
@@ -327,9 +352,12 @@ export default function NameParticles({
       // canvas 本身套了 text-[var(--color-text)]，computed color 會跟著深淺色主題
       const textColor = getComputedStyle(canvas).color;
       const [tr, tg, tb] = parseRgb(textColor);
-      // 文字是亮色 = 深色主題。黑衣服、黑頭髮在深色底上會整片消失，所以暗部往上提一點
+      // 文字是亮色 = 深色主題。黑衣服、黑頭髮在深色底上會整片消失，所以暗部往上提一點。
+      // 只提暗部、越亮提得越少：原本整段平移（55 + c × 0.8）連黑眼珠也一起變灰，
+      // 眼睛跟眼白、膚色拉不開，看起來灰濛濛的
       const dark = 0.299 * tr + 0.587 * tg + 0.114 * tb > 128;
-      const lift = (c: number) => (dark ? Math.round(55 + c * 0.8) : c);
+      const lift = (c: number) =>
+        dark ? Math.round(c + 45 * (1 - c / 255) ** 2) : c;
       photoColors = particles.map((p) =>
         p.r < 0 ? textColor : `rgb(${lift(p.r)},${lift(p.g)},${lift(p.b)})`,
       );
@@ -433,7 +461,7 @@ export default function NameParticles({
             x = mix(mix(p.sx, p.nx, enter), photoPx, m) + arc;
             y = mix(mix(p.sy, p.ny, enter), photoPy, m) - arc * 0.5;
             size = mix(p.nameSize * p.nameVisible, p.photoSize, m);
-            amp = mix(nameGap * 0.35, photoGap * 0.12, m);
+            amp = mix(nameGap * 0.35, photoGap * PHOTO_DRIFT, m);
           } else {
             // 底座：名字階段看不到，一直在照片的位置等著；頭快組好時才在原地浮現，
             // 讓完整的照片在捲到位時出現。之後才換成「About Me」
@@ -449,7 +477,7 @@ export default function NameParticles({
             x = mix(photoPx, photoX + p.ax, m) + arc;
             y = mix(photoPy + (1 - appear) * 16, photoY + p.ay, m) - arc * 0.5;
             size = mix(p.photoSize * appear, p.aboutSize * p.aboutVisible, m);
-            amp = mix(photoGap * 0.12, aboutGap * 0.35, m);
+            amp = mix(photoGap * PHOTO_DRIFT, aboutGap * 0.35, m);
           }
           if (size < 0.3) continue;
           // noise：文字晃得明顯一點，照片晃得很小，臉才不會糊掉
@@ -472,8 +500,11 @@ export default function NameParticles({
         );
       }
       // 粒子在畫面上就持續重畫（noise 晃動）；捲出畫面後停下，等捲動再喚醒。
-      // 分頁切到背景時瀏覽器會自動暫停 requestAnimationFrame
-      if (assemble < 1 || !offscreen) requestDraw();
+      // 完整的照片（頭換好、衣服還沒換成 About Me）也停下：照片的晃動不到 0.2px 看不出來，
+      // 每幀重畫幾萬顆粒子卻是最吃 CPU 的狀態，慢的裝置會掉到 10 fps 上下。
+      // 捲動、換主題、改視窗大小都會再喚醒。分頁切到背景時瀏覽器會自動暫停 requestAnimationFrame
+      const photoAtRest = toPhoto >= 1 && toAbout <= 0;
+      if (assemble < 1 || (!offscreen && !photoAtRest)) requestDraw();
     };
 
     // 把文字的取樣點打亂後分給負責的那組粒子：名字給頭，「About Me」給底座。
@@ -616,8 +647,10 @@ export default function NameParticles({
           delay: Math.random() * 0.35,
           morphDelay: Math.random() * 0.3,
           nameSize: name.gap * (0.45 + Math.random() * 0.3),
-          // 照片的粒子大小只有些微差異，接近點陣但不死板
-          photoSize: photoGap * (0.75 + Math.random() * 0.15),
+          // 照片的粒子大小只有些微差異，接近點陣但不死板。縫會露出背景色，原本 75–90%
+          // 的縫太寬：淺色底時白縫跟眼白連成一片、黑眼珠顯小，深色底時每顆都被黑線框住。
+          // 縮到 88–95%，還看得出一顆顆的空隙
+          photoSize: photoGap * (0.88 + Math.random() * 0.07),
           // 跟名字一樣，粒子比間距小，字是一顆顆分開的點而不是實心
           aboutSize: about.gap * (0.6 + Math.random() * 0.25),
         })),

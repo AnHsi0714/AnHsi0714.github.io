@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCode,
@@ -35,13 +36,14 @@ const content = {
         items: [
           "互動式資料視覺化",
           "資料分析與探索",
-          "互動式演算法／資料結構視覺化",
+          "前端互動介面開發",
+          "程式教學與學習設計",
         ],
       },
     ],
     education: [
       "新北市立樟樹國際實創高級中等學校 JICTS 資訊科",
-      "國立臺北科技大學 NTUT 資工系 大三",
+      "國立臺北科技大學 NTUT 資工系 大四",
     ],
     academicSummary: {
       rank: "Rank: 3/63",
@@ -50,47 +52,16 @@ const content = {
       deansList: "書卷獎 × 5",
     },
     researchInterests: [
-      {
-        layer: "核心研究方向 Core",
-        items: [
-          "Human-Centered Computing",
-          "Human-Computer Interaction",
-          "Interactive Systems",
-        ],
-      },
-      {
-        layer: "互動與資訊 Interaction & Info",
-        items: [
-          "Information Visualization",
-          "Interactive Data Exploration",
-          "UI/UX",
-        ],
-      },
-      {
-        layer: "學習與教育 Learning & Education",
-        items: [
-          "Learning Technology",
-          "Programming Education",
-          "Interactive Learning Systems",
-        ],
-      },
-      {
-        layer: "人與智慧系統 Human & Intelligent Systems",
-        items: ["Human-AI Collaboration", "Human Behavior"],
-      },
-      {
-        layer: "研究方法 Methods",
-        items: ["User Research", "Data Analysis", "Empirical Evaluation"],
-      },
-      {
-        layer: "創意與計算 Creative & Computational",
-        items: ["Creative Coding", "Creative Technology"],
-      },
+      { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
+      { label: "Learning Technology", slug: "learning-technology" },
+      { label: "Information Visualization", slug: "information-visualization" },
+      { label: "Interactive Systems", slug: "interactive-systems" },
+      // 還沒有對應的知識點，先不連
+      { label: "Programming Education" },
     ],
     researchStatement: [
-      "CodePulse 是我和團隊打造的 DSA 視覺化教學平台，整合互動式視覺化與程式執行追蹤；我主要負責前端互動與動畫設計，以及使用者研究的前後測設計、執行與分析。功能做完後，我更想知道：這樣的介面設計，真的能讓使用者學得更好嗎？",
-      "我設計了 A/B 版本交換的前後測研究，觀察使用者能否把學習內容遷移到新題目。結果顯示使用者對繼續學習演算法的信心顯著提升（p < 0.001），但測驗成績只是正向趨勢、未達統計顯著。這讓我意識到主觀信心與客觀學習成效得分開驗證，也讓我發現自己過去對互動設計是否有效的判斷，多半仍停留在直覺層次。",
-      "這是我想投入 Learning Technology 研究所方向的原因：學習更嚴謹的使用者研究方法，把「這樣設計能不能幫助學習」的直覺換成能被驗證的研究問題。Information Visualization 則是我持續保留的延伸興趣，也是我設計學習系統時最常用的工具。",
+      "CodePulse 是我和團隊打造的 DSA 視覺化教學平台，我負責前端互動設計與使用者研究。功能做完後，我更想知道：這樣的介面和功能設計，真的能讓使用者學得更好嗎？前後測顯示學習信心顯著提升，測驗成績卻只有正向趨勢、未達顯著，讓我意識到自己對設計有沒有用的判斷，多半還停在直覺。",
+      "因此我想投入 Learning Technology 研究，學習更嚴謹的研究方法，把這些直覺變成能被驗證的問題，其中也包括資訊的呈現方式會怎麼影響學習，這也是我關注 Information Visualization 的原因。",
     ],
     achievements: [
       {
@@ -103,11 +74,11 @@ const content = {
         ],
       },
       {
-        title: "兩出局一壘有人該不該跑：盜壘決策分析",
+        title: "兩出局一壘有人該不該跑：中職教練的跑壘決策指南",
         summary: "提出「保留效應」修正傳統 RE24 盲點",
         details: [
           "2026 台灣棒球數據分析競賽　現場戰術分析組（入圍決賽，四人團隊）",
-          "自行撰寫爬蟲取得 CPBL 逐球紀錄，建立打者決策模擬模型分析盜壘損益兩平門檻",
+          "自行蒐集 CPBL 四季逐球紀錄並延伸到 KBO、MLB，以打者決策模擬分析盜壘損益兩平門檻",
         ],
       },
     ],
@@ -146,13 +117,14 @@ const content = {
         items: [
           "Interactive Data Visualization",
           "Data Analysis & Exploration",
-          "Interactive Algorithm / Data Structure Visualization",
+          "Interactive Frontend Development",
+          "Programming Education & Learning Design",
         ],
       },
     ],
     education: [
       "New Taipei Municipal Jhangshu International Creative Technical High School, JICTS Information Technology Program",
-      "National Taipei University of Technology (NTUT), Dept. of Computer Science & Information Engineering, Junior (3rd year)",
+      "National Taipei University of Technology (NTUT), Dept. of Computer Science & Information Engineering, Senior (4th year)",
     ],
     academicSummary: {
       rank: "Rank: 3/63",
@@ -161,47 +133,16 @@ const content = {
       deansList: "Dean's List × 5",
     },
     researchInterests: [
-      {
-        layer: "Core",
-        items: [
-          "Human-Centered Computing",
-          "Human-Computer Interaction",
-          "Interactive Systems",
-        ],
-      },
-      {
-        layer: "Interaction & Info",
-        items: [
-          "Information Visualization",
-          "Interactive Data Exploration",
-          "UI/UX",
-        ],
-      },
-      {
-        layer: "Learning & Education",
-        items: [
-          "Learning Technology",
-          "Programming Education",
-          "Interactive Learning Systems",
-        ],
-      },
-      {
-        layer: "Human & Intelligent Systems",
-        items: ["Human-AI Collaboration", "Human Behavior"],
-      },
-      {
-        layer: "Methods",
-        items: ["User Research", "Data Analysis", "Empirical Evaluation"],
-      },
-      {
-        layer: "Creative & Computational",
-        items: ["Creative Coding", "Creative Technology"],
-      },
+      { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
+      { label: "Learning Technology", slug: "learning-technology" },
+      { label: "Information Visualization", slug: "information-visualization" },
+      { label: "Interactive Systems", slug: "interactive-systems" },
+      // 還沒有對應的知識點，先不連
+      { label: "Programming Education" },
     ],
     researchStatement: [
-      "CodePulse is a DSA visualization learning platform I built with my team, combining interactive visualization with program execution tracing; I led the frontend interaction and animation design, plus the pre/post user study's design, execution, and analysis. Once the features worked, what I really wanted to know was: does this interface design actually help people learn better?",
-      'I designed a pre/post study with A/B version swaps to see whether users could transfer what they\'d learned to new problems. Confidence in continuing to learn algorithms rose significantly (p < 0.001), but test scores only trended positive without reaching significance. That taught me subjective confidence and objective learning gains need to be validated separately, and that my own judgments about whether interaction design "works" had mostly stayed at the level of intuition.',
-      "That's why I want to pursue graduate research in Learning Technology, learning rigorous user-research methods to turn intuitions about whether a design helps people learn into falsifiable research questions. Information Visualization remains a secondary interest, and the tool I reach for most when designing learning systems.",
+      "CodePulse is a DSA visualization learning platform I built with my team, where I led the frontend interaction design and the user study. Once the features were done, what I wanted to know was: do these interface and feature designs actually help people learn better? Learners' confidence rose significantly, but test scores only trended positive without reaching significance, which showed me that my sense of whether a design works was mostly intuition.",
+      "That's why I want to pursue research in Learning Technology, learning rigorous methods to turn those intuitions into questions that can be tested, including how the way information is presented shapes learning, which is also why I follow Information Visualization.",
     ],
     achievements: [
       {
@@ -216,12 +157,13 @@ const content = {
         ],
       },
       {
-        title: "Two Outs, Runner on First: A Stolen-Base Decision Analysis",
+        title:
+          "Should You Steal with Two Outs and a Runner on First? A Base-Running Decision Guide for CPBL Coaches",
         summary:
           'Proposed a "retention effect" correcting a blind spot in traditional RE24',
         details: [
           "2026 Taiwan Baseball Data Analysis Competition, On-Field Tactical Analysis Group (finalist, 4-person team)",
-          "Built a custom crawler for pitch-by-pitch CPBL data and a batter decision-simulation model to analyze stolen-base break-even thresholds",
+          "Collected four seasons of CPBL pitch-by-pitch data, extended to KBO and MLB, and used batter decision simulation to analyze stolen-base break-even thresholds",
         ],
       },
     ],
@@ -327,19 +269,16 @@ export default function About() {
               <h2 className="font-semibold text-[var(--color-primary)]">
                 {t.about.researchInterests}
               </h2>
-              <div className="mt-3 flex flex-col gap-4">
-                {data.researchInterests.map(({ layer, items }) => (
-                  <div key={layer}>
-                    <p className="mb-1.5 text-xs font-medium uppercase tracking-wide text-[var(--color-text-muted)]">
-                      {layer}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {items.map((item) => (
-                        <Chip key={item}>{item}</Chip>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+              <div className="mt-3 flex flex-wrap gap-1.5">
+                {data.researchInterests.map(({ label, slug }) =>
+                  slug ? (
+                    <Link key={label} to={`/knowledge/${slug}`}>
+                      <Chip clickable>{label}</Chip>
+                    </Link>
+                  ) : (
+                    <Chip key={label}>{label}</Chip>
+                  ),
+                )}
               </div>
             </div>
           </Reveal>
@@ -406,7 +345,7 @@ export default function About() {
           <Reveal>
             <div className="py-6">
               <h2 className="font-semibold text-[var(--color-primary)]">
-                {t.about.academicAchievements}
+                {t.about.researchOutcomes}
               </h2>
               <div className="mt-2 flex flex-col gap-4 text-sm text-[var(--color-text-muted)]">
                 {data.achievements.map((item) => (
