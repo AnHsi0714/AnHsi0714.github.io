@@ -9,18 +9,56 @@ import type { Dream } from '../../types/content'
 import { useLocalized } from '../../lib/localized'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useTranslation } from '../../i18n/useTranslation'
+import styles from './Dreams.module.scss'
 
-function progressPercent(dream: Dream): number {
-  if (!dream.progress || dream.progress.target <= 0) return 0
-  return dream.progress.current / dream.progress.target
+type DreamStatus = 'not-started' | 'in-progress' | 'achieved'
+
+// 進行中的排最前面，因為那是現在正在推的事；已實現的放最後當紀錄
+const STATUS_ORDER: DreamStatus[] = ['in-progress', 'not-started', 'achieved']
+
+// 有設目標就算已經在推了，即使進度還是 0（例如年初剛訂的年度目標）；完全沒設進度的才是還沒開始
+function dreamStatus(dream: Dream): DreamStatus {
+  if (!dream.progress || dream.progress.target <= 0) return 'not-started'
+  return dream.progress.current >= dream.progress.target ? 'achieved' : 'in-progress'
+}
+
+function DreamCard({ dream, status, stampLabel }: { dream: Dream; status: DreamStatus; stampLabel: string }) {
+  const body = (
+    <>
+      <p className="font-semibold">{dream.title}</p>
+      <p className="mt-1 text-sm text-[var(--color-text-muted)]">{dream.desc}</p>
+      {status === 'in-progress' && dream.progress && (
+        <div className="mt-3">
+          <ProgressBar current={dream.progress.current} target={dream.progress.target} unit={dream.progress.unit} />
+        </div>
+      )}
+    </>
+  )
+
+  // 還沒開始的用虛線框，像一格還沒填上的空位，和實線的 Card 區分開
+  if (status === 'not-started') return <div className={styles.placeholder}>{body}</div>
+
+  return (
+    <Card className={status === 'achieved' ? styles.achievedCard : undefined}>
+      {body}
+      {status === 'achieved' && (
+        <span className={styles.stamp} aria-hidden="true">
+          {stampLabel}
+        </span>
+      )}
+    </Card>
+  )
 }
 
 export default function Dreams() {
   const { t } = useTranslation()
   useDocumentTitle(`${t.dreams.title} · Cheng An Hsi`, t.dreams.subtitle)
-  const dreams = [...(useLocalized(dreamsDataZh, dreamsDataEn) as Dream[])].sort(
-    (a, b) => progressPercent(a) - progressPercent(b),
-  )
+  const dreams = useLocalized(dreamsDataZh, dreamsDataEn) as Dream[]
+
+  const groups = STATUS_ORDER.map((status) => ({
+    status,
+    dreams: dreams.filter((dream) => dreamStatus(dream) === status),
+  })).filter((group) => group.dreams.length > 0)
 
   return (
     <section>
@@ -38,27 +76,27 @@ export default function Dreams() {
       {dreams.length === 0 ? (
         <EmptyState title={t.dreams.emptyTitle} description={t.dreams.emptyDesc} />
       ) : (
-        <ul className="mt-6 flex flex-col gap-3">
-          {dreams.map((dream, index) => (
-            <li key={dream.title}>
-              <Reveal delay={Math.min(index, 5) * 60}>
-                <Card>
-                  <p className="font-semibold">{dream.title}</p>
-                  <p className="mt-1 text-sm text-[var(--color-text-muted)]">{dream.desc}</p>
-                  {dream.progress && (
-                    <div className="mt-3">
-                      <ProgressBar
-                        current={dream.progress.current}
-                        target={dream.progress.target}
-                        unit={dream.progress.unit}
-                      />
-                    </div>
-                  )}
-                </Card>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
+        groups.map((group, groupIndex) => (
+          <section key={group.status} className="mt-8" aria-labelledby={`dreams-${group.status}`}>
+            <Reveal delay={groupIndex * 60}>
+              <h2 id={`dreams-${group.status}`} className="font-semibold text-[var(--color-primary)]">
+                {t.dreams.status[group.status]}
+                <span className="ml-2 text-sm font-normal text-[var(--color-text-muted)]">
+                  {group.dreams.length}
+                </span>
+              </h2>
+            </Reveal>
+            <ul className="mt-3 flex flex-col gap-3">
+              {group.dreams.map((dream, index) => (
+                <li key={dream.title}>
+                  <Reveal delay={Math.min(index, 5) * 60}>
+                    <DreamCard dream={dream} status={group.status} stampLabel={t.dreams.status.achieved} />
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       )}
     </section>
   )
