@@ -35,7 +35,8 @@ const content = {
         items: [
           "互動式資料視覺化",
           "資料分析與探索",
-          "互動式演算法／資料結構視覺化",
+          "前端互動介面開發",
+          "程式教學與學習設計",
         ],
       },
     ],
@@ -146,7 +147,8 @@ const content = {
         items: [
           "Interactive Data Visualization",
           "Data Analysis & Exploration",
-          "Interactive Algorithm / Data Structure Visualization",
+          "Interactive Frontend Development",
+          "Programming Education & Learning Design",
         ],
       },
     ],
