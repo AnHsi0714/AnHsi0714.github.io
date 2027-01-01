@@ -14,13 +14,10 @@ import ProgressBar from "../../components/ProgressBar";
 import TableOfContents from "../../components/TableOfContents";
 import TextLink from "../../components/TextLink";
 import Tooltip from "../../components/Tooltip";
-import knowledgeData from "../../../content/knowledge.json";
-import type { KnowledgeNode } from "../../types/content";
+import { useKnowledgeMap } from "../../lib/knowledge";
 import { useToast } from "../../context/ToastContext";
 import { useShake } from "../../hooks/useShake";
 import { useTranslation } from "../../i18n/useTranslation";
-
-const knowledgeMap = knowledgeData as Record<string, KnowledgeNode>;
 
 const SECTIONS = [
   { id: "button", label: "Button" },
@@ -40,6 +37,7 @@ const SECTIONS = [
 ];
 
 function LoadingProgressDemo() {
+  const { t } = useTranslation();
   const [progress, setProgress] = useState(0);
   const [complete, setComplete] = useState(false);
 
@@ -67,7 +65,7 @@ function LoadingProgressDemo() {
   return (
     <Loading
       size="md"
-      label="載入中…"
+      label={t.componentsPreview.loading}
       progress={progress}
       complete={complete}
     />
@@ -75,24 +73,26 @@ function LoadingProgressDemo() {
 }
 
 function ModalDemo() {
+  const { t } = useTranslation();
+  const cp = t.componentsPreview;
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setOpen(true)}>開啟 Modal</Button>
+      <Button onClick={() => setOpen(true)}>{cp.openModal}</Button>
       <Modal
         open={open}
         onClose={() => setOpen(false)}
-        ariaLabel="範例彈窗"
+        ariaLabel={cp.modalAriaLabel}
         backdropClassName="bg-black/60 p-6"
         panelClassName="w-full max-w-sm rounded-lg bg-[var(--color-bg)] p-6 shadow-lg"
       >
-        <p className="font-semibold">範例彈窗標題</p>
+        <p className="font-semibold">{cp.modalTitle}</p>
         <p className="mt-2 text-sm text-[var(--color-text-muted)]">
-          點背景或按 Esc 關閉。
+          {cp.modalDesc}
         </p>
         <Button className="mt-4" onClick={() => setOpen(false)}>
-          關閉
+          {cp.close}
         </Button>
       </Modal>
     </>
@@ -100,6 +100,7 @@ function ModalDemo() {
 }
 
 function ShakeDemo() {
+  const { t } = useTranslation();
   const { ref, shake } = useShake();
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
@@ -109,7 +110,7 @@ function ShakeDemo() {
       setError("");
       return;
     }
-    setError("請輸入關鍵字");
+    setError(t.componentsPreview.keywordRequired);
     shake();
   };
 
@@ -117,7 +118,7 @@ function ShakeDemo() {
     <div className="mt-3 flex max-w-sm flex-col gap-3">
       <div ref={ref}>
         <Input
-          label="搜尋標題"
+          label={t.common.searchTitle}
           floatingLabel
           value={code}
           onChange={(event) => setCode(event.target.value)}
@@ -125,29 +126,31 @@ function ShakeDemo() {
         />
       </div>
       <Button className="self-start" onClick={submit}>
-        搜尋（沒輸入會晃）
+        {t.componentsPreview.shakeButton}
       </Button>
     </div>
   );
 }
 
 function ToastDemo() {
+  const { t } = useTranslation();
+  const cp = t.componentsPreview;
   const { showToast } = useToast();
 
   return (
     <div className="mt-3 flex flex-wrap gap-3">
-      <Button variant="secondary" onClick={() => showToast("這是一則提示訊息")}>
+      <Button variant="secondary" onClick={() => showToast(cp.toastInfo)}>
         info
       </Button>
       <Button
         variant="secondary"
-        onClick={() => showToast("已開始下載履歷", "success")}
+        onClick={() => showToast(cp.toastSuccess, "success")}
       >
         success
       </Button>
       <Button
         variant="secondary"
-        onClick={() => showToast("下載失敗，請稍後再試", "error")}
+        onClick={() => showToast(cp.toastError, "error")}
       >
         error
       </Button>
@@ -157,6 +160,8 @@ function ToastDemo() {
 
 export default function ComponentsPreview() {
   const { t } = useTranslation();
+  const cp = t.componentsPreview;
+  const knowledgeMap = useKnowledgeMap();
   const [chipSelectedDemo, setChipSelectedDemo] = useState<string[]>(["all"]);
   const toggleChipDemo = (key: string) => {
     setChipSelectedDemo((prev) =>
@@ -167,7 +172,7 @@ export default function ComponentsPreview() {
   return (
     <div className="flex flex-col gap-10">
       <TableOfContents
-        title="元件目錄"
+        title={cp.tocTitle}
         sections={SECTIONS.map(({ id, label }) => ({
           id,
           text: label,
@@ -199,60 +204,58 @@ export default function ComponentsPreview() {
       <section id="card" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Card</h2>
         <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Card>一般卡片內容</Card>
-          <Card hoverable>滑過會浮起的卡片</Card>
+          <Card>{cp.cardPlain}</Card>
+          <Card hoverable>{cp.cardHoverable}</Card>
           <Card hoverable>
             <div className="flex aspect-video w-full items-center justify-center bg-[var(--color-surface)] text-sm text-[var(--color-text-muted)]">
-              圖片預覽
+              {cp.imagePlaceholder}
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
-              <p className="font-semibold">範例專案名稱</p>
+              <p className="font-semibold">{cp.sampleProjectName}</p>
               <Badge variant="doing" className="shrink-0">
-                進行中
+                {t.projects.status["in-progress"]}
               </Badge>
             </div>
             <p className="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">
-              說明文字最多顯示兩行，超過的部分以刪節號截斷。
+              {cp.clampNote}
             </p>
           </Card>
           <ExpandableCard
             placard
             image={
               <div className="flex aspect-video w-full items-center justify-center rounded-md bg-[var(--color-surface)] text-sm text-[var(--color-text-muted)]">
-                圖片預覽
+                {cp.imagePlaceholder}
               </div>
             }
             expandedContent={
               <div className="max-h-60 overflow-y-auto px-6 pb-6 pt-4">
-                <p className="text-lg font-semibold">Perlin 山水</p>
+                <p className="text-lg font-semibold">{cp.artworkTitle}</p>
                 <p className="mt-0.5 text-xs tracking-widest text-[var(--color-text-muted)]">
-                  2026 · p5.js · 互動生成
+                  {cp.artworkMeta}
                 </p>
                 <hr className="my-3 border-[var(--color-border)]" />
                 <p className="text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  以流場噪聲繪製的動態山水，每次載入都是獨一無二的構圖。滑鼠移動可以擾動流場的方向，
-                  按住拖曳能在畫面上留下墨色的軌跡；山勢的起伏由多層 Perlin
-                  noise 疊加而成，前景與遠景以不同的頻率呼吸。
+                  {cp.artworkDesc}
                 </p>
               </div>
             }
           >
-            <p className="mt-3 font-semibold">Perlin 山水</p>
+            <p className="mt-3 font-semibold">{cp.artworkTitle}</p>
             <p className="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">
-              點擊卡片會在遮罩上展開完整內容。
+              {cp.expandNote}
             </p>
           </ExpandableCard>
           <Card className="flex items-start gap-4">
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-[var(--color-surface)] text-2xl font-semibold text-[var(--color-border)] sm:h-24 sm:w-24">
-              文
+              {cp.articleThumb}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="font-semibold">範例文章標題</p>
+              <p className="font-semibold">{cp.sampleArticleTitle}</p>
               <p className="text-sm text-[var(--color-text-muted)]">
                 2026-06-27
               </p>
               <p className="mt-1 text-sm text-[var(--color-text-muted)] line-clamp-2">
-                說明文字最多顯示兩行，超過的部分以刪節號截斷。
+                {cp.clampNote}
               </p>
             </div>
           </Card>
@@ -274,7 +277,7 @@ export default function ComponentsPreview() {
       <section id="chip" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Chip</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          內容標籤；表示狀態用 Badge。
+          {cp.chipDesc}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Chip>default</Chip>
@@ -312,7 +315,7 @@ export default function ComponentsPreview() {
           </Chip>
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
-          <Chip selected>selected（靜態）</Chip>
+          <Chip selected>{cp.chipSelectedStatic}</Chip>
           {["all", "web", "ai", "viz"].map((key) => (
             <Chip
               key={key}
@@ -329,32 +332,32 @@ export default function ComponentsPreview() {
       <section id="input" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Input</h2>
         <div className="mt-3 flex max-w-sm flex-col gap-4">
-          <Input label="搜尋標題" placeholder="輸入關鍵字" />
+          <Input label={t.common.searchTitle} placeholder={t.common.keywordPlaceholder} />
           <Input
-            label="搜尋標題"
-            placeholder="輸入關鍵字"
-            error="找不到符合的標題"
+            label={t.common.searchTitle}
+            placeholder={t.common.keywordPlaceholder}
+            error={cp.noMatch}
           />
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          浮動標籤
+          {cp.floatingLabel}
         </p>
         <div className="mt-2 flex max-w-sm flex-col gap-4">
-          <Input label="搜尋標題" floatingLabel />
+          <Input label={t.common.searchTitle} floatingLabel />
           <Input
             label="Email"
             type="email"
             floatingLabel
             defaultValue="hello@example.com"
           />
-          <Input label="搜尋標題" floatingLabel error="找不到符合的標題" />
+          <Input label={t.common.searchTitle} floatingLabel error={cp.noMatch} />
         </div>
       </section>
 
       <section id="shake" className="scroll-mt-20">
         <h2 className="text-xl font-bold">useShake</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          輸入錯誤時搖晃欄位，提醒使用者。
+          {cp.shakeDesc}
         </p>
         <ShakeDemo />
       </section>
@@ -362,16 +365,16 @@ export default function ComponentsPreview() {
       <section id="alert" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Alert</h2>
         <div className="mt-3 flex flex-col gap-3">
-          <Alert variant="info">這是一則提示訊息</Alert>
-          <Alert variant="success">操作成功</Alert>
-          <Alert variant="error">載入失敗，請稍後再試</Alert>
+          <Alert variant="info">{cp.alertInfo}</Alert>
+          <Alert variant="success">{cp.alertSuccess}</Alert>
+          <Alert variant="error">{cp.alertError}</Alert>
         </div>
       </section>
 
       <section id="toast" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Toast</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          短暫出現、幾秒後自動消失的通知。
+          {cp.toastDesc}
         </p>
         <ToastDemo />
       </section>
@@ -379,9 +382,9 @@ export default function ComponentsPreview() {
       <section id="loading" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Loading</h2>
         <div className="mt-3 flex flex-wrap items-center gap-6">
-          <Loading size="sm" label="載入中…" />
-          <Loading size="md" label="載入中…" />
-          <Loading size="lg" label="載入中…" />
+          <Loading size="sm" label={cp.loading} />
+          <Loading size="md" label={cp.loading} />
+          <Loading size="lg" label={cp.loading} />
           <LoadingProgressDemo />
         </div>
       </section>
@@ -390,10 +393,10 @@ export default function ComponentsPreview() {
         <h2 className="text-xl font-bold">ProgressBar</h2>
         <div className="mt-3 flex max-w-sm flex-col gap-3">
           <ProgressBar progress={30} />
-          <ProgressBar current={3} target={10} unit="本" />
+          <ProgressBar current={3} target={10} unit={cp.bookUnit} />
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          分段色塊
+          {cp.segmented}
         </p>
         <div className="mt-2 flex max-w-sm flex-col gap-3">
           <ProgressBar
@@ -412,7 +415,7 @@ export default function ComponentsPreview() {
           />
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          腳印
+          {cp.footprint}
         </p>
         <div className="mt-2 flex max-w-sm flex-col gap-3">
           <ProgressBar progress={30} variant="footprint" />
@@ -423,7 +426,7 @@ export default function ComponentsPreview() {
       <section id="text-link" className="scroll-mt-20">
         <h2 className="text-xl font-bold">TextLink</h2>
         <div className="mt-3 text-sm">
-          <TextLink to="/playground">文字連結</TextLink>
+          <TextLink to="/playground">{cp.textLink}</TextLink>
         </div>
       </section>
 
@@ -437,18 +440,18 @@ export default function ComponentsPreview() {
       <section id="tooltip" className="scroll-mt-20">
         <h2 className="text-xl font-bold">Tooltip</h2>
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">
-          Hover／focus 顯示提示，依空間自動開在上方或下方，沒有點擊互動。
+          {cp.tooltipDesc}
         </p>
         <div className="prose prose-neutral mt-3 max-w-none">
           <p>
-            CodePulse 把使用者程式碼跟標準演算法比對
+            {cp.tooltipSentenceBefore}
             <Tooltip content={knowledgeMap["cosine-similarity"].definition}>
               <span className="font-semibold">
                 {" "}
                 {knowledgeMap["cosine-similarity"].term}{" "}
               </span>
             </Tooltip>
-            ，相似度高於門檻才觸發對應的動畫效果。
+            {cp.tooltipSentenceAfter}
           </p>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-6 text-sm">
@@ -460,7 +463,7 @@ export default function ComponentsPreview() {
           </Tooltip>
         </div>
         <p className="mt-4 text-sm text-[var(--color-text-muted)]">
-          分類縮寫：hover 顯示全名，不畫底線。
+          {cp.categoryTooltipDesc}
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {["ALGO", "EVAL", "FLT", "NLP"].map((cat) => (
@@ -474,7 +477,7 @@ export default function ComponentsPreview() {
       <section id="empty-state" className="scroll-mt-20">
         <h2 className="text-xl font-bold">EmptyState</h2>
         <div className="mt-3">
-          <EmptyState title="尚無內容" description="這個區塊還沒有任何資料" />
+          <EmptyState title={cp.emptyTitle} description={cp.emptyDesc} />
         </div>
       </section>
     </div>
