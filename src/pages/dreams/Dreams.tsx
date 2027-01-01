@@ -25,10 +25,10 @@ function isDreamStatus(value: string | null): value is DreamStatus {
   return STATUS_ORDER.some((status) => status === value)
 }
 
-// 資料上明寫的 status 優先；沒寫才看進度：有設目標就算已經在推了，即使進度還是 0（例如年初剛訂的年度目標）
+// 狀態從進度推算，0 就是還沒開始；只有推算不出來的（沒有數字進度，例如已經在做的遊戲）才在資料上寫 status
 function dreamStatus(dream: Dream): DreamStatus {
   if (dream.status) return dream.status
-  if (!dream.progress || dream.progress.target <= 0) return 'not-started'
+  if (!dream.progress || dream.progress.target <= 0 || dream.progress.current <= 0) return 'not-started'
   return dream.progress.current >= dream.progress.target ? 'achieved' : 'in-progress'
 }
 
