@@ -230,6 +230,9 @@ export interface Strings {
       "in-progress": string;
       "not-started": string;
     };
+    filterAll: string;
+    showAll: (count: number) => string;
+    showLess: string;
   };
   friends: {
     title: string;
@@ -565,6 +568,9 @@ export const strings: Record<"zh" | "en", Strings> = {
         "in-progress": "進行中",
         "not-started": "還沒開始",
       },
+      filterAll: "全部",
+      showAll: (count) => `顯示全部（${count}）`,
+      showLess: "收合",
     },
     friends: {
       title: "朋友創作",
@@ -946,6 +952,9 @@ export const strings: Record<"zh" | "en", Strings> = {
         "in-progress": "In progress",
         "not-started": "Not started",
       },
+      filterAll: "All",
+      showAll: (count) => `Show all (${count})`,
+      showLess: "Show less",
     },
     friends: {
       title: "Friends' Creations",

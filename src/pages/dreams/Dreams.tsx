@@ -1,6 +1,10 @@
+import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import dreamsDataZh from '../../../content/dreams.json'
 import dreamsDataEn from '../../../content/dreams.en.json'
+import Button from '../../components/Button'
 import Card from '../../components/Card'
+import Chip from '../../components/Chip'
 import EmptyState from '../../components/EmptyState'
 import ProgressBar from '../../components/ProgressBar'
 import Reveal from '../../components/Reveal'
@@ -13,6 +17,13 @@ import styles from './Dreams.module.scss'
 
 // 進行中的排最前面，因為那是現在正在推的事；已實現的放最後當紀錄
 const STATUS_ORDER: DreamStatus[] = ['in-progress', 'not-started', 'achieved']
+
+// 已實現只增不減，全部檢視下預設只露出這幾筆，其餘收合，免得紀錄把正在做的事擠到很下面
+const ACHIEVED_PREVIEW_COUNT = 3
+
+function isDreamStatus(value: string | null): value is DreamStatus {
+  return STATUS_ORDER.some((status) => status === value)
+}
 
 // 資料上明寫的 status 優先；沒寫才看進度：有設目標就算已經在推了，即使進度還是 0（例如年初剛訂的年度目標）
 function dreamStatus(dream: Dream): DreamStatus {
@@ -53,11 +64,37 @@ export default function Dreams() {
   const { t } = useTranslation()
   useDocumentTitle(`${t.dreams.title} · Cheng An Hsi`, t.dreams.subtitle)
   const dreams = useLocalized(dreamsDataZh, dreamsDataEn) as Dream[]
+  const [showAllAchieved, setShowAllAchieved] = useState(false)
 
-  const groups = STATUS_ORDER.map((status) => ({
+  // 篩選狀態放網址參數，跟 /articles 一樣可以直接分享某一區的連結
+  const [searchParams, setSearchParams] = useSearchParams()
+  const statusParam = searchParams.get('status')
+  const selectedStatus = isDreamStatus(statusParam) ? statusParam : null
+  const selectStatus = (status: DreamStatus | null) =>
+    setSearchParams(
+      (prev) => {
+        const params = new URLSearchParams(prev)
+        if (status === null) params.delete('status')
+        else params.set('status', status)
+        return params
+      },
+      { replace: true },
+    )
+
+  const allGroups = STATUS_ORDER.map((status) => ({
     status,
     dreams: dreams.filter((dream) => dreamStatus(dream) === status),
-  })).filter((group) => group.dreams.length > 0)
+  }))
+  const groups = allGroups.filter(
+    (group) => group.dreams.length > 0 && (selectedStatus === null || group.status === selectedStatus),
+  )
+  // 沒有夢想的狀態不給篩選，點下去只會是空白
+  const filters: { status: DreamStatus | null; label: string; count: number }[] = [
+    { status: null, label: t.dreams.filterAll, count: dreams.length },
+    ...allGroups
+      .filter((group) => group.dreams.length > 0)
+      .map((group) => ({ status: group.status, label: t.dreams.status[group.status], count: group.dreams.length })),
+  ]
 
   return (
     <section>
@@ -75,27 +112,63 @@ export default function Dreams() {
       {dreams.length === 0 ? (
         <EmptyState title={t.dreams.emptyTitle} description={t.dreams.emptyDesc} />
       ) : (
-        groups.map((group, groupIndex) => (
-          <section key={group.status} className="mt-8" aria-labelledby={`dreams-${group.status}`}>
-            <Reveal delay={groupIndex * 60}>
-              <h2 id={`dreams-${group.status}`} className="font-semibold text-[var(--color-primary)]">
-                {t.dreams.status[group.status]}
-                <span className="ml-2 text-sm font-normal text-[var(--color-text-muted)]">
-                  {group.dreams.length}
-                </span>
-              </h2>
-            </Reveal>
-            <ul className="mt-3 flex flex-col gap-3">
-              {group.dreams.map((dream, index) => (
-                <li key={dream.title}>
-                  <Reveal delay={Math.min(index, 5) * 60}>
-                    <DreamCard dream={dream} status={group.status} stampLabel={t.dreams.status.achieved} />
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+        <>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {filters.map((filter) => (
+              <Chip
+                key={filter.status ?? 'all'}
+                clickable
+                selected={selectedStatus === filter.status}
+                onClick={() => selectStatus(selectedStatus === filter.status ? null : filter.status)}
+              >
+                {filter.label} {filter.count}
+              </Chip>
+            ))}
+          </div>
+
+          {groups.length === 0 && <EmptyState title={t.dreams.emptyTitle} description={t.dreams.emptyDesc} />}
+
+          {groups.map((group, groupIndex) => {
+            // 只在「全部」檢視收合；單獨點開已實現時就是想看完整紀錄，全部列出
+            const collapsible =
+              group.status === 'achieved' && selectedStatus === null && group.dreams.length > ACHIEVED_PREVIEW_COUNT
+            const visibleDreams =
+              collapsible && !showAllAchieved ? group.dreams.slice(0, ACHIEVED_PREVIEW_COUNT) : group.dreams
+            return (
+              <section key={group.status} className="mt-8" aria-labelledby={`dreams-${group.status}`}>
+                <Reveal delay={groupIndex * 60}>
+                  <h2 id={`dreams-${group.status}`} className="font-semibold text-[var(--color-primary)]">
+                    {t.dreams.status[group.status]}
+                    <span className="ml-2 text-sm font-normal text-[var(--color-text-muted)]">
+                      {group.dreams.length}
+                    </span>
+                  </h2>
+                </Reveal>
+                <ul className="mt-3 flex flex-col gap-3">
+                  {visibleDreams.map((dream, index) => (
+                    <li key={dream.title}>
+                      <Reveal delay={Math.min(index, 5) * 60}>
+                        <DreamCard dream={dream} status={group.status} stampLabel={t.dreams.status.achieved} />
+                      </Reveal>
+                    </li>
+                  ))}
+                </ul>
+                {collapsible && (
+                  <div className="mt-3 flex justify-center">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      aria-expanded={showAllAchieved}
+                      onClick={() => setShowAllAchieved(!showAllAchieved)}
+                    >
+                      {showAllAchieved ? t.dreams.showLess : t.dreams.showAll(group.dreams.length)}
+                    </Button>
+                  </div>
+                )}
+              </section>
+            )
+          })}
+        </>
       )}
     </section>
   )
