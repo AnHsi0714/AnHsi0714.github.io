@@ -325,6 +325,50 @@ export interface Strings {
     paint: string;
     dragToRotateHint: string;
   };
+  componentsPreview: {
+    tocTitle: string;
+    loading: string;
+    openModal: string;
+    modalAriaLabel: string;
+    modalTitle: string;
+    modalDesc: string;
+    close: string;
+    keywordRequired: string;
+    shakeButton: string;
+    toastInfo: string;
+    toastSuccess: string;
+    toastError: string;
+    cardPlain: string;
+    cardHoverable: string;
+    imagePlaceholder: string;
+    sampleProjectName: string;
+    clampNote: string;
+    artworkTitle: string;
+    artworkMeta: string;
+    artworkDesc: string;
+    expandNote: string;
+    articleThumb: string;
+    sampleArticleTitle: string;
+    chipDesc: string;
+    chipSelectedStatic: string;
+    noMatch: string;
+    floatingLabel: string;
+    shakeDesc: string;
+    alertInfo: string;
+    alertSuccess: string;
+    alertError: string;
+    toastDesc: string;
+    bookUnit: string;
+    segmented: string;
+    footprint: string;
+    textLink: string;
+    tooltipDesc: string;
+    tooltipSentenceBefore: string;
+    tooltipSentenceAfter: string;
+    categoryTooltipDesc: string;
+    emptyTitle: string;
+    emptyDesc: string;
+  };
 }
 
 export const strings: Record<"zh" | "en", Strings> = {
@@ -687,6 +731,50 @@ export const strings: Record<"zh" | "en", Strings> = {
       submit: "送出作品",
       paint: "上色",
       dragToRotateHint: "左鍵拖曳塗色，右鍵拖曳轉視角，滾輪縮放。",
+    },
+    componentsPreview: {
+      tocTitle: "元件目錄",
+      loading: "載入中…",
+      openModal: "開啟 Modal",
+      modalAriaLabel: "範例彈窗",
+      modalTitle: "範例彈窗標題",
+      modalDesc: "點背景或按 Esc 關閉。",
+      close: "關閉",
+      keywordRequired: "請輸入關鍵字",
+      shakeButton: "搜尋（沒輸入會晃）",
+      toastInfo: "這是一則提示訊息",
+      toastSuccess: "已開始下載履歷",
+      toastError: "下載失敗，請稍後再試",
+      cardPlain: "一般卡片內容",
+      cardHoverable: "滑過會浮起的卡片",
+      imagePlaceholder: "圖片預覽",
+      sampleProjectName: "範例專案名稱",
+      clampNote: "說明文字最多顯示兩行，超過的部分以刪節號截斷。",
+      artworkTitle: "Perlin 山水",
+      artworkMeta: "2026 · p5.js · 互動生成",
+      artworkDesc: "以流場噪聲繪製的動態山水，每次載入都是獨一無二的構圖。滑鼠移動可以擾動流場的方向，按住拖曳能在畫面上留下墨色的軌跡；山勢的起伏由多層 Perlin noise 疊加而成，前景與遠景以不同的頻率呼吸。",
+      expandNote: "點擊卡片會在遮罩上展開完整內容。",
+      articleThumb: "文",
+      sampleArticleTitle: "範例文章標題",
+      chipDesc: "內容標籤；表示狀態用 Badge。",
+      chipSelectedStatic: "selected（靜態）",
+      noMatch: "找不到符合的標題",
+      floatingLabel: "浮動標籤",
+      shakeDesc: "輸入錯誤時搖晃欄位，提醒使用者。",
+      alertInfo: "這是一則提示訊息",
+      alertSuccess: "操作成功",
+      alertError: "載入失敗，請稍後再試",
+      toastDesc: "短暫出現、幾秒後自動消失的通知。",
+      bookUnit: "本",
+      segmented: "分段色塊",
+      footprint: "腳印",
+      textLink: "文字連結",
+      tooltipDesc: "Hover／focus 顯示提示，依空間自動開在上方或下方，沒有點擊互動。",
+      tooltipSentenceBefore: "CodePulse 把使用者程式碼跟標準演算法比對",
+      tooltipSentenceAfter: "，相似度高於門檻才觸發對應的動畫效果。",
+      categoryTooltipDesc: "分類縮寫：hover 顯示全名，不畫底線。",
+      emptyTitle: "尚無內容",
+      emptyDesc: "這個區塊還沒有任何資料",
     },
   },
   en: {
@@ -1069,6 +1157,50 @@ export const strings: Record<"zh" | "en", Strings> = {
       paint: "Paint",
       dragToRotateHint:
         "Left-click drag to paint, right-click drag to rotate, scroll to zoom.",
+    },
+    componentsPreview: {
+      tocTitle: "Components",
+      loading: "Loading…",
+      openModal: "Open modal",
+      modalAriaLabel: "Sample dialog",
+      modalTitle: "Sample dialog title",
+      modalDesc: "Click the backdrop or press Esc to close.",
+      close: "Close",
+      keywordRequired: "Please enter a keyword",
+      shakeButton: "Search (shakes when empty)",
+      toastInfo: "This is an info message",
+      toastSuccess: "Resume download started",
+      toastError: "Download failed, please try again later",
+      cardPlain: "Plain card content",
+      cardHoverable: "A card that lifts on hover",
+      imagePlaceholder: "Image preview",
+      sampleProjectName: "Sample project name",
+      clampNote: "Descriptions show at most two lines; anything longer is cut off with an ellipsis.",
+      artworkTitle: "Perlin Landscape",
+      artworkMeta: "2026 · p5.js · Interactive generative",
+      artworkDesc: "A moving landscape drawn from flow-field noise, with a unique composition on every load. Moving the mouse disturbs the flow field, and dragging leaves ink trails on the canvas; the mountains rise from layered Perlin noise, with foreground and background breathing at different rates.",
+      expandNote: "Click the card to open its full content over a backdrop.",
+      articleThumb: "A",
+      sampleArticleTitle: "Sample article title",
+      chipDesc: "Content tags; use Badge for status.",
+      chipSelectedStatic: "selected (static)",
+      noMatch: "No matching titles",
+      floatingLabel: "Floating label",
+      shakeDesc: "Shakes the field on invalid input to alert the user.",
+      alertInfo: "This is an info message",
+      alertSuccess: "Done",
+      alertError: "Failed to load, please try again later",
+      toastDesc: "A brief notification that disappears after a few seconds.",
+      bookUnit: "books",
+      segmented: "Segmented",
+      footprint: "Footprints",
+      textLink: "Text link",
+      tooltipDesc: "Shows on hover or focus, opening above or below depending on available space; no click interaction.",
+      tooltipSentenceBefore: "CodePulse compares the user's code against reference algorithms using",
+      tooltipSentenceAfter: "; an animation triggers only when similarity passes a threshold.",
+      categoryTooltipDesc: "Category abbreviations: hover to see the full name, no underline.",
+      emptyTitle: "Nothing here yet",
+      emptyDesc: "This section has no data yet",
     },
   },
 };
