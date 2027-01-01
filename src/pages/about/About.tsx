@@ -347,7 +347,7 @@ export default function About() {
           <Reveal>
             <div className="py-6">
               <h2 className="font-semibold text-[var(--color-primary)]">
-                {t.about.academicAchievements}
+                {t.about.researchOutcomes}
               </h2>
               <div className="mt-2 flex flex-col gap-4 text-sm text-[var(--color-text-muted)]">
                 {data.achievements.map((item) => (

@@ -20,7 +20,7 @@
 
 ### 關於 `/about`
 
-內容包含粒子動畫頁首、專業技能、學歷、研究興趣、學術成果、競賽與經歷精選、休閒興趣和履歷下載。
+內容包含粒子動畫頁首、專業技能、學歷、研究興趣、研究與專題成果、競賽與經歷精選、休閒興趣和履歷下載。
 
 <figure>
   <img src="/images/projects/personal-website/about.png" width="1440" height="900" alt="關於頁捲到底的畫面，左側粒子大頭照下方排出 About Me，右側是經歷精選、休閒興趣與下載履歷按鈕" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />

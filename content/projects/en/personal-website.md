@@ -20,7 +20,7 @@ Includes an introduction, research-interest tags, featured projects, featured ar
 
 ### About `/about`
 
-Includes a particle-animation header, skills, education, research interests, academic work, highlighted competitions and experience, hobbies, and a résumé download.
+Includes a particle-animation header, skills, education, research interests, research and project outcomes, highlighted competitions and experience, hobbies, and a résumé download.
 
 <figure>
   <img src="/images/projects/personal-website/about.png" width="1440" height="900" alt="About page scrolled to the bottom, with particles spelling About Me under the profile photo on the left and experience highlights, hobbies and a résumé download button on the right" style="display: block; margin: 0 auto; max-width: 100%; height: auto;" />
