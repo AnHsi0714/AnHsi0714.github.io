@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCode,
@@ -51,11 +52,12 @@ const content = {
       deansList: "書卷獎 × 5",
     },
     researchInterests: [
-      "Human-Computer Interaction",
-      "Learning Technology",
-      "Information Visualization",
-      "Interactive Systems",
-      "Programming Education",
+      { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
+      { label: "Learning Technology", slug: "learning-technology" },
+      { label: "Information Visualization", slug: "information-visualization" },
+      { label: "Interactive Systems", slug: "interactive-systems" },
+      // 還沒有對應的知識點，先不連
+      { label: "Programming Education" },
     ],
     researchStatement: [
       "CodePulse 是我和團隊打造的 DSA 視覺化教學平台，整合互動式視覺化與程式執行追蹤；我主要負責前端互動與動畫設計，以及使用者研究的前後測設計、執行與分析。功能做完後，我更想知道：這樣的介面設計，真的能讓使用者學得更好嗎？",
@@ -132,11 +134,12 @@ const content = {
       deansList: "Dean's List × 5",
     },
     researchInterests: [
-      "Human-Computer Interaction",
-      "Learning Technology",
-      "Information Visualization",
-      "Interactive Systems",
-      "Programming Education",
+      { label: "Human-Computer Interaction", slug: "human-computer-interaction" },
+      { label: "Learning Technology", slug: "learning-technology" },
+      { label: "Information Visualization", slug: "information-visualization" },
+      { label: "Interactive Systems", slug: "interactive-systems" },
+      // 還沒有對應的知識點，先不連
+      { label: "Programming Education" },
     ],
     researchStatement: [
       "CodePulse is a DSA visualization learning platform I built with my team, combining interactive visualization with program execution tracing; I led the frontend interaction and animation design, plus the pre/post user study's design, execution, and analysis. Once the features worked, what I really wanted to know was: does this interface design actually help people learn better?",
@@ -268,9 +271,15 @@ export default function About() {
                 {t.about.researchInterests}
               </h2>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {data.researchInterests.map((item) => (
-                  <Chip key={item}>{item}</Chip>
-                ))}
+                {data.researchInterests.map(({ label, slug }) =>
+                  slug ? (
+                    <Link key={label} to={`/knowledge/${slug}`}>
+                      <Chip clickable>{label}</Chip>
+                    </Link>
+                  ) : (
+                    <Chip key={label}>{label}</Chip>
+                  ),
+                )}
               </div>
             </div>
           </Reveal>
