@@ -43,7 +43,7 @@ const content = {
     ],
     education: [
       "新北市立樟樹國際實創高級中等學校 JICTS 資訊科",
-      "國立臺北科技大學 NTUT 資工系 大三",
+      "國立臺北科技大學 NTUT 資工系 大四",
     ],
     academicSummary: {
       rank: "Rank: 3/63",
@@ -125,7 +125,7 @@ const content = {
     ],
     education: [
       "New Taipei Municipal Jhangshu International Creative Technical High School, JICTS Information Technology Program",
-      "National Taipei University of Technology (NTUT), Dept. of Computer Science & Information Engineering, Junior (3rd year)",
+      "National Taipei University of Technology (NTUT), Dept. of Computer Science & Information Engineering, Senior (4th year)",
     ],
     academicSummary: {
       rank: "Rank: 3/63",
