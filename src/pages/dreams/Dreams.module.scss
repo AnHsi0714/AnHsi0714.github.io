@@ -1,0 +1,47 @@
+@use '../../styles/tokens' as *;
+
+// 和 Card 同尺寸、同圓角，只把雙實線換成單條虛線
+.placeholder {
+  border: 1px dashed $color-border;
+  border-radius: 2px;
+  padding: $space-4;
+}
+
+// 右側留位置給印章，避免長標題壓到印章底下
+.achievedCard {
+  padding-right: 6.5rem;
+}
+
+// 呼應 Card 的雙線規線：印章也是外框加內框，像蓋在紙上的戳記
+.stamp {
+  position: absolute;
+  top: 50%;
+  right: $space-4;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid $color-primary;
+  outline: 1px solid $color-primary;
+  outline-offset: 2px;
+  border-radius: 2px;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  opacity: 0.85;
+  transform: translateY(-50%) rotate(-8deg);
+  animation: stamp 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  animation-delay: 0.25s;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) rotate(-8deg) scale(1.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}

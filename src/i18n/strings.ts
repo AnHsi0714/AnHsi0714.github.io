@@ -225,6 +225,14 @@ export interface Strings {
     subtitle: string;
     emptyTitle: string;
     emptyDesc: string;
+    status: {
+      achieved: string;
+      "in-progress": string;
+      "not-started": string;
+    };
+    filterAll: string;
+    showAll: (count: number) => string;
+    showLess: string;
   };
   friends: {
     title: string;
@@ -599,6 +607,14 @@ export const strings: Record<"zh" | "en", Strings> = {
       subtitle: "想做的事，以及為什麼想做。",
       emptyTitle: "尚無夢想清單",
       emptyDesc: "之後會陸續補上想做的事。",
+      status: {
+        achieved: "已實現",
+        "in-progress": "進行中",
+        "not-started": "還沒開始",
+      },
+      filterAll: "全部",
+      showAll: (count) => `顯示全部（${count}）`,
+      showLess: "收合",
     },
     friends: {
       title: "朋友創作",
@@ -1019,6 +1035,14 @@ export const strings: Record<"zh" | "en", Strings> = {
       subtitle: "Things I want to do, and why.",
       emptyTitle: "No dreams listed yet",
       emptyDesc: "More will be added over time.",
+      status: {
+        achieved: "Achieved",
+        "in-progress": "In progress",
+        "not-started": "Not started",
+      },
+      filterAll: "All",
+      showAll: (count) => `Show all (${count})`,
+      showLess: "Show less",
     },
     friends: {
       title: "Friends' Creations",
