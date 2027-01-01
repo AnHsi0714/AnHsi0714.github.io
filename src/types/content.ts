@@ -1,8 +1,12 @@
 import type { ChipCategory } from "../components/Chip";
 
+export type DreamStatus = "not-started" | "in-progress" | "achieved";
+
 export interface Dream {
   title: string;
   desc: string;
+  // 選填：沒有數字進度、但想直接標狀態時用（例如已經在做的遊戲）；不寫就依 progress 判斷
+  status?: DreamStatus;
   progress?: {
     current: number;
     target: number;

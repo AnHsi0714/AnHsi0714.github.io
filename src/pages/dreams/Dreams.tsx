@@ -5,19 +5,18 @@ import EmptyState from '../../components/EmptyState'
 import ProgressBar from '../../components/ProgressBar'
 import Reveal from '../../components/Reveal'
 import TableOfContents from '../../components/TableOfContents'
-import type { Dream } from '../../types/content'
+import type { Dream, DreamStatus } from '../../types/content'
 import { useLocalized } from '../../lib/localized'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useTranslation } from '../../i18n/useTranslation'
 import styles from './Dreams.module.scss'
 
-type DreamStatus = 'not-started' | 'in-progress' | 'achieved'
-
 // 進行中的排最前面，因為那是現在正在推的事；已實現的放最後當紀錄
 const STATUS_ORDER: DreamStatus[] = ['in-progress', 'not-started', 'achieved']
 
-// 有設目標就算已經在推了，即使進度還是 0（例如年初剛訂的年度目標）；完全沒設進度的才是還沒開始
+// 資料上明寫的 status 優先；沒寫才看進度：有設目標就算已經在推了，即使進度還是 0（例如年初剛訂的年度目標）
 function dreamStatus(dream: Dream): DreamStatus {
+  if (dream.status) return dream.status
   if (!dream.progress || dream.progress.target <= 0) return 'not-started'
   return dream.progress.current >= dream.progress.target ? 'achieved' : 'in-progress'
 }
