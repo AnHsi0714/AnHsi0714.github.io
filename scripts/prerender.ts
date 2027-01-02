@@ -118,6 +118,7 @@ async function main() {
     preview: { port: 4173, strictPort: false },
   });
   const baseUrl = server.resolvedUrls?.local[0] ?? "http://localhost:4173/";
+  const previewOrigin = new URL(baseUrl).origin;
 
   const browser = await chromium.launch();
   const page = await browser.newPage();
@@ -131,7 +132,9 @@ async function main() {
       const url = new URL(route, baseUrl).toString();
       await page.goto(url, { waitUntil: "networkidle" });
       await page.waitForSelector("#root:not(:empty)", { timeout: 10_000 });
-      const html = await page.content();
+      // Vite 執行時插入的 preload 標籤帶有預覽伺服器的完整網址，不拿掉的話，
+      // 訪客的瀏覽器會去連自己的 localhost，Chrome 會因此跳出本機存取權限提示
+      const html = (await page.content()).replaceAll(`${previewOrigin}/`, "/");
 
       if (route === "/") {
         rootHtml = html;
